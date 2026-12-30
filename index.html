@@ -425,6 +425,11 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-open-autogen" type="button" class="ui-btn ui-btn-secondary px-2.5" title="Generate data transkrip otomatis berdasarkan jurusan, semester, dan target IPK">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <span class="hidden sm:inline">Auto Generate</span>
+        </button>
+
         <div class="relative">
           <button id="btn-more-menu" type="button" class="ui-btn ui-btn-secondary px-2.5" title="Preset & Impor/Ekspor">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -432,6 +437,7 @@
           </button>
           <div id="more-dropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg py-1.5 z-50 text-xs">
             <div class="px-3 py-1 text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Muat Contoh</div>
+            <button type="button" data-action="open-autogen" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)] font-medium">Generate Data Otomatis...</button>
             <button type="button" data-action="preset-full" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Contoh Lengkap 2 Hal (74 MK)</button>
             <button type="button" data-action="preset-short" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Contoh Ringkas 1 Hal (12 MK)</button>
             <button type="button" data-action="preset-empty" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--error)]">Kosongkan Daftar MK</button>
@@ -592,9 +598,12 @@
         <div id="panel-courses" class="hidden space-y-3.5">
           <!-- Tambah Mata Kuliah -->
           <form id="form-add-course" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Tambah Mata Kuliah</h2>
-              <button type="button" data-action="open-bulk" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Tempel dari Excel/CSV</button>
+              <div class="flex items-center gap-3">
+                <button type="button" data-action="open-autogen" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Generate Otomatis</button>
+                <button type="button" data-action="open-bulk" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">Tempel Excel/CSV</button>
+              </div>
             </div>
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-4">
@@ -746,6 +755,197 @@
             <button id="btn-cancel-bulk" type="button" class="ui-btn ui-btn-secondary">Batal</button>
             <button id="btn-apply-bulk" type="button" class="ui-btn ui-btn-primary">Impor Baris</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO GENERATE MODAL -->
+  <div id="modal-autogen" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4">
+    <div class="w-full max-w-2xl max-h-[92vh] rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">Generate Data Transkrip Otomatis</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Pilih jurusan, rentang semester, mata kuliah, target IPK, dan opsi biodata.</p>
+        </div>
+        <button id="btn-close-autogen" type="button" class="ui-btn ui-btn-ghost p-1.5" aria-label="Tutup">✕</button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+
+        <!-- 1. Jurusan, Kelas & Angkatan -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">1. Jurusan &amp; Program Studi</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-6">
+              <label for="ag-jurusan" class="block text-xs text-[var(--muted-foreground)] mb-1">Jurusan / Program Studi</label>
+              <select id="ag-jurusan" class="ui-select w-full px-2.5 py-1.5"></select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="ag-kelas" class="block text-xs text-[var(--muted-foreground)] mb-1">Kelas</label>
+              <select id="ag-kelas" class="ui-select w-full px-2.5 py-1.5">
+                <option value="Kelas Reguler">Kelas Reguler</option>
+                <option value="Kelas Karyawan">Kelas Karyawan</option>
+                <option value="Kelas Eksekutif">Kelas Eksekutif</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="ag-angkatan" class="block text-xs text-[var(--muted-foreground)] mb-1">Angkatan</label>
+              <select id="ag-angkatan" class="ui-select w-full px-2.5 py-1.5">
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022" selected>2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Rentang Semester & Filter Matkul -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">2. Semester &amp; Pilihan Mata Kuliah</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label for="ag-sem-mode" class="block text-xs text-[var(--muted-foreground)] mb-1">Cakupan Semester</label>
+              <select id="ag-sem-mode" class="ui-select w-full px-2.5 py-1.5">
+                <option value="cumulative">Kumulatif (Sem 1 s.d. Sem N)</option>
+                <option value="single">Khusus 1 Semester (Hanya Sem N)</option>
+                <option value="range">Rentang Kustom (Sem A – Sem B)</option>
+              </select>
+            </div>
+            <div id="ag-sem-from-wrap" class="hidden sm:col-span-2">
+              <label for="ag-sem-from" class="block text-xs text-[var(--muted-foreground)] mb-1">Dari Sem</label>
+              <select id="ag-sem-from" class="ui-select w-full px-2 py-1.5"></select>
+            </div>
+            <div class="sm:col-span-3">
+              <label id="ag-sem-to-label" for="ag-sem-to" class="block text-xs text-[var(--muted-foreground)] mb-1">Sampai Semester</label>
+              <select id="ag-sem-to" class="ui-select w-full px-2.5 py-1.5"></select>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="ag-jenis" class="block text-xs text-[var(--muted-foreground)] mb-1">Jenis Mata Kuliah</label>
+              <select id="ag-jenis" class="ui-select w-full px-2.5 py-1.5">
+                <option value="all">Semua (Wajib + Pilihan)</option>
+                <option value="W">Hanya Wajib (W)</option>
+                <option value="P">Hanya Pilihan (P)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center pt-1">
+            <div class="sm:col-span-4">
+              <label for="ag-sks-cap" class="block text-xs text-[var(--muted-foreground)] mb-1">Batas SKS / Semester</label>
+              <select id="ag-sks-cap" class="ui-select w-full px-2.5 py-1.5">
+                <option value="0">Semua Kurikulum</option>
+                <option value="18">Maks 18 SKS / Sem</option>
+                <option value="20">Maks 20 SKS / Sem</option>
+                <option value="24">Maks 24 SKS / Sem</option>
+              </select>
+            </div>
+            <div class="sm:col-span-8 flex flex-wrap gap-x-4 gap-y-1.5 sm:pt-4">
+              <label class="inline-flex items-center gap-1.5 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="ag-inc-praktikum" type="checkbox" checked class="accent-[var(--primary)]" />
+                Sertakan Praktikum
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="ag-inc-ta" type="checkbox" checked class="accent-[var(--primary)]" />
+                Sertakan KKN / KP / Skripsi
+              </label>
+            </div>
+          </div>
+
+          <!-- Expandable Custom Matkul Selector -->
+          <div class="pt-1 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="btn-toggle-mk-picker" type="button" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                ▸ Pilih / Sesuaikan Daftar Matkul (<span id="ag-mk-picked-count">0</span> terpilih)
+              </button>
+              <div id="ag-mk-picker-actions" class="hidden flex items-center gap-2">
+                <button id="btn-ag-check-all" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Pilih Semua</button>
+                <span class="text-xs text-[var(--muted-foreground)]">•</span>
+                <button id="btn-ag-uncheck-all" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Kosongkan</button>
+              </div>
+            </div>
+            <div id="ag-mk-picker-wrap" class="hidden mt-2 space-y-2">
+              <input id="ag-mk-search" type="search" class="ui-input w-full px-2.5 py-1 text-xs" placeholder="Cari nama atau kode mata kuliah dalam kurikulum..." />
+              <div id="ag-mk-picker-list" class="max-h-44 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] divide-y divide-[var(--border)] text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Target IPK & Distribusi Nilai -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">3. Profil Nilai &amp; Target IPK</div>
+            <span id="ag-ipk-readout" class="text-xs font-mono font-semibold text-[var(--foreground)] tabular-nums">Target IPK: 3.45</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-6">
+              <label for="ag-grade-profile" class="block text-xs text-[var(--muted-foreground)] mb-1">Preset Profil Nilai</label>
+              <select id="ag-grade-profile" class="ui-select w-full px-2.5 py-1.5">
+                <option value="cumlaude">Cumlaude (3.55 – 3.90)</option>
+                <option value="sangat_memuaskan" selected>Sangat Memuaskan (3.15 – 3.50)</option>
+                <option value="memuaskan">Memuaskan (2.80 – 3.14)</option>
+                <option value="standar">Bervariasi / Standar (2.35 – 2.79)</option>
+                <option value="custom">Kustom Target IPK (Geser Slider)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-6">
+              <label for="ag-target-ipk" class="flex items-center justify-between text-xs text-[var(--muted-foreground)] mb-1">
+                <span>Target IPK</span>
+                <span class="font-mono tabular-nums text-[var(--foreground)]" id="ag-slider-val">3.45</span>
+              </label>
+              <input id="ag-target-ipk" type="range" min="2.00" max="4.00" step="0.05" value="3.45" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Opsi Biodata & Mode Penulisan -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">4. Biodata &amp; Penerapan</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-5 flex flex-col gap-1.5">
+              <label class="inline-flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="ag-gen-biodata" type="checkbox" checked class="accent-[var(--primary)]" />
+                Generate Biodata Acak (Nama, NIM, dll)
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="ag-sync-prodi" type="checkbox" checked class="accent-[var(--primary)]" />
+                Sesuaikan Prodi, Tahun Akademik &amp; Sem
+              </label>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="ag-gender" class="block text-xs text-[var(--muted-foreground)] mb-1">Gender Nama</label>
+              <select id="ag-gender" class="ui-select w-full px-2.5 py-1.5">
+                <option value="any">Acak</option>
+                <option value="M">Laki-laki</option>
+                <option value="F">Perempuan</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="ag-write-mode" class="block text-xs text-[var(--muted-foreground)] mb-1">Mode Tabel</label>
+              <select id="ag-write-mode" class="ui-select w-full px-2.5 py-1.5">
+                <option value="replace">Ganti Semua Daftar MK</option>
+                <option value="append">Tambahkan ke Daftar MK</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+        <div id="ag-summary-pill" class="text-xs text-[var(--muted-foreground)] tabular-nums">
+          Siap generate: <strong class="text-[var(--foreground)]">0 MK • 0 SKS</strong>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-ag-reroll-grades" type="button" class="ui-btn ui-btn-secondary text-xs" title="Acak ulang nilai untuk daftar mata kuliah yang sudah ada saat ini">Acak Nilai Saja</button>
+          <button id="btn-ag-generate" type="button" class="ui-btn ui-btn-primary text-xs">Generate Data Sekarang</button>
         </div>
       </div>
     </div>
@@ -2222,7 +2422,9 @@
       const act = btn.getAttribute("data-action");
       moreMenu.classList.add("hidden");
 
-      if (act === "preset-full") {
+      if (act === "open-autogen") {
+        openAutoGenModal();
+      } else if (act === "preset-full") {
         state.courses = SAMPLE_74_COURSES.map(c => ({ ...c }));
         filterSem = "all";
         filterSearch = "";
@@ -2378,7 +2580,771 @@
     }
   });
 
+  // ==================== AUTO GENERATE DATA ENGINE ====================
+  const CURRICULA = [
+    {
+      id: "si",
+      label: "S1 / Sistem Informasi",
+      jenjang: "S1",
+      prodiName: "Sistem Informasi",
+      kodeProdi: "091",
+      maxSem: 8,
+      courses: SAMPLE_74_COURSES.map(({ kode, matakuliah, jenis, sks, sem }) => ({ kode, matakuliah, jenis, sks, sem }))
+    },
+    {
+      id: "ti",
+      label: "S1 / Teknik Informatika",
+      jenjang: "S1",
+      prodiName: "Teknik Informatika",
+      kodeProdi: "081",
+      maxSem: 8,
+      courses: [
+        { kode: "UNIV0W04", matakuliah: "Pendidikan Agama", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W01", matakuliah: "Pendidikan Pancasila", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W05", matakuliah: "Bahasa Inggris", jenis: "W", sks: 2, sem: 1 },
+        { kode: "FKOM0W01", matakuliah: "Algoritma dan Pemrograman", jenis: "W", sks: 3, sem: 1 },
+        { kode: "TINFCW01", matakuliah: "Praktikum Algoritma dan Pemrograman", jenis: "W", sks: 1, sem: 1 },
+        { kode: "TINFCW02", matakuliah: "Kalkulus 1", jenis: "W", sks: 3, sem: 1 },
+        { kode: "TINFCW03", matakuliah: "Logika Matematika", jenis: "W", sks: 3, sem: 1 },
+        { kode: "TINFCW04", matakuliah: "Pengantar Teknik Informatika", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W06", matakuliah: "Bahasa Indonesia", jenis: "W", sks: 2, sem: 2 },
+        { kode: "UNIV0W07", matakuliah: "Kewarganegaraan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "TINFCW05", matakuliah: "Struktur Data", jenis: "W", sks: 3, sem: 2 },
+        { kode: "TINFCW06", matakuliah: "Praktikum Struktur Data", jenis: "W", sks: 1, sem: 2 },
+        { kode: "TINFCW07", matakuliah: "Aljabar Linear dan Matriks", jenis: "W", sks: 3, sem: 2 },
+        { kode: "TINFCW08", matakuliah: "Matematika Diskrit", jenis: "W", sks: 3, sem: 2 },
+        { kode: "TINFCW09", matakuliah: "Sistem Digital", jenis: "W", sks: 3, sem: 2 },
+        { kode: "FKOM0W02", matakuliah: "Basis Data", jenis: "W", sks: 3, sem: 2 },
+        { kode: "TINFCW10", matakuliah: "Pemrograman Berorientasi Objek", jenis: "W", sks: 3, sem: 3 },
+        { kode: "TINFCW11", matakuliah: "Praktikum Pemrograman Berorientasi Objek", jenis: "W", sks: 1, sem: 3 },
+        { kode: "TINFCW12", matakuliah: "Arsitektur dan Organisasi Komputer", jenis: "W", sks: 3, sem: 3 },
+        { kode: "TINFCW13", matakuliah: "Sistem Operasi", jenis: "W", sks: 3, sem: 3 },
+        { kode: "TINFCW14", matakuliah: "Praktikum Sistem Operasi", jenis: "W", sks: 1, sem: 3 },
+        { kode: "FKOM0W03", matakuliah: "Jaringan Komputer", jenis: "W", sks: 3, sem: 3 },
+        { kode: "TINFCW15", matakuliah: "Praktikum Jaringan Komputer", jenis: "W", sks: 1, sem: 3 },
+        { kode: "TINFCW16", matakuliah: "Probabilitas dan Statistika", jenis: "W", sks: 3, sem: 3 },
+        { kode: "TINFCW17", matakuliah: "Pemrograman Web 1", jenis: "W", sks: 3, sem: 4 },
+        { kode: "TINFCW18", matakuliah: "Praktikum Pemrograman Web 1", jenis: "W", sks: 1, sem: 4 },
+        { kode: "TINFCW19", matakuliah: "Desain dan Analisis Algoritma", jenis: "W", sks: 3, sem: 4 },
+        { kode: "TINFCW20", matakuliah: "Rekayasa Perangkat Lunak", jenis: "W", sks: 3, sem: 4 },
+        { kode: "TINFCW21", matakuliah: "Teori Bahasa dan Automata", jenis: "W", sks: 3, sem: 4 },
+        { kode: "TINFCW22", matakuliah: "Interaksi Manusia dan Komputer", jenis: "W", sks: 3, sem: 4 },
+        { kode: "TINFCW23", matakuliah: "Sistem Manajemen Basis Data", jenis: "W", sks: 3, sem: 4 },
+        { kode: "TINFCW24", matakuliah: "Kecerdasan Buatan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "TINFCW25", matakuliah: "Pemrograman Web 2", jenis: "W", sks: 3, sem: 5 },
+        { kode: "TINFCW26", matakuliah: "Praktikum Pemrograman Web 2", jenis: "W", sks: 1, sem: 5 },
+        { kode: "TINFCW27", matakuliah: "Grafika Komputer", jenis: "W", sks: 3, sem: 5 },
+        { kode: "TINFCW28", matakuliah: "Keamanan Informasi dan Jaringan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "TINFCW29", matakuliah: "Pemrograman Aplikasi Bergerak", jenis: "W", sks: 3, sem: 5 },
+        { kode: "TINFCW30", matakuliah: "Praktikum Aplikasi Bergerak", jenis: "W", sks: 1, sem: 5 },
+        { kode: "TINFCP01", matakuliah: "Komputasi Awan (Cloud Computing)", jenis: "P", sks: 3, sem: 5 },
+        { kode: "TINFCW31", matakuliah: "Pembelajaran Mesin (Machine Learning)", jenis: "W", sks: 3, sem: 6 },
+        { kode: "TINFCW32", matakuliah: "Pengolahan Citra Digital", jenis: "W", sks: 3, sem: 6 },
+        { kode: "TINFCW33", matakuliah: "Sistem Terdistribusi", jenis: "W", sks: 3, sem: 6 },
+        { kode: "TINFCW34", matakuliah: "Metodologi Penelitian Informatika", jenis: "W", sks: 2, sem: 6 },
+        { kode: "UNIV0W09", matakuliah: "Kewirausahaan", jenis: "W", sks: 2, sem: 6 },
+        { kode: "UNIV0W08", matakuliah: "Kuliah Kerja Nyata", jenis: "W", sks: 3, sem: 6 },
+        { kode: "TINFCP02", matakuliah: "Data Mining dan Big Data", jenis: "P", sks: 3, sem: 6 },
+        { kode: "TINFCP03", matakuliah: "Internet of Things (IoT)", jenis: "P", sks: 3, sem: 6 },
+        { kode: "FKOM0W08", matakuliah: "Etika Profesi Informatika", jenis: "W", sks: 2, sem: 7 },
+        { kode: "FKOM0W10", matakuliah: "Kerja Praktek", jenis: "W", sks: 2, sem: 7 },
+        { kode: "TINFCW35", matakuliah: "Manajemen Proyek Perangkat Lunak", jenis: "W", sks: 3, sem: 7 },
+        { kode: "TINFCW36", matakuliah: "Pengujian Perangkat Lunak", jenis: "W", sks: 3, sem: 7 },
+        { kode: "TINFCP04", matakuliah: "Deep Learning dan Visi Komputer", jenis: "P", sks: 3, sem: 7 },
+        { kode: "TINFCP05", matakuliah: "Keamanan Siber Lanjut", jenis: "P", sks: 3, sem: 7 },
+        { kode: "TINFCW37", matakuliah: "Usulan Penelitian", jenis: "W", sks: 2, sem: 7 },
+        { kode: "TINFCW38", matakuliah: "Seminar Hasil Penelitian", jenis: "W", sks: 2, sem: 8 },
+        { kode: "TINFCW39", matakuliah: "Skripsi", jenis: "W", sks: 4, sem: 8 }
+      ]
+    },
+    {
+      id: "mnj",
+      label: "S1 / Manajemen",
+      jenjang: "S1",
+      prodiName: "Manajemen",
+      kodeProdi: "051",
+      maxSem: 8,
+      courses: [
+        { kode: "UNIV0W04", matakuliah: "Pendidikan Agama", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W01", matakuliah: "Pendidikan Pancasila", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W05", matakuliah: "Bahasa Inggris Bisnis", jenis: "W", sks: 2, sem: 1 },
+        { kode: "FEKN0W01", matakuliah: "Pengantar Ekonomi Mikro", jenis: "W", sks: 3, sem: 1 },
+        { kode: "FEKN0W02", matakuliah: "Pengantar Bisnis", jenis: "W", sks: 3, sem: 1 },
+        { kode: "MNJMW01", matakuliah: "Pengantar Manajemen", jenis: "W", sks: 3, sem: 1 },
+        { kode: "FEKN0W03", matakuliah: "Pengantar Akuntansi 1", jenis: "W", sks: 3, sem: 1 },
+        { kode: "MNJMW02", matakuliah: "Matematika Ekonomi dan Bisnis", jenis: "W", sks: 3, sem: 1 },
+        { kode: "UNIV0W06", matakuliah: "Bahasa Indonesia", jenis: "W", sks: 2, sem: 2 },
+        { kode: "UNIV0W07", matakuliah: "Kewarganegaraan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "FEKN0W04", matakuliah: "Pengantar Ekonomi Makro", jenis: "W", sks: 3, sem: 2 },
+        { kode: "FEKN0W05", matakuliah: "Pengantar Akuntansi 2", jenis: "W", sks: 3, sem: 2 },
+        { kode: "MNJMW03", matakuliah: "Statistika Ekonomi dan Bisnis 1", jenis: "W", sks: 3, sem: 2 },
+        { kode: "MNJMW04", matakuliah: "Hukum Bisnis", jenis: "W", sks: 2, sem: 2 },
+        { kode: "MNJMW05", matakuliah: "Aplikasi Komputer Bisnis", jenis: "W", sks: 2, sem: 2 },
+        { kode: "MNJMW06", matakuliah: "Praktikum Komputer Bisnis", jenis: "W", sks: 1, sem: 2 },
+        { kode: "MNJMW07", matakuliah: "Manajemen Keuangan 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MNJMW08", matakuliah: "Manajemen Pemasaran 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MNJMW09", matakuliah: "Manajemen Sumber Daya Manusia 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MNJMW10", matakuliah: "Manajemen Operasional 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MNJMW11", matakuliah: "Akuntansi Biaya", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MNJMW12", matakuliah: "Statistika Ekonomi dan Bisnis 2", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MNJMW13", matakuliah: "Komunikasi Bisnis", jenis: "W", sks: 2, sem: 3 },
+        { kode: "MNJMW14", matakuliah: "Manajemen Keuangan 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW15", matakuliah: "Manajemen Pemasaran 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW16", matakuliah: "Manajemen Sumber Daya Manusia 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW17", matakuliah: "Manajemen Operasional 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW18", matakuliah: "Akuntansi Manajemen", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW19", matakuliah: "Perilaku Organisasi", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW20", matakuliah: "Ekonomi Manajerial", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MNJMW21", matakuliah: "Sistem Informasi Manajemen", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MNJMW22", matakuliah: "Penganggaran Perusahaan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MNJMW23", matakuliah: "Perilaku Konsumen", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MNJMW24", matakuliah: "Manajemen Risiko", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MNJMW25", matakuliah: "Bank dan Lembaga Keuangan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MNJMW26", matakuliah: "Riset Operasi", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MNJMP01", matakuliah: "Pemasaran Digital (Digital Marketing)", jenis: "P", sks: 3, sem: 5 },
+        { kode: "MNJMW27", matakuliah: "Manajemen Strategik", jenis: "W", sks: 3, sem: 6 },
+        { kode: "MNJMW28", matakuliah: "Studi Kelayakan Bisnis", jenis: "W", sks: 3, sem: 6 },
+        { kode: "MNJMW29", matakuliah: "Metodologi Penelitian Bisnis", jenis: "W", sks: 3, sem: 6 },
+        { kode: "MNJMW30", matakuliah: "Bisnis Internasional", jenis: "W", sks: 3, sem: 6 },
+        { kode: "UNIV0W09", matakuliah: "Kewirausahaan", jenis: "W", sks: 3, sem: 6 },
+        { kode: "UNIV0W08", matakuliah: "Kuliah Kerja Nyata", jenis: "W", sks: 3, sem: 6 },
+        { kode: "MNJMP02", matakuliah: "Analisis Investasi dan Portofolio", jenis: "P", sks: 3, sem: 6 },
+        { kode: "MNJMW31", matakuliah: "Etika Bisnis dan Profesi", jenis: "W", sks: 2, sem: 7 },
+        { kode: "MNJMW32", matakuliah: "Magang / Kerja Praktek", jenis: "W", sks: 3, sem: 7 },
+        { kode: "MNJMW33", matakuliah: "Seminar Manajemen", jenis: "W", sks: 3, sem: 7 },
+        { kode: "MNJMW34", matakuliah: "Kepemimpinan dan Inovasi", jenis: "W", sks: 3, sem: 7 },
+        { kode: "MNJMP03", matakuliah: "Manajemen Rantai Pasok", jenis: "P", sks: 3, sem: 7 },
+        { kode: "MNJMW35", matakuliah: "Usulan Penelitian", jenis: "W", sks: 2, sem: 7 },
+        { kode: "MNJMW36", matakuliah: "Seminar Hasil Penelitian", jenis: "W", sks: 2, sem: 8 },
+        { kode: "MNJMW37", matakuliah: "Skripsi", jenis: "W", sks: 4, sem: 8 }
+      ]
+    },
+    {
+      id: "akt",
+      label: "S1 / Akuntansi",
+      jenjang: "S1",
+      prodiName: "Akuntansi",
+      kodeProdi: "052",
+      maxSem: 8,
+      courses: [
+        { kode: "UNIV0W04", matakuliah: "Pendidikan Agama", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W01", matakuliah: "Pendidikan Pancasila", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W05", matakuliah: "Bahasa Inggris Bisnis", jenis: "W", sks: 2, sem: 1 },
+        { kode: "AKTNW01", matakuliah: "Pengantar Akuntansi 1", jenis: "W", sks: 3, sem: 1 },
+        { kode: "AKTNW02", matakuliah: "Praktikum Pengantar Akuntansi 1", jenis: "W", sks: 1, sem: 1 },
+        { kode: "FEKN0W01", matakuliah: "Pengantar Ekonomi Mikro", jenis: "W", sks: 3, sem: 1 },
+        { kode: "FEKN0W02", matakuliah: "Pengantar Bisnis", jenis: "W", sks: 3, sem: 1 },
+        { kode: "AKTNW03", matakuliah: "Matematika Ekonomi", jenis: "W", sks: 3, sem: 1 },
+        { kode: "UNIV0W06", matakuliah: "Bahasa Indonesia", jenis: "W", sks: 2, sem: 2 },
+        { kode: "UNIV0W07", matakuliah: "Kewarganegaraan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "AKTNW04", matakuliah: "Pengantar Akuntansi 2", jenis: "W", sks: 3, sem: 2 },
+        { kode: "AKTNW05", matakuliah: "Praktikum Pengantar Akuntansi 2", jenis: "W", sks: 1, sem: 2 },
+        { kode: "FEKN0W04", matakuliah: "Pengantar Ekonomi Makro", jenis: "W", sks: 3, sem: 2 },
+        { kode: "AKTNW06", matakuliah: "Statistika Bisnis", jenis: "W", sks: 3, sem: 2 },
+        { kode: "AKTNW07", matakuliah: "Pengantar Manajemen", jenis: "W", sks: 3, sem: 2 },
+        { kode: "AKTNW08", matakuliah: "Hukum Bisnis dan Perpajakan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "AKTNW09", matakuliah: "Akuntansi Keuangan Menengah 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "AKTNW10", matakuliah: "Akuntansi Biaya", jenis: "W", sks: 3, sem: 3 },
+        { kode: "AKTNW11", matakuliah: "Perpajakan 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "AKTNW12", matakuliah: "Manajemen Keuangan", jenis: "W", sks: 3, sem: 3 },
+        { kode: "AKTNW13", matakuliah: "Sistem Informasi Akuntansi 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "AKTNW14", matakuliah: "Praktikum Komputer Akuntansi", jenis: "W", sks: 2, sem: 3 },
+        { kode: "AKTNW15", matakuliah: "Akuntansi Keuangan Menengah 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "AKTNW16", matakuliah: "Akuntansi Manajemen", jenis: "W", sks: 3, sem: 4 },
+        { kode: "AKTNW17", matakuliah: "Perpajakan 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "AKTNW18", matakuliah: "Praktikum Perpajakan", jenis: "W", sks: 1, sem: 4 },
+        { kode: "AKTNW19", matakuliah: "Sistem Informasi Akuntansi 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "AKTNW20", matakuliah: "Akuntansi Sektor Publik", jenis: "W", sks: 3, sem: 4 },
+        { kode: "AKTNW21", matakuliah: "Penganggaran Perusahaan", jenis: "W", sks: 3, sem: 4 },
+        { kode: "AKTNW22", matakuliah: "Akuntansi Keuangan Lanjutan 1", jenis: "W", sks: 3, sem: 5 },
+        { kode: "AKTNW23", matakuliah: "Auditing 1", jenis: "W", sks: 3, sem: 5 },
+        { kode: "AKTNW24", matakuliah: "Teori Akuntansi", jenis: "W", sks: 3, sem: 5 },
+        { kode: "AKTNW25", matakuliah: "Analisis Laporan Keuangan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "AKTNW26", matakuliah: "Sistem Pengendalian Manajemen", jenis: "W", sks: 3, sem: 5 },
+        { kode: "AKTNP01", matakuliah: "Akuntansi Syariah", jenis: "P", sks: 3, sem: 5 },
+        { kode: "AKTNW27", matakuliah: "Akuntansi Keuangan Lanjutan 2", jenis: "W", sks: 3, sem: 6 },
+        { kode: "AKTNW28", matakuliah: "Auditing 2", jenis: "W", sks: 3, sem: 6 },
+        { kode: "AKTNW29", matakuliah: "Praktikum Auditing", jenis: "W", sks: 2, sem: 6 },
+        { kode: "AKTNW30", matakuliah: "Metodologi Penelitian Akuntansi", jenis: "W", sks: 3, sem: 6 },
+        { kode: "AKTNW31", matakuliah: "Tata Kelola Perusahaan (GCG)", jenis: "W", sks: 3, sem: 6 },
+        { kode: "UNIV0W08", matakuliah: "Kuliah Kerja Nyata", jenis: "W", sks: 3, sem: 6 },
+        { kode: "AKTNP02", matakuliah: "Audit Forensik dan Investigatif", jenis: "P", sks: 3, sem: 6 },
+        { kode: "AKTNW32", matakuliah: "Etika Profesi Akuntan", jenis: "W", sks: 2, sem: 7 },
+        { kode: "AKTNW33", matakuliah: "Seminar Akuntansi Keuangan", jenis: "W", sks: 3, sem: 7 },
+        { kode: "AKTNW34", matakuliah: "Magang / Kerja Praktek", jenis: "W", sks: 3, sem: 7 },
+        { kode: "AKTNW35", matakuliah: "Akuntansi Keperilakuan", jenis: "W", sks: 3, sem: 7 },
+        { kode: "AKTNP03", matakuliah: "Perencanaan Pajak (Tax Planning)", jenis: "P", sks: 3, sem: 7 },
+        { kode: "AKTNW36", matakuliah: "Usulan Penelitian", jenis: "W", sks: 2, sem: 7 },
+        { kode: "AKTNW37", matakuliah: "Seminar Hasil Penelitian", jenis: "W", sks: 2, sem: 8 },
+        { kode: "AKTNW38", matakuliah: "Skripsi", jenis: "W", sks: 4, sem: 8 }
+      ]
+    },
+    {
+      id: "hkm",
+      label: "S1 / Ilmu Hukum",
+      jenjang: "S1",
+      prodiName: "Ilmu Hukum",
+      kodeProdi: "061",
+      maxSem: 8,
+      courses: [
+        { kode: "UNIV0W04", matakuliah: "Pendidikan Agama", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W01", matakuliah: "Pendidikan Pancasila", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W06", matakuliah: "Bahasa Indonesia", jenis: "W", sks: 2, sem: 1 },
+        { kode: "HKUMW01", matakuliah: "Pengantar Ilmu Hukum", jenis: "W", sks: 4, sem: 1 },
+        { kode: "HKUMW02", matakuliah: "Pengantar Hukum Indonesia", jenis: "W", sks: 4, sem: 1 },
+        { kode: "HKUMW03", matakuliah: "Ilmu Negara", jenis: "W", sks: 3, sem: 1 },
+        { kode: "HKUMW04", matakuliah: "Sosiologi Hukum", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W07", matakuliah: "Kewarganegaraan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "UNIV0W05", matakuliah: "Bahasa Inggris Hukum", jenis: "W", sks: 2, sem: 2 },
+        { kode: "HKUMW05", matakuliah: "Hukum Pidana", jenis: "W", sks: 4, sem: 2 },
+        { kode: "HKUMW06", matakuliah: "Hukum Perdata", jenis: "W", sks: 4, sem: 2 },
+        { kode: "HKUMW07", matakuliah: "Hukum Tata Negara", jenis: "W", sks: 4, sem: 2 },
+        { kode: "HKUMW08", matakuliah: "Hukum Adat", jenis: "W", sks: 2, sem: 2 },
+        { kode: "HKUMW09", matakuliah: "Hukum Islam", jenis: "W", sks: 2, sem: 2 },
+        { kode: "HKUMW10", matakuliah: "Hukum Administrasi Negara", jenis: "W", sks: 4, sem: 3 },
+        { kode: "HKUMW11", matakuliah: "Hukum Dagang", jenis: "W", sks: 3, sem: 3 },
+        { kode: "HKUMW12", matakuliah: "Hukum Internasional", jenis: "W", sks: 3, sem: 3 },
+        { kode: "HKUMW13", matakuliah: "Hukum Agraria", jenis: "W", sks: 3, sem: 3 },
+        { kode: "HKUMW14", matakuliah: "Hukum Lingkungan", jenis: "W", sks: 3, sem: 3 },
+        { kode: "HKUMW15", matakuliah: "Hukum Ketenagakerjaan", jenis: "W", sks: 3, sem: 3 },
+        { kode: "HKUMW16", matakuliah: "Hukum Acara Pidana", jenis: "W", sks: 4, sem: 4 },
+        { kode: "HKUMW17", matakuliah: "Hukum Acara Perdata", jenis: "W", sks: 4, sem: 4 },
+        { kode: "HKUMW18", matakuliah: "Hukum Acara PTUN", jenis: "W", sks: 3, sem: 4 },
+        { kode: "HKUMW19", matakuliah: "Hukum Perjanjian dan Kontrak", jenis: "W", sks: 3, sem: 4 },
+        { kode: "HKUMW20", matakuliah: "Hukum Perusahaan", jenis: "W", sks: 3, sem: 4 },
+        { kode: "HKUMW21", matakuliah: "Kriminologi", jenis: "W", sks: 2, sem: 4 },
+        { kode: "HKUMW22", matakuliah: "Hukum Acara Mahkamah Konstitusi", jenis: "W", sks: 2, sem: 5 },
+        { kode: "HKUMW23", matakuliah: "Hukum Hak Kekayaan Intelektual", jenis: "W", sks: 3, sem: 5 },
+        { kode: "HKUMW24", matakuliah: "Hukum Pajak", jenis: "W", sks: 3, sem: 5 },
+        { kode: "HKUMW25", matakuliah: "Hukum Perbankan dan Pembiayaan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "HKUMW26", matakuliah: "Hukum Tindak Pidana Khusus", jenis: "W", sks: 3, sem: 5 },
+        { kode: "HKUMW27", matakuliah: "Ilmu Perundang-undangan", jenis: "W", sks: 3, sem: 5 },
+        { kode: "HKUMP01", matakuliah: "Hukum Siber dan Transaksi Elektronik", jenis: "P", sks: 3, sem: 5 },
+        { kode: "HKUMW28", matakuliah: "Metodologi Penelitian Hukum", jenis: "W", sks: 3, sem: 6 },
+        { kode: "HKUMW29", matakuliah: "Filsafat Hukum", jenis: "W", sks: 3, sem: 6 },
+        { kode: "HKUMW30", matakuliah: "Praktikum Peradilan Semu Pidana", jenis: "W", sks: 2, sem: 6 },
+        { kode: "HKUMW31", matakuliah: "Praktikum Peradilan Semu Perdata", jenis: "W", sks: 2, sem: 6 },
+        { kode: "HKUMW32", matakuliah: "Perancangan Kontrak (Contract Drafting)", jenis: "W", sks: 2, sem: 6 },
+        { kode: "UNIV0W08", matakuliah: "Kuliah Kerja Nyata", jenis: "W", sks: 3, sem: 6 },
+        { kode: "HKUMP02", matakuliah: "Alternatif Penyelesaian Sengketa", jenis: "P", sks: 3, sem: 6 },
+        { kode: "HKUMW33", matakuliah: "Etika Profesi Hukum", jenis: "W", sks: 2, sem: 7 },
+        { kode: "HKUMW34", matakuliah: "Perancangan Peraturan Perundang-undangan", jenis: "W", sks: 2, sem: 7 },
+        { kode: "HKUMW35", matakuliah: "Magang / Praktik Kerja Hukum", jenis: "W", sks: 3, sem: 7 },
+        { kode: "HKUMW36", matakuliah: "Hukum Perlindungan Konsumen", jenis: "W", sks: 2, sem: 7 },
+        { kode: "HKUMP03", matakuliah: "Hukum Investasi dan Pasar Modal", jenis: "P", sks: 3, sem: 7 },
+        { kode: "HKUMW37", matakuliah: "Usulan Penelitian", jenis: "W", sks: 2, sem: 7 },
+        { kode: "HKUMW38", matakuliah: "Seminar Hasil Penelitian", jenis: "W", sks: 2, sem: 8 },
+        { kode: "HKUMW39", matakuliah: "Skripsi", jenis: "W", sks: 4, sem: 8 }
+      ]
+    },
+    {
+      id: "pbi",
+      label: "S1 / Pendidikan Bahasa Inggris",
+      jenjang: "S1",
+      prodiName: "Pendidikan Bahasa Inggris",
+      kodeProdi: "011",
+      maxSem: 8,
+      courses: [
+        { kode: "UNIV0W04", matakuliah: "Pendidikan Agama", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W01", matakuliah: "Pendidikan Pancasila", jenis: "W", sks: 2, sem: 1 },
+        { kode: "FKIP0W01", matakuliah: "Pengantar Pendidikan", jenis: "W", sks: 2, sem: 1 },
+        { kode: "PBIGW01", matakuliah: "Basic Listening", jenis: "W", sks: 2, sem: 1 },
+        { kode: "PBIGW02", matakuliah: "Basic Speaking", jenis: "W", sks: 2, sem: 1 },
+        { kode: "PBIGW03", matakuliah: "Basic Reading", jenis: "W", sks: 2, sem: 1 },
+        { kode: "PBIGW04", matakuliah: "Basic Writing", jenis: "W", sks: 2, sem: 1 },
+        { kode: "PBIGW05", matakuliah: "Basic English Grammar", jenis: "W", sks: 3, sem: 1 },
+        { kode: "PBIGW06", matakuliah: "Pronunciation Practice", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W06", matakuliah: "Bahasa Indonesia", jenis: "W", sks: 2, sem: 2 },
+        { kode: "UNIV0W07", matakuliah: "Kewarganegaraan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "FKIP0W02", matakuliah: "Perkembangan Peserta Didik", jenis: "W", sks: 2, sem: 2 },
+        { kode: "PBIGW07", matakuliah: "Intermediate Listening", jenis: "W", sks: 2, sem: 2 },
+        { kode: "PBIGW08", matakuliah: "Intermediate Speaking", jenis: "W", sks: 2, sem: 2 },
+        { kode: "PBIGW09", matakuliah: "Intermediate Reading", jenis: "W", sks: 2, sem: 2 },
+        { kode: "PBIGW10", matakuliah: "Paragraph Writing", jenis: "W", sks: 2, sem: 2 },
+        { kode: "PBIGW11", matakuliah: "Intermediate English Grammar", jenis: "W", sks: 3, sem: 2 },
+        { kode: "PBIGW12", matakuliah: "Introduction to Linguistics", jenis: "W", sks: 2, sem: 2 },
+        { kode: "FKIP0W03", matakuliah: "Belajar dan Pembelajaran", jenis: "W", sks: 3, sem: 3 },
+        { kode: "PBIGW13", matakuliah: "Advanced Listening", jenis: "W", sks: 2, sem: 3 },
+        { kode: "PBIGW14", matakuliah: "Public Speaking", jenis: "W", sks: 2, sem: 3 },
+        { kode: "PBIGW15", matakuliah: "Critical Reading", jenis: "W", sks: 2, sem: 3 },
+        { kode: "PBIGW16", matakuliah: "Essay Writing", jenis: "W", sks: 2, sem: 3 },
+        { kode: "PBIGW17", matakuliah: "English Phonetics and Phonology", jenis: "W", sks: 3, sem: 3 },
+        { kode: "PBIGW18", matakuliah: "English Morphology and Syntax", jenis: "W", sks: 3, sem: 3 },
+        { kode: "PBIGW19", matakuliah: "Academic Writing", jenis: "W", sks: 3, sem: 4 },
+        { kode: "PBIGW20", matakuliah: "Semantics and Pragmatics", jenis: "W", sks: 3, sem: 4 },
+        { kode: "PBIGW21", matakuliah: "Cross Cultural Understanding", jenis: "W", sks: 2, sem: 4 },
+        { kode: "PBIGW22", matakuliah: "Introduction to Literature", jenis: "W", sks: 3, sem: 4 },
+        { kode: "PBIGW23", matakuliah: "TEFL Methodology", jenis: "W", sks: 3, sem: 4 },
+        { kode: "PBIGW24", matakuliah: "Curriculum and Material Development", jenis: "W", sks: 3, sem: 4 },
+        { kode: "PBIGW25", matakuliah: "Language Testing and Assessment", jenis: "W", sks: 3, sem: 5 },
+        { kode: "PBIGW26", matakuliah: "Sociolinguistics", jenis: "W", sks: 2, sem: 5 },
+        { kode: "PBIGW27", matakuliah: "Psycholinguistics", jenis: "W", sks: 2, sem: 5 },
+        { kode: "PBIGW28", matakuliah: "Translation and Interpreting", jenis: "W", sks: 3, sem: 5 },
+        { kode: "PBIGW29", matakuliah: "ICT in English Language Teaching", jenis: "W", sks: 3, sem: 5 },
+        { kode: "PBIGP01", matakuliah: "English for Tourism and Hospitality", jenis: "P", sks: 3, sem: 5 },
+        { kode: "PBIGW30", matakuliah: "Research Methodology in ELT", jenis: "W", sks: 3, sem: 6 },
+        { kode: "PBIGW31", matakuliah: "Educational Statistics", jenis: "W", sks: 3, sem: 6 },
+        { kode: "PBIGW32", matakuliah: "Micro Teaching", jenis: "W", sks: 3, sem: 6 },
+        { kode: "PBIGW33", matakuliah: "Discourse Analysis", jenis: "W", sks: 2, sem: 6 },
+        { kode: "UNIV0W08", matakuliah: "Kuliah Kerja Nyata", jenis: "W", sks: 3, sem: 6 },
+        { kode: "PBIGP02", matakuliah: "English for Business Communication", jenis: "P", sks: 3, sem: 6 },
+        { kode: "FKIP0W04", matakuliah: "Profesi Kependidikan", jenis: "W", sks: 2, sem: 7 },
+        { kode: "PBIGW34", matakuliah: "Pengenalan Lapangan Persekolahan (PLP)", jenis: "W", sks: 4, sem: 7 },
+        { kode: "PBIGW35", matakuliah: "Seminar on ELT", jenis: "W", sks: 2, sem: 7 },
+        { kode: "PBIGP03", matakuliah: "Teaching English to Young Learners", jenis: "P", sks: 3, sem: 7 },
+        { kode: "PBIGW36", matakuliah: "Usulan Penelitian", jenis: "W", sks: 2, sem: 7 },
+        { kode: "PBIGW37", matakuliah: "Seminar Hasil Penelitian", jenis: "W", sks: 2, sem: 8 },
+        { kode: "PBIGW38", matakuliah: "Skripsi", jenis: "W", sks: 4, sem: 8 }
+      ]
+    },
+    {
+      id: "mi_d3",
+      label: "D3 / Manajemen Informatika",
+      jenjang: "D3",
+      prodiName: "Manajemen Informatika",
+      kodeProdi: "092",
+      maxSem: 6,
+      courses: [
+        { kode: "UNIV0W04", matakuliah: "Pendidikan Agama", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W01", matakuliah: "Pancasila", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W05", matakuliah: "Bahasa Inggris", jenis: "W", sks: 2, sem: 1 },
+        { kode: "MINFW01", matakuliah: "Pengantar Teknologi Informasi", jenis: "W", sks: 2, sem: 1 },
+        { kode: "MINFW02", matakuliah: "Algoritma dan Pemrograman", jenis: "W", sks: 3, sem: 1 },
+        { kode: "MINFW03", matakuliah: "Praktikum Algoritma dan Pemrograman", jenis: "W", sks: 2, sem: 1 },
+        { kode: "MINFW04", matakuliah: "Aplikasi Perkantoran", jenis: "W", sks: 2, sem: 1 },
+        { kode: "MINFW05", matakuliah: "Logika Informatika", jenis: "W", sks: 2, sem: 1 },
+        { kode: "UNIV0W06", matakuliah: "Bahasa Indonesia", jenis: "W", sks: 2, sem: 2 },
+        { kode: "UNIV0W07", matakuliah: "Kewarganegaraan", jenis: "W", sks: 2, sem: 2 },
+        { kode: "MINFW06", matakuliah: "Struktur Data", jenis: "W", sks: 3, sem: 2 },
+        { kode: "MINFW07", matakuliah: "Praktikum Struktur Data", jenis: "W", sks: 2, sem: 2 },
+        { kode: "MINFW08", matakuliah: "Basis Data", jenis: "W", sks: 3, sem: 2 },
+        { kode: "MINFW09", matakuliah: "Praktikum Basis Data", jenis: "W", sks: 2, sem: 2 },
+        { kode: "MINFW10", matakuliah: "Desain Grafis dan Multimedia", jenis: "W", sks: 3, sem: 2 },
+        { kode: "MINFW11", matakuliah: "Pemrograman Web 1", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MINFW12", matakuliah: "Praktikum Pemrograman Web 1", jenis: "W", sks: 2, sem: 3 },
+        { kode: "MINFW13", matakuliah: "Pemrograman Desktop", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MINFW14", matakuliah: "Jaringan Komputer Dasar", jenis: "W", sks: 3, sem: 3 },
+        { kode: "MINFW15", matakuliah: "Praktikum Jaringan Komputer", jenis: "W", sks: 2, sem: 3 },
+        { kode: "MINFW16", matakuliah: "Sistem Operasi", jenis: "W", sks: 2, sem: 3 },
+        { kode: "MINFW17", matakuliah: "Dasar Akuntansi", jenis: "W", sks: 2, sem: 3 },
+        { kode: "MINFW18", matakuliah: "Pemrograman Web 2", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MINFW19", matakuliah: "Praktikum Pemrograman Web 2", jenis: "W", sks: 2, sem: 4 },
+        { kode: "MINFW20", matakuliah: "Analisis dan Perancangan Sistem", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MINFW21", matakuliah: "Pemrograman Mobile Dasar", jenis: "W", sks: 3, sem: 4 },
+        { kode: "MINFW22", matakuliah: "Praktikum Pemrograman Mobile", jenis: "W", sks: 2, sem: 4 },
+        { kode: "MINFW23", matakuliah: "Interaksi Manusia dan Komputer", jenis: "W", sks: 2, sem: 4 },
+        { kode: "MINFW24", matakuliah: "Komputer Akuntansi", jenis: "W", sks: 2, sem: 4 },
+        { kode: "MINFW25", matakuliah: "Pengembangan Sistem Informasi", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MINFW26", matakuliah: "Administrasi Basis Data", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MINFW27", matakuliah: "E-Commerce dan Digital Bisnis", jenis: "W", sks: 3, sem: 5 },
+        { kode: "MINFW28", matakuliah: "Etika Profesi TI", jenis: "W", sks: 2, sem: 5 },
+        { kode: "UNIV0W09", matakuliah: "Kewirausahaan", jenis: "W", sks: 2, sem: 5 },
+        { kode: "MINFP01", matakuliah: "Framework Pengembangan Web", jenis: "P", sks: 3, sem: 5 },
+        { kode: "MINFP02", matakuliah: "Keamanan Aplikasi Web", jenis: "P", sks: 2, sem: 5 },
+        { kode: "MINFW29", matakuliah: "Praktek Kerja Lapangan (PKL)", jenis: "W", sks: 4, sem: 6 },
+        { kode: "MINFW30", matakuliah: "Proyek Aplikasi Terpadu", jenis: "W", sks: 3, sem: 6 },
+        { kode: "MINFW31", matakuliah: "Seminar Tugas Akhir", jenis: "W", sks: 2, sem: 6 },
+        { kode: "MINFW32", matakuliah: "Tugas Akhir", jenis: "W", sks: 4, sem: 6 }
+      ]
+    }
+  ];
+
+  const NAMES_M = [
+    "Ahmad Fauzi", "Aditya Pratama", "Rizky Ramadhan", "Bagas Saputra", "Fajar Nugroho",
+    "Dimas Prasetyo", "Ilham Maulana", "Muhammad Iqbal", "Arif Hidayat", "Deni Kurniawan",
+    "Reza Pahlevi", "Yoga Permana", "Hendra Wijaya", "Galih Setiawan", "Bayu Firmansyah",
+    "Rendra Kusuma", "Taufiqurrahman", "Naufal Azhari", "Yusuf Hakim", "Wahyu Santoso"
+  ];
+  const NAMES_F = [
+    "Siti Rahmawati", "Nadia Putri Utami", "Dewi Lestari", "Aulia Nur Fadilah", "Rina Marlina",
+    "Fitri Handayani", "Anisa Wulandari", "Intan Permatasari", "Dina Oktaviani", "Putri Ayu Kartika",
+    "Laila Azzahra", "Nabila Khairunnisa", "Tiara Kusumawardani", "Indah Puspitasari", "Maya Salsabila",
+    "Zahra Ramadhani", "Wulan Safitri", "Ratna Sari Dewi", "Melisa Anggraini", "Citra Amelia"
+  ];
+
+  const GRADE_PROFILES = {
+    cumlaude: { min: 3.55, max: 3.90, defaultTarget: 3.75 },
+    sangat_memuaskan: { min: 3.15, max: 3.50, defaultTarget: 3.40 },
+    memuaskan: { min: 2.80, max: 3.14, defaultTarget: 3.00 },
+    standar: { min: 2.35, max: 2.79, defaultTarget: 2.60 },
+    custom: { min: 2.00, max: 4.00, defaultTarget: 3.45 }
+  };
+
+  let agUncheckedCodes = new Set();
+
+  function isPraktikumCourse(c) {
+    return /praktikum/i.test(c.matakuliah);
+  }
+
+  function isCapstoneCourse(c) {
+    return /(skripsi|tugas akhir|kuliah kerja nyata|kerja praktek|magang|pkl|plp|usulan penelitian|seminar hasil|seminar tugas akhir)/i.test(c.matakuliah);
+  }
+
+  function getSelectedCurriculum() {
+    const id = document.getElementById("ag-jurusan").value;
+    return CURRICULA.find(c => c.id === id) || CURRICULA[0];
+  }
+
+  function getFilteredCurriculumPool() {
+    const curr = getSelectedCurriculum();
+    const semMode = document.getElementById("ag-sem-mode").value;
+    const semFrom = Number(document.getElementById("ag-sem-from").value) || 1;
+    const semTo = Number(document.getElementById("ag-sem-to").value) || curr.maxSem;
+    const jenisFilter = document.getElementById("ag-jenis").value;
+    const incPrak = document.getElementById("ag-inc-praktikum").checked;
+    const incTa = document.getElementById("ag-inc-ta").checked;
+    const sksCap = Number(document.getElementById("ag-sks-cap").value) || 0;
+
+    let minS = 1, maxS = semTo;
+    if (semMode === "single") { minS = semTo; maxS = semTo; }
+    else if (semMode === "range") { minS = Math.min(semFrom, semTo); maxS = Math.max(semFrom, semTo); }
+
+    let pool = curr.courses.filter(c => {
+      if (c.sem < minS || c.sem > maxS) return false;
+      if (jenisFilter !== "all" && c.jenis !== jenisFilter) return false;
+      if (!incPrak && isPraktikumCourse(c)) return false;
+      if (!incTa && isCapstoneCourse(c)) return false;
+      return true;
+    });
+
+    if (sksCap > 0) {
+      const semSks = new Map();
+      pool = pool.filter(c => {
+        const cur = semSks.get(c.sem) || 0;
+        if (cur + c.sks <= sksCap) {
+          semSks.set(c.sem, cur + c.sks);
+          return true;
+        }
+        return false;
+      });
+    }
+
+    return pool;
+  }
+
+  function getPickedCoursesFromPool() {
+    const pool = getFilteredCurriculumPool();
+    return pool.filter(c => !agUncheckedCodes.has(c.kode));
+  }
+
+  // Generate realistic grades matching active state.gradeScale and target IPK
+  function assignSmartGrades(courses, targetIpk) {
+    if (!courses.length) return [];
+    const scale = [...state.gradeScale]
+      .filter(s => s && s.grade)
+      .sort((a, b) => Number(b.weight) - Number(a.weight)); // descending: A (4.0) .. E (0.0)
+    if (!scale.length) return courses.map(c => ({ ...c, nilai: "B" }));
+
+    const maxW = scale[0].weight;
+    const minW = scale[scale.length - 1].weight;
+    const clampedTarget = Math.max(minW, Math.min(maxW, targetIpk));
+
+    // Only use passing/realistic pool unless target is very low
+    const activeScale = clampedTarget >= 2.3
+      ? scale.filter(s => s.weight >= 1.5)
+      : scale;
+    const useScale = activeScale.length >= 2 ? activeScale : scale;
+
+    // Step 1: initial realistic jittered assignment around target weight
+    const picks = courses.map(() => {
+      // Triangular noise in [-0.75, +0.75] for natural bell-like spread
+      const noise = ((Math.random() + Math.random()) - 1) * 0.75;
+      const desired = clampedTarget + noise;
+      let bestIdx = 0;
+      let bestDiff = Infinity;
+      for (let i = 0; i < useScale.length; i++) {
+        const d = Math.abs(useScale[i].weight - desired);
+        if (d < bestDiff) { bestDiff = d; bestIdx = i; }
+      }
+      return bestIdx;
+    });
+
+    const calcIpk = () => {
+      let sks = 0, mutu = 0;
+      for (let i = 0; i < courses.length; i++) {
+        const s = Number(courses[i].sks) || 0;
+        sks += s;
+        mutu += s * useScale[picks[i]].weight;
+      }
+      return sks > 0 ? mutu / sks : 0;
+    };
+
+    // Step 2: hill-climb random single-step nudges until close to targetIpk
+    for (let iter = 0; iter < 500; iter++) {
+      const curIpk = calcIpk();
+      const diff = clampedTarget - curIpk;
+      if (Math.abs(diff) <= 0.015) break;
+
+      const idx = Math.floor(Math.random() * courses.length);
+      const curG = picks[idx];
+      // useScale is sorted descending: index 0 is highest weight
+      const nextG = diff > 0 ? curG - 1 : curG + 1;
+      if (nextG < 0 || nextG >= useScale.length) continue;
+
+      picks[idx] = nextG;
+      const newDiff = Math.abs(clampedTarget - calcIpk());
+      if (newDiff > Math.abs(diff)) {
+        picks[idx] = curG; // revert if overshot further
+      }
+    }
+
+    return courses.map((c, i) => ({
+      ...c,
+      nilai: useScale[picks[i]].grade
+    }));
+  }
+
+  function populateAutoGenSelectors() {
+    const jurSel = document.getElementById("ag-jurusan");
+    jurSel.innerHTML = CURRICULA.map(c => `<option value="${c.id}">${escHtml(c.label)} (${c.courses.length} MK)</option>`).join("");
+    syncSemesterSelectors(true);
+  }
+
+  function syncSemesterSelectors(resetMax = false) {
+    const curr = getSelectedCurriculum();
+    const fromSel = document.getElementById("ag-sem-from");
+    const toSel = document.getElementById("ag-sem-to");
+    const prevFrom = Number(fromSel.value) || 1;
+    const prevTo = Number(toSel.value) || curr.maxSem;
+
+    let opts = "";
+    for (let s = 1; s <= curr.maxSem; s++) {
+      opts += `<option value="${s}">Semester ${s}</option>`;
+    }
+    fromSel.innerHTML = opts;
+    toSel.innerHTML = opts;
+    fromSel.value = String(Math.min(prevFrom, curr.maxSem));
+    toSel.value = resetMax ? String(curr.maxSem) : String(Math.min(prevTo, curr.maxSem));
+
+    const mode = document.getElementById("ag-sem-mode").value;
+    document.getElementById("ag-sem-from-wrap").classList.toggle("hidden", mode !== "range");
+    document.getElementById("ag-sem-to-label").textContent =
+      mode === "single" ? "Pilih Semester" : (mode === "range" ? "Sampai Sem" : "Sampai Semester");
+  }
+
+  function refreshAutoGenPreview() {
+    const pool = getFilteredCurriculumPool();
+    const picked = pool.filter(c => !agUncheckedCodes.has(c.kode));
+    const totalSks = picked.reduce((a, b) => a + (Number(b.sks) || 0), 0);
+    const targetIpk = Number(document.getElementById("ag-target-ipk").value) || 3.40;
+
+    document.getElementById("ag-mk-picked-count").textContent = `${picked.length}/${pool.length}`;
+    document.getElementById("ag-slider-val").textContent = targetIpk.toFixed(2);
+    document.getElementById("ag-ipk-readout").textContent = `Target IPK: ${targetIpk.toFixed(2)}`;
+    document.getElementById("ag-summary-pill").innerHTML =
+      `Siap generate: <strong class="text-[var(--foreground)]">${picked.length} MK • ${totalSks} SKS</strong> (Target IPK ~${targetIpk.toFixed(2)})`;
+
+    // Render checklist if expanded
+    const listWrap = document.getElementById("ag-mk-picker-wrap");
+    if (!listWrap.classList.contains("hidden")) {
+      renderAutoGenCoursePicker(pool);
+    }
+  }
+
+  function renderAutoGenCoursePicker(pool = getFilteredCurriculumPool()) {
+    const listEl = document.getElementById("ag-mk-picker-list");
+    const q = (document.getElementById("ag-mk-search").value || "").trim().toLowerCase();
+    const filtered = q
+      ? pool.filter(c => `${c.kode} ${c.matakuliah} sem ${c.sem}`.toLowerCase().includes(q))
+      : pool;
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="p-3 text-center text-[var(--muted-foreground)]">Tidak ada mata kuliah sesuai filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(c => {
+      const checked = !agUncheckedCodes.has(c.kode);
+      return `
+        <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 hover:bg-[var(--secondary)]/60 cursor-pointer">
+          <div class="flex items-center gap-2 min-w-0">
+            <input type="checkbox" data-ag-code="${escHtml(c.kode)}" ${checked ? "checked" : ""} class="accent-[var(--primary)] shrink-0" />
+            <span class="font-mono text-[var(--muted-foreground)] shrink-0">${escHtml(c.kode)}</span>
+            <span class="truncate text-[var(--foreground)]">${escHtml(c.matakuliah)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 text-[var(--muted-foreground)] tabular-nums">
+            <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)]">${c.jenis}</span>
+            <span>${c.sks} SKS</span>
+            <span>S${c.sem}</span>
+          </div>
+        </label>
+      `;
+    }).join("");
+  }
+
+  function openAutoGenModal() {
+    document.getElementById("modal-autogen").classList.remove("hidden");
+    refreshAutoGenPreview();
+  }
+
+  function closeAutoGenModal() {
+    document.getElementById("modal-autogen").classList.add("hidden");
+  }
+
+  function generateRealisticBiodata(curr) {
+    const kelas = document.getElementById("ag-kelas").value;
+    const angkatan = Number(document.getElementById("ag-angkatan").value) || 2022;
+    const semTo = Number(document.getElementById("ag-sem-to").value) || curr.maxSem;
+    const gender = document.getElementById("ag-gender").value;
+
+    const poolNames = gender === "M" ? NAMES_M : (gender === "F" ? NAMES_F : [...NAMES_M, ...NAMES_F]);
+    const nama = poolNames[Math.floor(Math.random() * poolNames.length)];
+    const seq = String(Math.floor(1 + Math.random() * 180)).padStart(4, "0");
+    const nim = `${angkatan}${curr.kodeProdi}${seq}`;
+
+    const yearOffset = Math.floor((semTo - 1) / 2);
+    const acadStart = angkatan + yearOffset;
+    const isOdd = semTo % 2 === 1;
+    const tahunAkademik = isOdd
+      ? `Ganjil (September - Maret) ${acadStart}/${acadStart + 1}`
+      : `Genap (Maret - Agustus) ${acadStart}/${acadStart + 1}`;
+
+    return {
+      nim,
+      nama,
+      prodi: `${curr.jenjang} / ${curr.prodiName} - ${kelas}`,
+      tahunAkademik,
+      semester: String(semTo)
+    };
+  }
+
+  // Bind Auto Generate Modal Events
+  document.getElementById("btn-open-autogen").addEventListener("click", openAutoGenModal);
+  document.getElementById("btn-close-autogen").addEventListener("click", closeAutoGenModal);
+  document.getElementById("modal-autogen").addEventListener("click", (e) => {
+    if (e.target.id === "modal-autogen") closeAutoGenModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAutoGenModal();
+      closeBulk();
+    }
+  });
+
+  document.getElementById("ag-jurusan").addEventListener("change", () => {
+    agUncheckedCodes.clear();
+    syncSemesterSelectors(true);
+    refreshAutoGenPreview();
+  });
+
+  ["ag-sem-mode", "ag-sem-from", "ag-sem-to", "ag-jenis", "ag-sks-cap", "ag-inc-praktikum", "ag-inc-ta"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => {
+      if (id === "ag-sem-mode") syncSemesterSelectors(false);
+      refreshAutoGenPreview();
+    });
+  });
+
+  document.getElementById("ag-grade-profile").addEventListener("change", (e) => {
+    const prof = GRADE_PROFILES[e.target.value];
+    if (prof && e.target.value !== "custom") {
+      document.getElementById("ag-target-ipk").value = prof.defaultTarget.toFixed(2);
+    }
+    refreshAutoGenPreview();
+  });
+
+  document.getElementById("ag-target-ipk").addEventListener("input", () => {
+    document.getElementById("ag-grade-profile").value = "custom";
+    refreshAutoGenPreview();
+  });
+
+  document.getElementById("btn-toggle-mk-picker").addEventListener("click", () => {
+    const wrap = document.getElementById("ag-mk-picker-wrap");
+    const acts = document.getElementById("ag-mk-picker-actions");
+    const willShow = wrap.classList.contains("hidden");
+    wrap.classList.toggle("hidden", !willShow);
+    acts.classList.toggle("hidden", !willShow);
+    const btn = document.getElementById("btn-toggle-mk-picker");
+    btn.innerHTML = `${willShow ? "▾" : "▸"} Pilih / Sesuaikan Daftar Matkul (<span id="ag-mk-picked-count">0</span> terpilih)`;
+    refreshAutoGenPreview();
+  });
+
+  document.getElementById("ag-mk-search").addEventListener("input", () => renderAutoGenCoursePicker());
+
+  document.getElementById("ag-mk-picker-list").addEventListener("change", (e) => {
+    const code = e.target.getAttribute("data-ag-code");
+    if (!code) return;
+    if (e.target.checked) agUncheckedCodes.delete(code);
+    else agUncheckedCodes.add(code);
+    refreshAutoGenPreview();
+  });
+
+  document.getElementById("btn-ag-check-all").addEventListener("click", () => {
+    getFilteredCurriculumPool().forEach(c => agUncheckedCodes.delete(c.kode));
+    refreshAutoGenPreview();
+  });
+
+  document.getElementById("btn-ag-uncheck-all").addEventListener("click", () => {
+    getFilteredCurriculumPool().forEach(c => agUncheckedCodes.add(c.kode));
+    refreshAutoGenPreview();
+  });
+
+  // Acak ulang nilai saja untuk daftar mata kuliah yang sudah ada
+  document.getElementById("btn-ag-reroll-grades").addEventListener("click", () => {
+    if (!state.courses.length) {
+      showToast("Belum ada mata kuliah di tabel untuk diacak nilainya");
+      return;
+    }
+    const targetIpk = Number(document.getElementById("ag-target-ipk").value) || 3.40;
+    state.courses = assignSmartGrades(state.courses, targetIpk);
+    renderCourseList();
+    renderPreview();
+    persistState();
+    closeAutoGenModal();
+    const t = computeTotals(state.courses);
+    showToast(`Nilai ${t.count} MK diacak ulang • IPK ${t.ipk.toFixed(2)}`);
+  });
+
+  // Generate Data Utama
+  document.getElementById("btn-ag-generate").addEventListener("click", () => {
+    const picked = getPickedCoursesFromPool();
+    if (!picked.length) {
+      showToast("Pilih minimal 1 mata kuliah terlebih dahulu");
+      return;
+    }
+
+    const curr = getSelectedCurriculum();
+    const targetIpk = Number(document.getElementById("ag-target-ipk").value) || 3.40;
+    const generatedCourses = assignSmartGrades(picked, targetIpk);
+    const writeMode = document.getElementById("ag-write-mode").value;
+
+    if (writeMode === "append") {
+      state.courses = [...state.courses, ...generatedCourses];
+    } else {
+      state.courses = generatedCourses;
+    }
+
+    const genBio = document.getElementById("ag-gen-biodata").checked;
+    const syncProdi = document.getElementById("ag-sync-prodi").checked;
+    if (genBio || syncProdi) {
+      const bio = generateRealisticBiodata(curr);
+      if (genBio) {
+        state.nim = bio.nim;
+        state.nama = bio.nama;
+        state.printDate = formatNowTimestamp();
+      }
+      if (genBio || syncProdi) {
+        state.prodi = bio.prodi;
+        state.tahunAkademik = bio.tahunAkademik;
+        state.semester = bio.semester;
+      }
+    }
+
+    filterSem = "all";
+    filterSearch = "";
+    const searchEl = document.getElementById("search-course");
+    if (searchEl) searchEl.value = "";
+
+    syncFormFromState();
+    renderPreview();
+    persistState();
+    closeAutoGenModal();
+
+    const t = computeTotals(state.courses);
+    showToast(`Berhasil generate ${t.count} MK (${t.totalSks} SKS • IPK ${t.ipk.toFixed(2)})`);
+  });
+
   // ==================== INIT ====================
+  populateAutoGenSelectors();
   syncFormFromState();
   renderPreview();
   updateMobilePanes();
