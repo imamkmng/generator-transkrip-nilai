@@ -1,6 +1,6 @@
 # Generator Transkrip Nilai / Kartu Hasil Studi (KHS)
 
-Aplikasi web mandiri (static HTML/JS) untuk membuat dan mencetak Transkrip Nilai / Kartu Hasil Studi (KHS) format A4 sesuai template Universitas Kuningan.
+Aplikasi web mandiri (static HTML/JS) untuk membuat dan mencetak Transkrip Nilai / Kartu Hasil Studi (KHS) format A4 sesuai template
 
 ## Fitur
 - Format A4 portrait multi-halaman otomatis (bingkai bersambung, kop surat, logo & watermark transparan, tabel 8 kolom `#5D7B9D`, ringkasan Total SKS, IP Kumulatif, dan Tanggal Cetak).
