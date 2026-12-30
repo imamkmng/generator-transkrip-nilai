@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Transkrip Nilai / Kartu Hasil Studi</title>
+  <meta name="description" content="Aplikasi generator transkrip nilai dan Kartu Hasil Studi (KHS) format A4 siap unduh PDF dan cetak." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --content: #1e293b;
+        --card: #111827;
+        --sidebar: #0b1120;
+        --card-border: #334155;
+        --border: #334155;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    /* Form controls consistent across light & dark semantic themes */
+    .ui-input, .ui-select, .ui-textarea {
+      background-color: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .ui-input:focus, .ui-select:focus, .ui-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .ui-input::placeholder, .ui-textarea::placeholder {
+      color: var(--placeholder);
+    }
+
+    .ui-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+      transition: opacity 140ms ease, background-color 140ms ease, transform 100ms ease;
+      white-space: nowrap;
+    }
+    .ui-btn:active { transform: translateY(0.5px); }
+    .ui-btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid transparent;
+    }
+    .ui-btn-primary:hover { opacity: 0.92; }
+    .ui-btn-secondary {
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    .ui-btn-secondary:hover {
+      background-color: var(--secondary);
+    }
+    .ui-btn-ghost {
+      background-color: transparent;
+      color: var(--muted-foreground);
+      border: 1px solid transparent;
+    }
+    .ui-btn-ghost:hover {
+      background-color: var(--secondary);
+      color: var(--foreground);
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .tab-btn.active {
+      color: var(--foreground);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ==================== A4 TRANSCRIPT PAPER STYLES ==================== */
+    /* Always true crisp white paper & black ink regardless of app dark/light theme */
+    .preview-stage {
+      background-color: color-mix(in srgb, var(--foreground) 6%, var(--background));
+      background-image: radial-gradient(color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .a4-scale-wrapper {
+      position: relative;
+      margin: 0 auto 1.5rem auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.08);
+      border-radius: 2px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .a4-sheet {
+      width: 595.28pt;
+      height: 841.89pt;
+      background: #ffffff;
+      color: #000000;
+      position: relative;
+      transform-origin: top left;
+      overflow: hidden;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .a4-frame {
+      position: absolute;
+      left: 43.1pt;
+      right: 42.9pt;
+      top: 43.1pt;
+      bottom: 43.1pt;
+      border: 0.75pt solid #000000;
+      padding: 0;
+    }
+    .a4-frame.continue-bottom {
+      border-bottom: none;
+      bottom: 40pt;
+    }
+    .a4-frame.continue-top {
+      border-top: none;
+      top: 40pt;
+    }
+
+    .khs-watermark {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 248pt;
+      height: 251pt;
+      object-fit: contain;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: multiply;
+    }
+
+    .khs-header {
+      position: relative;
+      z-index: 1;
+      height: 60pt;
+      padding-top: 8pt;
+    }
+    .khs-header-logo {
+      position: absolute;
+      left: 30.4pt;
+      top: 11.6pt;
+      width: 31pt;
+      height: 31.5pt;
+      object-fit: contain;
+    }
+    .khs-header-text {
+      text-align: center;
+      padding: 0 68pt;
+      color: #000000;
+      line-height: 1.32;
+    }
+    .khs-header-title {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.2pt;
+      margin: 0;
+    }
+    .khs-header-inst {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9pt;
+      font-weight: 400;
+      margin: 1pt 0 0 0;
+    }
+    .khs-header-addr {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9pt;
+      font-weight: 400;
+      margin: 1pt 0 0 0;
+    }
+    .khs-hr {
+      position: relative;
+      z-index: 1;
+      margin: 0 15.4pt;
+      height: 1.5pt;
+      border: none;
+      border-top: 0.75pt solid #9a9a9a;
+      border-bottom: 0.75pt solid #eeeeee;
+      background: transparent;
+    }
+
+    .khs-biodata-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      padding: 19pt 15.4pt 3.8pt 16.9pt;
+      min-height: 135pt;
+    }
+    .khs-photo-box {
+      width: 90pt;
+      height: 112.4pt;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #1693d1;
+    }
+    .khs-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .khs-bio-table {
+      margin-left: 24pt;
+      border-collapse: collapse;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9pt;
+      color: #000000;
+      flex: 1;
+    }
+    .khs-bio-table td {
+      padding: 0;
+      height: 23.3pt;
+      vertical-align: top;
+      line-height: 1.2;
+    }
+    .khs-bio-label { width: 121.5pt; }
+    .khs-bio-colon { width: 16.5pt; }
+    .khs-bio-val { word-break: break-word; }
+
+    .khs-table-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 0 15.4pt;
+    }
+    .khs-table-wrap.page-cont {
+      padding-top: 6pt;
+    }
+
+    .khs-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      color: #333333;
+      background: transparent;
+    }
+    .khs-table th {
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      height: 17.2pt;
+      padding: 1pt 2pt;
+      border: 0.6pt solid #555555;
+      line-height: 1.15;
+    }
+    .khs-table td {
+      border: 0.6pt solid #808080;
+      padding: 1.8pt 3pt;
+      height: 15.75pt;
+      line-height: 1.18;
+      vertical-align: middle;
+      background: transparent;
+      overflow-wrap: break-word;
+    }
+    .khs-table td.col-no { text-align: center; }
+    .khs-table td.col-kode { text-align: center; }
+    .khs-table td.col-mk { text-align: left; padding-left: 3.5pt; padding-right: 3pt; }
+    .khs-table td.col-jenis { text-align: center; }
+    .khs-table td.col-sks { text-align: center; }
+    .khs-table td.col-nilai { text-align: center; }
+    .khs-table td.col-mutu { text-align: right; padding-right: 5pt; }
+    .khs-table td.col-sem { text-align: right; padding-right: 6.5pt; }
+
+    .khs-table tr.khs-footer-row td {
+      color: #ffffff;
+      font-weight: 700;
+      height: 17.2pt;
+      border-color: #666666;
+      padding: 1.5pt 3pt;
+    }
+
+    .khs-summary-box {
+      position: relative;
+      z-index: 1;
+      padding: 15pt 16.9pt 0 16.9pt;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9pt;
+      color: #000000;
+    }
+    .khs-summary-table {
+      border-collapse: collapse;
+    }
+    .khs-summary-table td {
+      padding: 2pt 0;
+      line-height: 1.3;
+    }
+    .khs-summary-label { width: 57pt; }
+    .khs-summary-colon { width: 11pt; }
+
+    .khs-print-date {
+      position: absolute;
+      right: 15.4pt;
+      bottom: 8.5pt;
+      z-index: 1;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9pt;
+      color: #000000;
+      text-align: right;
+    }
+
+    /* ==================== PRINT STYLESHEET ==================== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: auto !important;
+      }
+      .no-print { display: none !important; }
+      #print-mount {
+        display: block !important;
+      }
+      #print-mount .a4-sheet {
+        transform: none !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      #print-mount .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+    #print-mount { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP APP BAR ==================== -->
+  <header class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)] px-3 sm:px-4 py-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Live Summary -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] border border-[var(--border)] shrink-0 overflow-hidden">
+          <img id="topbar-logo" alt="Logo" class="w-6 h-6 object-contain" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-semibold text-[var(--foreground)] truncate leading-tight">Generator Transkrip Nilai</h1>
+          <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] leading-tight mt-0.5">
+            <span id="stat-mk" class="tabular-nums">0 MK</span>
+            <span>•</span>
+            <span id="stat-sks" class="tabular-nums">0 SKS</span>
+            <span>•</span>
+            <span class="font-semibold text-[var(--foreground)] tabular-nums">IPK <span id="stat-ipk">0.00</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="relative">
+          <button id="btn-more-menu" type="button" class="ui-btn ui-btn-secondary px-2.5" title="Preset & Impor/Ekspor">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="hidden sm:inline">Data &amp; Preset</span>
+          </button>
+          <div id="more-dropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg py-1.5 z-50 text-xs">
+            <div class="px-3 py-1 text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Muat Contoh</div>
+            <button type="button" data-action="preset-full" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Contoh Lengkap 2 Hal (74 MK)</button>
+            <button type="button" data-action="preset-short" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Contoh Ringkas 1 Hal (12 MK)</button>
+            <button type="button" data-action="preset-empty" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--error)]">Kosongkan Daftar MK</button>
+            <div class="my-1 border-t border-[var(--border)]"></div>
+            <div class="px-3 py-1 text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Impor / Ekspor</div>
+            <button type="button" data-action="open-bulk" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Tempel Massal (Excel / CSV)</button>
+            <button type="button" data-action="export-csv" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Ekspor Tabel ke CSV</button>
+            <button type="button" data-action="export-json" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Simpan Proyek (.json)</button>
+            <button type="button" data-action="import-json" class="w-full text-left px-3 py-1.5 hover:bg-[var(--secondary)] text-[var(--foreground)]">Muat Proyek (.json)</button>
+          </div>
+        </div>
+
+        <button id="btn-print" type="button" class="ui-btn ui-btn-secondary" title="Cetak langsung melalui dialog browser">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span class="hidden sm:inline">Cetak</span>
+        </button>
+
+        <button id="btn-download-pdf" type="button" class="ui-btn ui-btn-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Pane Switcher -->
+    <div class="flex lg:hidden mt-2.5 pt-2 border-t border-[var(--border)] gap-1.5">
+      <button id="mob-tab-editor" type="button" class="flex-1 ui-btn ui-btn-primary py-1.5 text-xs">Editor Data</button>
+      <button id="mob-tab-preview" type="button" class="flex-1 ui-btn ui-btn-secondary py-1.5 text-xs"><span>Pratinjau A4 (<span id="mob-page-count">2</span> Hal)</span></button>
+    </div>
+  </header>
+
+  <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+
+  <!-- ==================== MAIN SPLIT WORKSPACE ==================== -->
+  <main class="no-print flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+
+    <!-- LEFT PANE: EDITOR -->
+    <section id="pane-editor" class="w-full lg:w-[46%] xl:w-[44%] lg:max-w-[580px] border-r border-[var(--border)] bg-[var(--background)] flex flex-col min-h-0">
+      <!-- Editor Tabs -->
+      <nav class="flex items-center border-b border-[var(--border)] bg-[var(--card)] px-2 overflow-x-auto shrink-0">
+        <button type="button" class="tab-btn active" data-tab="biodata">1. Kop &amp; Biodata</button>
+        <button type="button" class="tab-btn" data-tab="courses">2. Mata Kuliah (<span id="tab-mk-count">0</span>)</button>
+        <button type="button" class="tab-btn" data-tab="settings">3. Skala &amp; Format</button>
+      </nav>
+
+      <!-- Editor Scrollable Content -->
+      <div class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4">
+
+        <!-- TAB 1: KOP & BIODATA -->
+        <div id="panel-biodata" class="space-y-4">
+          <!-- Kop Dokumen -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kop Surat &amp; Judul Dokumen</h2>
+              <div class="flex gap-1">
+                <button type="button" class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer" data-title-preset="KARTU HASIL STUDI">KHS</button>
+                <button type="button" class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer" data-title-preset="TRANSKRIP NILAI">Transkrip</button>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="flex flex-col items-center gap-1.5 shrink-0">
+                <div class="w-16 h-16 rounded-lg border border-[var(--border)] bg-white flex items-center justify-center p-1.5 overflow-hidden">
+                  <img id="editor-logo-preview" alt="Logo Institusi" class="w-full h-full object-contain" />
+                </div>
+                <label class="text-xs text-[var(--link)] hover:underline cursor-pointer">
+                  Ganti Logo
+                  <input id="input-logo-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="btn-reset-logo" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Default</button>
+              </div>
+              <div class="flex-1 space-y-2.5 min-w-0">
+                <div>
+                  <label for="f-doc-title" class="block text-xs text-[var(--muted-foreground)] mb-1">Judul Dokumen</label>
+                  <input id="f-doc-title" type="text" class="ui-input w-full px-2.5 py-1.5" placeholder="KARTU HASIL STUDI" />
+                </div>
+                <div>
+                  <label for="f-institution" class="block text-xs text-[var(--muted-foreground)] mb-1">Nama Universitas / Institusi</label>
+                  <input id="f-institution" type="text" class="ui-input w-full px-2.5 py-1.5" placeholder="UNIVERSITAS KUNINGAN" />
+                </div>
+                <div>
+                  <label for="f-address" class="block text-xs text-[var(--muted-foreground)] mb-1">Alamat Institusi</label>
+                  <input id="f-address" type="text" class="ui-input w-full px-2.5 py-1.5" placeholder="Jalan Cut Nyak Dien No 36 A..." />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Biodata Mahasiswa -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Biodata Mahasiswa</h2>
+              <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer">
+                <input id="f-show-photo" type="checkbox" class="accent-[var(--primary)]" />
+                Tampilkan Foto
+              </label>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start gap-3.5">
+              <div class="flex sm:flex-col items-center gap-2 shrink-0">
+                <div class="w-20 h-[100px] rounded-lg border border-[var(--border)] overflow-hidden bg-[#1693d1] shrink-0">
+                  <img id="editor-photo-preview" alt="Foto Mahasiswa" class="w-full h-full object-cover" />
+                </div>
+                <div class="flex sm:flex-col items-start sm:items-center gap-1.5">
+                  <label class="ui-btn ui-btn-secondary py-1 px-2.5 text-xs cursor-pointer">
+                    Unggah Foto
+                    <input id="input-photo-file" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <button id="btn-reset-photo" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Avatar Default</button>
+                </div>
+              </div>
+
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0">
+                <div>
+                  <label for="f-nim" class="block text-xs text-[var(--muted-foreground)] mb-1">NIM</label>
+                  <input id="f-nim" type="text" class="ui-input w-full px-2.5 py-1.5 font-mono" />
+                </div>
+                <div>
+                  <label for="f-semester" class="block text-xs text-[var(--muted-foreground)] mb-1">Semester</label>
+                  <input id="f-semester" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="f-nama" class="block text-xs text-[var(--muted-foreground)] mb-1">Nama Mahasiswa</label>
+                  <input id="f-nama" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="f-prodi" class="block text-xs text-[var(--muted-foreground)] mb-1">Jenjang/Program Studi</label>
+                  <input id="f-prodi" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="f-tahun" class="block text-xs text-[var(--muted-foreground)] mb-1">Tahun Akademik</label>
+                  <input id="f-tahun" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Cetak -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Keterangan Tanggal Cetak</h2>
+              <button id="btn-now-date" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Waktu Sekarang</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="f-print-date" class="block text-xs text-[var(--muted-foreground)] mb-1">Tanggal &amp; Waktu Cetak</label>
+                <input id="f-print-date" type="text" class="ui-input w-full px-2.5 py-1.5 font-mono" />
+              </div>
+              <div>
+                <label for="f-print-source" class="block text-xs text-[var(--muted-foreground)] mb-1">Sumber (dari ...)</label>
+                <input id="f-print-source" type="text" class="ui-input w-full px-2.5 py-1.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DAFTAR MATA KULIAH -->
+        <div id="panel-courses" class="hidden space-y-3.5">
+          <!-- Tambah Mata Kuliah -->
+          <form id="form-add-course" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Tambah Mata Kuliah</h2>
+              <button type="button" data-action="open-bulk" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Tempel dari Excel/CSV</button>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <div class="col-span-4">
+                <input id="add-kode" type="text" class="ui-input w-full px-2 py-1.5 font-mono uppercase" placeholder="Kode (UNIV0W01)" required />
+              </div>
+              <div class="col-span-8">
+                <input id="add-mk" type="text" class="ui-input w-full px-2 py-1.5" placeholder="Nama Mata Kuliah" required />
+              </div>
+              <div class="col-span-3">
+                <select id="add-jenis" class="ui-select w-full px-2 py-1.5" title="Jenis">
+                  <option value="W">W (Wajib)</option>
+                  <option value="P">P (Pilihan)</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <input id="add-sks" type="number" min="1" max="12" value="2" class="ui-input w-full px-2 py-1.5 text-center" placeholder="SKS" title="SKS" required />
+              </div>
+              <div class="col-span-3">
+                <select id="add-nilai" class="ui-select w-full px-2 py-1.5" title="Nilai"></select>
+              </div>
+              <div class="col-span-2">
+                <input id="add-sem" type="number" min="1" max="14" value="1" class="ui-input w-full px-2 py-1.5 text-center" placeholder="Sem" title="Semester" required />
+              </div>
+              <div class="col-span-2">
+                <button type="submit" class="ui-btn ui-btn-primary w-full py-1.5 px-2">+</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Filter & Sort Bar -->
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="search-course" type="search" class="ui-input flex-1 min-w-[140px] px-2.5 py-1.5" placeholder="Cari kode atau mata kuliah..." />
+            <select id="filter-sem" class="ui-select px-2.5 py-1.5">
+              <option value="all">Semua Sem</option>
+            </select>
+            <button id="btn-sort-sem" type="button" class="ui-btn ui-btn-secondary py-1.5 px-2.5 text-xs" title="Urutkan berdasarkan Semester lalu Mata Kuliah">Urutkan Sem</button>
+          </div>
+
+          <!-- Per-semester IPS quick summary -->
+          <div id="ips-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+
+          <!-- Editable Course Rows -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+            <div class="grid grid-cols-12 gap-1.5 px-2.5 py-2 bg-[var(--secondary)] border-b border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">
+              <div class="col-span-3">Kode / Sem</div>
+              <div class="col-span-5">Mata Kuliah</div>
+              <div class="col-span-3 text-center">SKS • Nilai</div>
+              <div class="col-span-1 text-right">Aksi</div>
+            </div>
+            <div id="course-list-body" class="divide-y divide-[var(--border)]"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SKALA NILAI & FORMAT -->
+        <div id="panel-settings" class="hidden space-y-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Skala Bobot Nilai</h2>
+              <div class="flex gap-1.5">
+                <button type="button" id="btn-scale-uniku" class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">Skala UNIKU (AB/BC)</button>
+                <button type="button" id="btn-scale-plusminus" class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">Skala A-/B+</button>
+              </div>
+            </div>
+            <div id="grade-scale-editor" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <p class="text-xs text-[var(--muted-foreground)]">Nilai Mutu dihitung otomatis: <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">Mutu = SKS × Bobot</code>, dan <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">IPK = Total Mutu / Total SKS</code>.</p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Tampilan Dokumen PDF</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="f-header-color" class="block text-xs text-[var(--muted-foreground)] mb-1">Warna Header Tabel</label>
+                <div class="flex items-center gap-2">
+                  <input id="f-header-color" type="color" class="w-9 h-8 rounded border border-[var(--border)] cursor-pointer bg-transparent p-0.5" />
+                  <input id="f-header-color-hex" type="text" class="ui-input flex-1 px-2.5 py-1.5 font-mono uppercase" />
+                  <button id="btn-reset-color" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Asli</button>
+                </div>
+              </div>
+              <div class="flex flex-col justify-center gap-2 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                  <input id="f-show-watermark" type="checkbox" class="accent-[var(--primary)]" />
+                  Tampilkan Watermark Logo di Tabel
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                  <input id="f-repeat-header" type="checkbox" class="accent-[var(--primary)]" />
+                  Ulangi Header Tabel di Halaman 2+
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Distribusi Nilai</h2>
+            <div id="grade-dist-bars" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: LIVE A4 PREVIEW -->
+    <section id="pane-preview" class="hidden lg:flex flex-1 flex-col min-h-0 preview-stage">
+      <!-- Preview Toolbar -->
+      <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border)] bg-[var(--card)] shrink-0">
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="font-semibold text-[var(--foreground)]">Pratinjau A4</span>
+          <span>•</span>
+          <span id="preview-page-info" class="tabular-nums">2 Halaman</span>
+          <span id="save-indicator" class="hidden sm:inline text-[var(--success)] ml-1">Tersimpan otomatis</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" data-zoom="fit" class="zoom-btn ui-btn ui-btn-secondary py-1 px-2 text-xs">Pas</button>
+          <button type="button" data-zoom="0.75" class="zoom-btn ui-btn ui-btn-ghost py-1 px-2 text-xs">75%</button>
+          <button type="button" data-zoom="1" class="zoom-btn ui-btn ui-btn-ghost py-1 px-2 text-xs">100%</button>
+          <button type="button" data-zoom="1.2" class="zoom-btn ui-btn ui-btn-ghost py-1 px-2 text-xs hidden sm:inline-flex">120%</button>
+        </div>
+      </div>
+
+      <!-- Scrollable A4 Pages Container -->
+      <div id="preview-scroll" class="flex-1 overflow-auto p-4 sm:p-6">
+        <div id="preview-pages"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden Print Mount (unscaled crisp A4 sheets for window.print) -->
+  <div id="print-mount"></div>
+
+  <!-- BULK PASTE MODAL -->
+  <div id="modal-bulk" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-xl rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <h3 class="text-sm font-semibold text-[var(--foreground)]">Impor Massal (Tempel dari Excel / CSV)</h3>
+        <button id="btn-close-bulk" type="button" class="ui-btn ui-btn-ghost p-1">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Tempel baris mata kuliah dipisahkan <strong>Tab</strong> (langsung salin dari Excel/Google Sheets) atau <strong>Koma/Titik Koma</strong> dengan urutan:<br/>
+          <code class="px-1 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">KODE, MATAKULIAH, JENIS (W/P), SKS, NILAI, SEM</code>
+        </p>
+        <textarea id="bulk-textarea" rows="8" class="ui-textarea w-full p-2.5 font-mono text-xs" placeholder="UNIV0W04, Agama, W, 3, B, 1&#10;FKOM0W01, Algoritma dan pemrograman, W, 3, A, 1&#10;SINFCW02, Aljabar Linear, W, 2, AB, 1"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+            <input id="bulk-replace" type="checkbox" class="accent-[var(--primary)]" />
+            Ganti semua daftar yang ada
+          </label>
+          <div class="flex gap-2">
+            <button id="btn-cancel-bulk" type="button" class="ui-btn ui-btn-secondary">Batal</button>
+            <button id="btn-apply-bulk" type="button" class="ui-btn ui-btn-primary">Impor Baris</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="no-print hidden fixed bottom-4 right-4 z-50 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-lg px-3.5 py-2.5 text-xs font-medium"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==================== EMBEDDED ASSETS ====================
+  const DEFAULT_UNIKU_LOGO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACYAJYDASIAAhEBAxEB/8QAHQAAAgICAwEAAAAAAAAAAAAAAAgGBwUJAgMEAf/EAFMQAAEDAgMDBgkHBwkFCQAAAAIDBAUBBgAHEhETIggUITJCUhUjMTNBUWJyghZDYXGBkqIkU2NzkaGyFyU0REVUg5OxCVWjwcImNmV0pLTD0dL/xAAbAQABBQEBAAAAAAAAAAAAAAAAAgMEBQYHAf/EADcRAAEDAQUGAwYGAgMAAAAAAAEAAgMEBRESITETMkFRYXEGIsEUgZGhsdEWIzNy4fAkYjRCQ//aAAwDAQACEQMRAD8Af7BgwYEIwYMGBC+V2bMfOnGEui67csu13Fw3XMs4mMb+cculKANPVT6a19VMKRfPK/uu7yWjskIVOPjB1CV2TiHWHvINy/1P7uFMY57sLRekOe1jcTjcE2t03fa1lQZTF3T8dCsR6OcPlxSHV6h2+WuFwurluW0aizHKqzZm81x4RfKhzFj9es6a6/dphbYKxbjzTus5hNvPZpTY8CkxIr6Y5sXd3x+Lps7ga/dwwltcl18sgid/XmoikP8AY9qhzZMPecnTeF8Ap4Zqqujov+RJnyGZ/hNtfNL+izLmclUd357Z7XF/3kzKirBYKdVjb4CC3+ae1T7uIYEfOwmi7ErvzUhFV+rcznnySbnZ3jIdmn3sPfaWVmXVjKb61bLimLrtPjDfuj95ZTUf4sTDeq9tTXq62KKXxbGx35MII6nP+E57FI/ekPuCSq0uUjn9bLUVKyltZmRKfW3uls60/QqlwbfeEsXhZXLOysnnqcTeaMjYMsfRupsPycq+y4Hh+9pxnbryJyqu1ybx5ajeMlC/tOEMo5xq9dSS2UP46VxTl58mK7mzMwtiUjr0jf8Adk8AtnunuguNN0fxCH14sKe3bPqfK6+M9cx8Uh0VVFycPgfsnKYP2UlHpP454g6arDqTXbqUUTOnrEqeXHrxrCgzvnKK7TY2LPztgzWrenbE6BE1ee6mW0FPfTqWGay25YsK+lG1rZyRSdkzavAnJVU1RjsvZVr5r4+H2sWzoi1uIXFp4jMIjna44dDy4ppcGOlFZFw2BZFQFUlB1CQcQlSvppjuw0nkYMGDAhGDBgwIRgwYPRgQuPqxSeeHKLtfKERg2rY7ivJ0GpnANFOLp6prF07tP/XEX5QnKPUsd9/JvlwKEpfjsdpqFxIRCdfnFfWfdD7a+ihLdlllfcV8XhJNoR+o9k1FtVyXtJJ7/cqV4iTT1edX/R9nt93CvIyMzTG5g4/ZMSS4XbNovcf7eVjJX5e5v5jM3F9qOLzupXxrC1I3hZxyde1prXQmHrVUr9/DG2PyaGAJpSOa7pvOrjpJO32OpKKb7PJQ/ITmvvcHsYtawcvLVy4tooe2WSgVWPevHzlTeunyn5xZXtV/dTs4lOMhafiaSW+Gl8kfzPcqVT0TWu2k2bvkOy627duzZos2bdNu1RDQigimKSYD6hEegcdmOQAZ9TjxD3uZVmsM04vLg5dN3cknvCTYs/Gk2FNOpka+nzXRTo24zLWPkzbnxU3RS7BgwYaTiMGPn4/YxFsvsyrOzPt3wtZ0uDoRIhcMz4XTYqFp0qpdYcOiN5aXBuQTaydzWnbV52+cFdkGymI4vmHierQXeAvKBe0OFozJ5N81DsXC1mJqXnbp11LW9ImJPm1PL+Trl5/3D4/brhrsGJ9n2tUUDsURy5HQ+5Mz08c7bnD3pCMrs274yR2qWus8uyxU1dy+th4ZC7i606+518SRD6Uyp/8AvD5ZcZl2hmpZiVz2bKg9ZlwKpnwrNz8tU1Q7BUxV+a2ScXf7grjg3aVv3imOkJMA1Ivxp1UXiY+cD1H1w9HdwpbBW/Mpc2ndx2c0rb95x+gZu2XJ6m8oj5fR0KAXYVH8JY3tn10NpNxQ5PGrfsqxwkp3YZDe3gfutm+DFb5O5w2vnNYYXBAGbdwgVG8hGOK05wxX2dIH9HdLtYsjD6kowYMGBC4/6YX3lJZ9nllEN7Os1IX1+TSZUZIU4hZJdWrlX6unTTtVp9GJ9nNmtC5O5VPrtl/yheniI9iPXeOS6iY7P219mlcIfa0Be9/5mGs7d89zDusidPnyqepOIaU6ymnspp8IiHaLQGFsa0XySG5jRmUxLLhua0XuOiymVuVkze11u4JhJvaka3ObquwuNahqce6SIvK4P/h04y7OHgtu24KzrTZ23bMWmwjGQbpBsjTqesirXpIi8tSr5ceOzLMg7Ashpa1uIbpm16yp8SjhWvSayp9pQ69NcSDHP7bth1fJc3KMaD+8VOpaXYNv1cdSjFfZt5pNcsrcZmhGeFp2TWJCMjt5ukz0DqUVVU2V0JBTy+ns0xIrlvW27QeQTOdf83XnJFOJjkwT1Equf8I+ssLfyjVVT5SDBst5ppa6Ztx/WPD3lf8AhJYLBs9tbWRwy7pvPwXldUOghdI3UKEz165q5hTiMC/uSamH8iZczta2P5sbmPa1kNd5uR7SiqmzDAZIZDx+ViCs9LJsnNzu0dwoTFPS1YI14qoIauI9tR41j4jxG+SazjThb6nDqBTvh6rBauzxiTRNFMkA9yuoy+vGTzyua97SzaseQtCToAqspCqsQ5U0tZEkyQLdKdwtBFoU7NfZxbW1U4p3WdTtEbW/O7mUizaaSUNc4lzj/cle2DEasK+4LMS0wmoKqiRpnuHzBzwuGC9OuiqPZKn4usOJPjJPjcx2FysdMijCu5xcnZyhc7nMPLiLVdqKqE9fQrJcmrxFSvEbhgsNRrqr1iQ26Sr1eLFpZqZq/I1RG1bWTbSN4P0qqoN1q+JYJV4edOdnY7odZQsfOT6+nZPIZjK3BNvZp44kJAufO1NSiyYulQH6Bpw9AU6uLGikmov8lhHY8R1CblpDLHicDhJ169Ev1m54ZnW2kk5ZXApe0OOoCip7SLwNhcYJutNDFUfJoWEsNtaF1xF7WPG3Zb6hnHyKO9R3oaVALVpJMx7JiVNNcKpnszjY3lUv0ofQNHsC1fyaaVP63vjAFC9skx6fdxZPJvmm8JkZe0lJKaImFn37rUCerQjRFNdXT8RKY0du0NPLQxWhDHgc45hVNFNIyofTyG+4K/MV9mrlTE5nW+kNF/BlwsNRxMwCeom5V8qalO2gfbD/AKsS63Z+Ium1Y65YN3V1GSDcXLZYaaNYH9HZL10xk8Y+GaSmlEkZLXNKtnsa9uF2YK17tpC+sps1nN5W4wrGXjDmKFw28SniZFCvF8YkPEmp/wBWNgWWWZNuZr5bsLztlfU0dDpNE/ON1addI6d4cVfnblUpf0IjcNsppheMMiXMjPhF+j1jZKl3S7Bdg/iwreWGZy2SOZgXu0TdfIqaW5tckVRPSTBahaN/u+yomXCY/wD2OOk0Ne20ods3J43h6qmLXUsgjdunQ+n2Wyj0YMeVg/ZykW2ko9ym5aOkhXQWSLaCiZUoQkNfVWlaVwYfUla5c18w3WbWdMjeMkDmts2w4UjLeik+KrlxRTQS1A9Kih6RH4MNPkllipl9Ziz+eTSO7JrS4lVQ4hR2ebaJ1/NpDX4i1lhNsp6ivdFnnX+s32iX7XmrGxouueKLxXVuhjipG5NcMR6pFnsxySSO1BuHZccGDEUv7Ma2stIeKlbpd80ZyUmjFiv2USUEi3h+wOjpxh2Mc92FovKs9EtPKQkJh/yhDBh/Srai2DqHSPq84NxVwZ/HVBNPGdzykIm+LJsbOu2l97HEqUM/p2mwuCpoFWnZNNwG7r7+JVyjrAeSDNnmdb6Crt5FNCaybNsnqUeMKlr3iWzrKIlx07wa8LU9UmDtSYbWnIJkwuVFEJBrr1IuRooBg7Durho63apjpFjU7KqCCop8pIjcRzB1WfrpTFJJHNuPGS5MrtncrM3429bfXU0SAczkGfzbzd8QgY+0Gsae1hwL9sdvnFalsXRbNx+C3TQCfxjlZqLlFZNwnShJrJ7aFs90to4S6+zA4tgHzpS6JJ/ZqIvw4cDkxSpzHJ/YM1lNZxr5Zh/h6tYfuUwjxjSNicKuPeBz96k2FUSbEZ3FpyKX4ou8IvOqbYSMg5tuRiWKLOQc2tKKAL9RTxiWpTYJaQDyCY6h3mO6Pup7K3ZMW+zzPzEN5E7vnQ+H1NPH3fq8lcd0nMOqT94TCTRR9LSN1PUGLHtOXNVubt0P+EHw4lNyZUq2Za0pJxbfnszZoMHE0ujqJWSbrtyq+LZ6dJ+PH9VilgpHVDXP5DLuujyVVLT+zioaHPkzcSOB0Ucy4su+Lsu+6YSHk49BVs+F5IXNNKE8eKprjtQ8V0VVMaCYajMQ4MXjdco05PnJkaMId4o+eNQ5hGrvNOpZwoRKGsoNNlOHxh4gmSrugcosKtHG9aylsLERI9UxScJmkp+xY9mMJyzZVws5hLYR6qcc6eEP6Q/Fh+4cR6eL2qsjhdu6n3Kkt174pTCD5W6DkDmqTgXqvyfkr7uR25cPZY1JR45cnqUNOg+LpWvuUxe1xKnlryKovLdyomF43oioq4bdpEXKm9drH7CSRbv3sUYqkq/y0RCLbpqqkxbqt0D4RPRoPQX0V06cZ6SkJiSuRzPSvOLhuqccCgKSPnHK1fNtEB7CIfhpxljotfZu3MTXENhZmfRc6p6rCZHayONwTB8lp6r8jbtt7o5jGTmpmPZRFwiCxJD9Smqvx4vrFUWjFQ/J/wCTw8kbtkmxrIbyWmXgdVy7U+aS9fYRTxY9vzbK5LPirkjf6HKNEXiOvrbtQaHT/XHKLWLZqqSojHkJNy1VO1zY2xu1ACyGFe5R+W7eHlV8x2DOpwktpa3G0BPhRWPgTe/UXm1PgPDQ4imaCQLZF3siaesCgH/Cf/lzwmya+SjqWPj7HqEVMDZ4yxyX/ku5woZduJPJ+/5LcxDFGshb8ouRVpzep0Em9a+yRUrT4/owYW+XfE0uC3XxFqqpBlTb9ZpVwY6ZVARyloVfS45YmvKk2UgaLoskPzF9oiX2OqjjYvjXHaqqcJdqxlw+B8weL2BpICP/ADxscV/pB+/jJeMW/mQu/wBU9Zn/AKfuK44qzlAWLMXxlg2+TzPn0tCvhk28cZiIv092aSqHF0bSTVPT9OLTxT2f9537YERbNz2hIMm7LwgTOTSkWu/blRVPxG907DAd4OjUNe3jN2ZtPao9jdj4X81NqMOzOPS5L3YWb94ZdOAty25xuqzbHo+SF2Aogsw/RpFXYsl7laKB3cYSScOHl/uZKNs9vbMW/wBS7yMRkRcooua+VVtTdhUAPtJ97q4su4M8Ht1R4ML2yHsy4zENO9cyOoQ2+XRvW5GP7cVk6RodzNnluWQna0UQqA9jkZtaQQ26fFmiCiY1RLb1tJafZx1SzIHe0baSmLHHUg5HuFlquRuyLWzBw5EZ/FRG5XHPL4bM/mo1pv8A/GVLT/AGLXyNzFvCBmEcvbVj45ZWekUz5y8TIuZ8OlRTRSvFsAMVLcbc2d/g8PzUo0FJMv0yW3g+4W3EpytvJrYOa8VdT5go9bNgUSWTR07zSono1Bt9NMOWzFtY5GubeeA+isrMw7FuFMa7ibQsDl62s8eNXCjW6UHi7UFj8THSxkIE4EfRVceD6DP28ZnLzN9GW5WmcdsTFsLxkdDoJquJJwepPdtx3ZVMdPkMS1j7NK4rDP8AuZvc7CxMxIFB40TKLk3sfzwN0pqaLNnIHsGtfLucTrOC1HcRbt+5jtLsWcI5iNYeCQjCRERbpmoCVS3g12l4tVatPfr5ejGcsuV3s+GTUX3q6lgc/ZuvvxZLDZBQSS2Vl1Zn2OwUZSz9V81t+NkabxGNZJOKqJNBGnTsOvW6e5SnUxQuYGYUrmXeAXPMR7ZiuLRNqLVtqIQENte17RYYPL3M6Cys5NMDMS8XLO0paTlVWfMEBIdXPFiBNQqlTRtEcKq4V55IOXJppo79ZRXSHVDWWrZgsWJz55ZpG8cj9Qm6reLSb7lkrEV/7PuYo/7Ndk3T/Un4wP48TbL68J6w5R9clLFhpO5VN4g1k5KVLmkc2/NpIgnU9RfOHq6fdxCbCbmce/mN34qUd71HvGimOgD+LZiSWusyh24PLyyfir0mdZKkvKz6nNQ4uEEmu5qmA0p3tRfTjYVse1pQ1zC+/gDd8Vk2Oa2qc5rgM9SPou5/cF950Xei1CTpelwJ6hYx8ahpioQj2jvz06hDT+cUMj9A4d60rcSs/LuBtJs45wlExyLAVz+e3adB1/bhZnXKPu6ItM2ttZd2RZzBsBKqKm7J0iiPpKiKKaQ6viwwmVi11PcmLZf3w4UcXA7Yi6fEaYpFvFNp0GoDsoOkSEdmOdeI2TsjY2SIRsByF+fUrQWfs3Oc5ri53EqXYi+ZfBkfex/+AP8A/wBueJRiBZ4SAxvJnvx4f+43CXxGOin8WM1StxzMb1CnyaLX9LsTfTVtMu5BVP8AYSQ4MT2yYFSd5QreFSDe1aWuoVR7v5SjT/ngx1eu/XcqmgbfA0rw5islYLO7OqITDS4RmSmUR98aOQxsIj5BKYh2cq240nrdN0n7pjQ/+eE/5S0ElC8tDnKydAZ3dbo6i76yBVTKn17vRi/eT9NHNcm+2ecqa3kc3KGdfrGxVR/hAMZvxXDjpYZuRI9U5ReSokbzuPorKxHb+0fyWXGZ223uYE45ZUoZx1XwgOqqPTSvW2dGJFjlxgpjExP2b2vVmc0jUbJcnd8wbvvkXm7EJrAKqbGOkSctNNemmgxWLhxxk3uUBtFW9sZGTztRTqydz3M4bEHtCKSqin8OLZv/AJN8j4YeTuVjyObpO1icOLaktSTcFK8RG1VGldzqr82Q1D3cVfcuVub9vWLI3RMQkNDMY/dk7IH3hB0CVSoKiySYBQOCldfGWOj0dZZkkYkknf8AtLj6KilgqzJgjjbnxuUM8BHJWeEPPOFHyugd48R4S3lOqoBd4fXiHuEZOHkAi5vdmS2oGsiAaU3Oz0bOwr7P3cW6llvb+7/L5Sek1fz60iol9oilpEcYS58r3ryAcs7euByrqDUmzmz34gpTpE0luumVK+vVTDH48smok2dzm8Lzp71oIfBFrUrNq0tdxIB+in2b8nHvOTZlNKs/NFFyMdpR4vHVjyT3X11UT04uHO+IkY3kn2Zz9vQCgX0MvJ9rm4J6QUP4SLCn2pfhxTNpblwQybh7a0i4u9vFPOEkXbdmpwn+gqoQK7R9AYtl5nRmJIQkFEXXLRdwxcstIxk0xNimgMkib9NkIo1HpTMQW4Otq7WCCCONrgDeHX3djp9UNdMMIDf0ydeet3yXiu960Z/7P3LWKVpodSDkXQCfYGhLKGX48UTFwzm66gqpRVtAU8pBwqSWz0D3Ufa7WMxNvZnMpG3rKtxNu4Z21Ft4dQzMuaoppFpWJUx7StQ6o8WnE7b5dMjT/nuclZFX802XJi3D2QSS2dHvFhltvUFiR7OqcXOJJwjrzTkVg2havmpwGtP/AGPoo68aHV3HUOMbv45urqdRCrpZim7T06QT3qPEGny7PTiVt5DIVZP+eMm7/thxo61tzijxH9y9P4MYifsxCFiDfW1KTKT3Wmg1YrLk+ReOFFKAmjoU4uIi7JYmSuRWeCMjzD5N2q76uqRRnCFuH1gSW96PqxYRW9ZVrs2+0fGRlrd/Coa6w7Qsd4hcGvvzXigX+TCeYdtsrZyxvu55R7KItmZ3e+0t26lS21V3JKFvNACZ9Ts4dA/OH2/axUOVGR7Wwn5XTcUmnOXUokSCblNHdNY5OvWTbJltrxdpQuIvoxbmMXblXDUTXQkuaOLjeSrGkY5kf5gAPRGKh5TEgDbk5v43eaCmJFhFj7puBM/wJni3sLpyopgFp2ybSBThBZxPOg9lMdwl+NY/u4bsGD2iuij6g/DNFbLsoXHoo5ySGHhXlWZgT278VHQraNrt76ilFP8A4sGJlyHIfe5W3bfK4Uqdw3AtVKuzb4lClEw/FVTBjos7y6RzhzUCCMNja3ovvLgtwqZaWzmU2SqatrSw840/3Zx4tT8e6xhuS/cCTa6Lqsnea0noJ3HH/bsRcfvFE/jwzt+WmxvrLSds6Tr+SyzFRmZbOpqHZQvhrsL7Ma5cu7ll8vbhjZaUbqBMWJKKR0yhQPGGz804/B4yn6rEerpfbaOWn43XjuE292ymZNw0PvTwZhXLdUEwiI2x4BnLXHNOyYs/CS5JM22xMlTWXIeIhEQ6o9JY8tjPJCEfHYl330hc12GCkmoqiy5sKKZlTUgNKVLqauEa8WjEtesYq4YPdLc3es1gFdFXi09XUCgkNaEP1jXC/wA27kofOXK23JFROEXbLPridwcFTUmCaadUE0h6N46VXUU61fR2e1jn1OxsrTDpqeuSuHJjsdayLdyzWbOW6bhBcCSUSPiExqOkhL68Ye1rpY3XFKroBRq+alzaRjVVEzWjl9NCJFTRWtNvFjOYgPY6Ny9Sl3HbDrK26UrVkVVDt5we6t6XW6pj2WKxehYPIG3zge1gw1EzDRFxQLuDn4xvJRrwd2u0cBqTVp9WEuv1zTLjNyUsqFuNJtFskU9yF47zebw+LdtVR2GugNO2fp4cRZrKNa4vh3uI4dwttYniG5op6kX3aH7rOSbR6fNpSIUbt5uOVF0xXWDUmZUGokir3kVAI0zHunjzL5n5Zy8BC29ltlkwta5U98hHyRvW64wPOOJ0s2EFCLefm+AOnu9XEZbvbimG5vEbolVm49YretJwqiH+KaZ6sdDeYevHCLZtmQm+VX1btKEgN7IrbOtvkxE6hp9wcXllMtCggdCCDfprkfgnLSgoa+YTHhrcW5jr5lPI+PZRUW2jY1um3atgFJMQ7tB08XeLHNVVJs3WcuXCaSCYb1RVY9IgNPKRFXq4gbi4J+Bcbl/dbNL9Fc8A4ji++NBEv2YsjIa3oDNSYmpG9DrcFIN2mTRs2RLwEsJjqFT9OsNacQKFsH0Dig/D9QSX1Dhh1Jz9blZVVuwU0F7BfwGY9CVKMm7MdXZcbPMibZqN4JhqVt5s5T0qP1qjpq/UAuqnQeFGlff7uGExyIjNTWeOOJbi1rQ1guA0XPaqqkqpDNIbyUYqC/8AOOBt/MNG34e5Hj2ZiQM5C2YuEcSSjklBpuwNVIdiOmnTTp97FjT0w3bGMEznIplcsi3W8DoPz88sA7aV3e2lSGlfLiloB5nJdLtFhI2jbbI1llGC932s+WYuI1UR1LEq2UDx2kuHTt068TaOBmb36d7vqoryrms+4lrvs9pPKW5O2+q41CUZNIbh0iVPWPq9WEnz/vXwrmBfNztFN6k0021E6OLXutonUfeXUV+5hvM2b2rlvk5IzTNTeym6GOiRWPUSztXgR297vl7uFHygsat88pa0bL/pETa4DPyy1fnlALxVD9o1a6vqrjU+FafDta264DIdz9lWV78bmQ8zeewTwZN2SOXeQNp2Uo38fHRyQuB6PPlTWrXy98jwYn2DGgS1xpTZTpwjfKtskbCzxjc0miCY2/dWmLmeDhRdgPilC98KbPgw8u314h+ZVgQmZ+V0xZE+FKs5FuSYqaNRN1KdIKj7QlsKn1YVE9zHBwTcrBI0tPFUXyarzq5tlzljKuNchbwb2PIz1E5jDLYn725LxVf8PFh37Z0rOxjh3Zsu3tq5XIJs1pwGiarrmVFONFNQukK7DMg9rCSWxIXlYN9+DXaaaN+2I8JMm58IyTevDUNv5tZP0/qyw+to3ZD3tZEbdlvOTWj36O9TofCQVpwkmdOyYFwFjI+IrPNJUCrg3H/I8QnKKVz2mOTeH9vVHWmNv2dygJK2bBFyxt+0IoGj5izDnDu45Rz47YqXSRkAj5zsEp5RHF32vdcPdse5WjVNDpktzWSYmY75gvTrIq0GteKn7MeK+4q7HGXUy0y1fR0Lcr0C3bxwhwkVeEj2js8Zp6plqxQEy/iso7IjYSx5h6xmxlCaxKUq1JsTZPdick+ka1/paIeMMlOp1NHU1YqsDaz92n3JUzcTVdTECLK4AdL1YZj5hsWaqxK8xRlBUTCpFqroNVI1BH6NeMdZ+c9u3Cy0S3OGK6rt0kxV5isKcq2Q06pBMNNSBvx9Y+jb2q4shusi8Zg8ZuE3CCnVVRMVRP4hxAwS03l0Tl+NQmmUVpEH5ZIXk+X/AL45umQJYPdIVqbMYSMyNimd0S8q/vu9pNrJ7neMzlSbEpuk9Ab5whoWcbKd8/e1YtXBgFZOL/Mc0YFBTynt9GgUhLkveE0/3C43Rp/5axKB+HHut+wwhJ2sy5vS7rgdURJBIZeREkUqF1tKKQJp6ujrEOJZjrduG7Nmbx44TboJASpKnwjpp0lX7MG2lf5b0LsxHbrvKCtVrVo8nLeaTDpEjjo+XkU2PPFKe0XTp9ZUHFdXLyhrKT30RAXE3j5WlE1mzqdYrNmb5Oo0UrRuupSidTIOpr4cQ1rAJSV7v4CYhGt/eFUFLktC5ZVmm+FwgoFN6wfFp2JpjXoEvVXh4h04lwUDt+XLojGswjcF0yVwXREStp3FLRFyrDRpPWpVFV1CrUQFJRmoe3xGiuok1u6rq+q1rCs9W1bcbeEnnhO4F2jdvKSf95JBPQHD5Or6utj5YmX1qWIzcrW7akXb72SFEpJCI3gtzMNvUGvRw6i4tI4iefGZTix7MRgLccaLsn9SEefW5glTzzwqexSvD6z0YWcVXKKamGpCbe9sTS53BUbyhMyms9mA9W5yB21ZYqIJkPVdyNeFY6e5TxI+1vcXjyRMt3lnZNLXfPo6bju9akq7oXWSRqPiEfsCur48LPk9lmlm7ndH2mDbXY1oGm8mTPjF2vTpSb1LtVKvEfx42PY6KIo6WFlLHo3XqeJVVBie4zP1P04L7gwYMIUlGDBgwISs8rPJ99Nsm2cNkNN5c9vokL5okHFJMKdJD7Rp9Yft9nFQ5H5usbJnAljearEuJUSkNf8AZTsuAXXsgXUV+BTvY2BYRTOzIO6cvswZK78s7Uc3FZk3rWkYGOTElI5evWJJLtpH3Rp/04WWR1EJppt0/I81Gla5rhNHvD5jknBxG7qsi2bxYPEJyLSNw6jnETSQSTEXSKDhOoKACn1VwjFlZvytquDirMzAlbeVR4Ct6eT37cNnY3K/Sn8Bji+ILlQTzNMAvbL/AJ2kX9o2w61f+nXqJfdMsY+o8MV1MdrBc8dD6KSy0oX+WS9p6rNXPlNfZDbxQkwm9mINw3Qi5/YLYm0Zu0k3LR0jTVzkSECLh7Z9nEO0fJLJrM7N420tbUwUmswt2KTNRiSKaSYs2CRodGrp8bo7XtYtuF5QeUE2sm1O828O8P8Aqk8gpHKU/wA6lB/fidGlbl4Q/GnDXCwLSQ+beJ/QVOtiudUTwjDOw68Rw5KYCx/mY5VFfN+XvlBZLBxMTjO4HTbwc5lSdoaVEWWpNB2dCCg0JQlSMg7oiePZcGbk1b+dKtrzTdK34paQZoREi/j1lGMogoNN9+VhXSkvq1iAl0d7rYsWVsK3JiMnWMpFqKtp5uLaRT36w84SAdIh0FwdHRw4xjXKmzGzEI/mcg4Yg7RfVZPHqy6JroiApKEJVr1d2n93iww2op8Pnbn2S/Mo1nTdt32PcFjyVvqOHcc/liiXcKjuUieOFG6lWob4/N6lQAfLiv7anUSzBtPNCx29zXGbdu4t29YhzQnEuwMyooCijY66h0LDpLR2PJhiZi3Im4U2wTsI2lUmzgXSKbtDeiCo9VSg17VPRXHVMXBbltpm5nrghoYS6yr90ih+3VWmPYahrYw1kd507owhQ6Ksx88Bkck2jxhlOcJPIWUa85JyyqpU2qSgEVUxUT1H08XDwYmkFBQ9sW+2gbfi28ZFttQos2waUwGpVPYP2litJflLZSxusIeXkbpXH5q3mKjof80tKf48VncvKXvt+0P5N2xDWm1/v08vz5x726CopD8RliVT2RaFbusN3XIfNRpa2ni3nBMPed4QdgWQ+um411EmLQeFIOJRwpXoBFMe0odeGmEUu24L1vbMAObt03uYd4Ki1ZMUVNSca3p1Uxr2U0qaq1P0lrPHjlcw3153eikvMXVmZcSRkbVi0Al00VC4dqSKQ0TT9WrTtw2XJiyJfWSwc5k5htEivmZDTua8Xgtt2W4+oq9r7vorjX2VZLbKaXOIdKeXAfdQJXurHDIhg58f4VnZMZWQ+T+U7C0IvY4XHx799XrO3J+cVLb+72aUxYuDBiWpKMGDBgQjBgwYEIwYMGBCht65W5dZitNze1mw83XZpFVy3HfB7qtNhj9hYoKf5D1tIia2WuYNy2kdacLRZTwg1p8B1oX4sGDCmktN4KQ4A5EKtpzk3cpGCbGkg3s2+WfcRXJosf1irSgfvxW72xb8gVDWm+TxdUeqn5xzCIaxD422zBgxIFTI7yuN/cAqOaOIm8C7tkvOlfM3CU3QSmcMIA9VLeSAiH3irjl/K7MGpoDMzNkz/NA6dav9MGDDRMR1ib8Er2T/AHd8V1LXPM3Cek2ebtyF2UjrIKiZfYdMZSKyvzVmHFDtvk4SqSp9ZzPbtqX16166sGDA2pLP02hvYBIFIx2+Se5Ks2H5LPKBuGgfKK6bUs5nXoqmwBR84Aft0h+LFm23yIsr2jwX97y9w3w8GurRKOt232/qk9P7yrgwY8fUSSb5TzYY49xoCYC27StazomsdaluRcKzH5hg1FAej16adOM7gwYbTyMGDBgQjBgwYEL/2Q==";
+
+  // Clean SVG default passport photo (blue academic background, neutral silhouette)
+  const DEFAULT_PHOTO_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="450" viewBox="0 0 360 450">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1496d4"/>
+          <stop offset="100%" stop-color="#0f7db5"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="450" fill="url(#bg)"/>
+      <circle cx="180" cy="158" r="64" fill="#d9e8f2"/>
+      <path d="M74 450 C74 328 118 268 180 268 C242 268 286 328 286 450 Z" fill="#f3f7fa"/>
+      <path d="M148 272 L180 330 L212 272 Z" fill="#1e3a5f"/>
+      <text x="180" y="424" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#64748b">FOTO 3x4</text>
+    </svg>`
+  );
+
+  const SAMPLE_74_COURSES = [
+    {"kode":"UNIV0W04","matakuliah":"Agama","jenis":"W","sks":3,"nilai":"B","sem":1},
+    {"kode":"FKOM0W01","matakuliah":"Algoritma dan pemrograman","jenis":"W","sks":3,"nilai":"B","sem":1},
+    {"kode":"SINFCW02","matakuliah":"Aljabar Linear","jenis":"W","sks":2,"nilai":"B","sem":1},
+    {"kode":"UNIV0W05","matakuliah":"Bahasa Inggris","jenis":"W","sks":2,"nilai":"BC","sem":1},
+    {"kode":"SINFCW22","matakuliah":"Konsep Sistem Informasi","jenis":"W","sks":2,"nilai":"B","sem":1},
+    {"kode":"SINFCW21","matakuliah":"Manajemen dan Bisnis","jenis":"W","sks":3,"nilai":"B","sem":1},
+    {"kode":"SINFCW01","matakuliah":"Pengantar Teknologi Informasi","jenis":"W","sks":2,"nilai":"B","sem":1},
+    {"kode":"SINFCW35","matakuliah":"Praktikum Algoritma dan Pemrograman","jenis":"W","sks":1,"nilai":"C","sem":1},
+    {"kode":"SINFCW36","matakuliah":"Praktikum Pengantar Teknologi Informasi","jenis":"W","sks":1,"nilai":"B","sem":1},
+    {"kode":"SINFCW23","matakuliah":"Analisis Proses Bisnis","jenis":"W","sks":3,"nilai":"BC","sem":2},
+    {"kode":"SINFCW07","matakuliah":"Bahasa Inggris 2","jenis":"W","sks":2,"nilai":"B","sem":2},
+    {"kode":"FKOM0W02","matakuliah":"Basis data","jenis":"W","sks":2,"nilai":"BC","sem":2},
+    {"kode":"UNIV0W03","matakuliah":"Ilmu Sosial dan Budaya Dasar","jenis":"W","sks":2,"nilai":"BC","sem":2},
+    {"kode":"SINFCW05","matakuliah":"Kalkulus","jenis":"W","sks":3,"nilai":"BC","sem":2},
+    {"kode":"SINFCW04","matakuliah":"Logika Informatika","jenis":"W","sks":2,"nilai":"B","sem":2},
+    {"kode":"UNIV0W01","matakuliah":"Pancasila","jenis":"W","sks":2,"nilai":"B","sem":2},
+    {"kode":"SINFCW37","matakuliah":"Praktikum Basis Data","jenis":"W","sks":1,"nilai":"BC","sem":2},
+    {"kode":"SINFCW38","matakuliah":"Praktikum Struktur Data","jenis":"W","sks":1,"nilai":"BC","sem":2},
+    {"kode":"SINFCW06","matakuliah":"Struktur Data","jenis":"W","sks":2,"nilai":"BC","sem":2},
+    {"kode":"SINFCW10","matakuliah":"Bahasa Pemrograman 1","jenis":"W","sks":2,"nilai":"C","sem":3},
+    {"kode":"FKOM0W09","matakuliah":"English Communication For IT","jenis":"W","sks":2,"nilai":"C","sem":3},
+    {"kode":"SINFCW24","matakuliah":"Interaksi Manusia dan Komputer","jenis":"W","sks":2,"nilai":"B","sem":3},
+    {"kode":"FKOM0W03","matakuliah":"Jaringan komputer","jenis":"W","sks":2,"nilai":"BC","sem":3},
+    {"kode":"UNIV0W09","matakuliah":"Kewirausahaan","jenis":"W","sks":2,"nilai":"BC","sem":3},
+    {"kode":"SINFCW14","matakuliah":"Manajemen Rantai Pasokan","jenis":"W","sks":3,"nilai":"AB","sem":3},
+    {"kode":"SINFCW12","matakuliah":"Organisasi dan Sistem Komputer","jenis":"W","sks":2,"nilai":"C","sem":3},
+    {"kode":"SINFCW08","matakuliah":"Perancangan Basis Data","jenis":"W","sks":2,"nilai":"B","sem":3},
+    {"kode":"SINFCW39","matakuliah":"Praktikum bahasa Pemrograman 1","jenis":"W","sks":1,"nilai":"AB","sem":3},
+    {"kode":"SINFCW42","matakuliah":"Praktikum Jaringan Komputer","jenis":"W","sks":1,"nilai":"AB","sem":3},
+    {"kode":"SINFCW41","matakuliah":"Praktikum Perancangan Basis Data","jenis":"W","sks":1,"nilai":"B","sem":3},
+    {"kode":"SINFCW25","matakuliah":"Analisis dan Perancangan Sistem Informasi","jenis":"W","sks":3,"nilai":"BC","sem":4},
+    {"kode":"UNIV0W06","matakuliah":"Bahasa Indonesia","jenis":"W","sks":2,"nilai":"B","sem":4},
+    {"kode":"SINFCW11","matakuliah":"Bahasa Pemrograman 2","jenis":"W","sks":2,"nilai":"BC","sem":4},
+    {"kode":"SINFCW30","matakuliah":"Komputer dan Masyarakat","jenis":"W","sks":2,"nilai":"BC","sem":4},
+    {"kode":"SINFCW15","matakuliah":"Manajemen Hubungan Pelanggan","jenis":"W","sks":3,"nilai":"BC","sem":4},
+    {"kode":"FKOM0W04","matakuliah":"Pemrograman web 1","jenis":"W","sks":2,"nilai":"B","sem":4},
+    {"kode":"SINFCW40","matakuliah":"Praktikum bahasa Pemrograman 2","jenis":"W","sks":1,"nilai":"BC","sem":4},
+    {"kode":"SINFCW43","matakuliah":"Praktikum Pemrograman Web 1","jenis":"W","sks":1,"nilai":"B","sem":4},
+    {"kode":"SINFCW45","matakuliah":"Praktikum Sistem Operasi","jenis":"W","sks":1,"nilai":"C","sem":4},
+    {"kode":"SINFCW13","matakuliah":"Sistem Operasi","jenis":"W","sks":2,"nilai":"B","sem":4},
+    {"kode":"FKOM0W06","matakuliah":"Statistika","jenis":"W","sks":2,"nilai":"B","sem":4},
+    {"kode":"UNIV0W02","matakuliah":"Filsafat Ilmu","jenis":"W","sks":2,"nilai":"A","sem":5},
+    {"kode":"UNIV0W07","matakuliah":"Kewarganegaraan","jenis":"W","sks":2,"nilai":"AB","sem":5},
+    {"kode":"SINFCW20","matakuliah":"Manajemen Sains","jenis":"W","sks":2,"nilai":"B","sem":5},
+    {"kode":"SINFCW03","matakuliah":"Matematika Diskrit","jenis":"W","sks":2,"nilai":"B","sem":5},
+    {"kode":"SINFCW18","matakuliah":"Pemrograman Berorientasi Objek","jenis":"W","sks":2,"nilai":"B","sem":5},
+    {"kode":"SINFCW19","matakuliah":"Pemrograman Web 2","jenis":"W","sks":2,"nilai":"A","sem":5},
+    {"kode":"SINFCW16","matakuliah":"Perencanaan Sumber Daya Perusahaan","jenis":"W","sks":3,"nilai":"B","sem":5},
+    {"kode":"SINFCW46","matakuliah":"Praktikum Pemrograman Berorientasi Objek","jenis":"W","sks":1,"nilai":"B","sem":5},
+    {"kode":"SINFCW44","matakuliah":"Praktikum Pemrograman Web 2","jenis":"W","sks":1,"nilai":"B","sem":5},
+    {"kode":"SINFCW47","matakuliah":"Praktikum Sistem Manajemen Basis Data","jenis":"W","sks":1,"nilai":"BC","sem":5},
+    {"kode":"SINFCW09","matakuliah":"Sistem Manajemen Basis Data","jenis":"W","sks":2,"nilai":"B","sem":5},
+    {"kode":"SINFCW17","matakuliah":"E-Business","jenis":"W","sks":2,"nilai":"BC","sem":6},
+    {"kode":"SINFCP05","matakuliah":"Gudang Data OLAP","jenis":"P","sks":3,"nilai":"A","sem":6},
+    {"kode":"UNIV0W08","matakuliah":"Kuliah Kerja Nyata","jenis":"W","sks":2,"nilai":"A","sem":6},
+    {"kode":"FKOM0W05","matakuliah":"Pemrograman Aplikasi bergerak","jenis":"W","sks":2,"nilai":"A","sem":6},
+    {"kode":"SINFCW52","matakuliah":"Perancangan Berorientasi Objek","jenis":"W","sks":2,"nilai":"A","sem":6},
+    {"kode":"SINFCW48","matakuliah":"Praktikum E-Bussines","jenis":"W","sks":1,"nilai":"A","sem":6},
+    {"kode":"SINFCW49","matakuliah":"Praktikum Pemrograman Aplikasi Bergerak","jenis":"W","sks":1,"nilai":"AB","sem":6},
+    {"kode":"SINFCW53","matakuliah":"Praktikum Perancangan Berorientasi Objek","jenis":"W","sks":1,"nilai":"AB","sem":6},
+    {"kode":"SINFCW27","matakuliah":"Rekayasa Sistem Informasi","jenis":"W","sks":3,"nilai":"A","sem":6},
+    {"kode":"FKOM0W07","matakuliah":"Riset Teknologi Informasi","jenis":"W","sks":2,"nilai":"AB","sem":6},
+    {"kode":"SINFCW26","matakuliah":"Testing dan Implementasi Sistem Informasi","jenis":"W","sks":2,"nilai":"AB","sem":6},
+    {"kode":"SINFCW29","matakuliah":"Audit Sistem Informasi","jenis":"W","sks":3,"nilai":"AB","sem":7},
+    {"kode":"FKOM0W08","matakuliah":"Etika Profesi Informatika","jenis":"W","sks":2,"nilai":"A","sem":7},
+    {"kode":"FKOM0W10","matakuliah":"Kerja Praktek","jenis":"W","sks":2,"nilai":"B","sem":7},
+    {"kode":"SINFCW31","matakuliah":"Komunikasi Antar Personal","jenis":"W","sks":2,"nilai":"A","sem":7},
+    {"kode":"SINFCW28","matakuliah":"Manajemen Proyek Sistem Informasi","jenis":"W","sks":3,"nilai":"AB","sem":7},
+    {"kode":"SINFCP04","matakuliah":"Perencanaan Strategis Sistem Informasi","jenis":"P","sks":3,"nilai":"A","sem":7},
+    {"kode":"SINFCW51","matakuliah":"Praktikum Sistem Informasi Geografis","jenis":"W","sks":1,"nilai":"AB","sem":7},
+    {"kode":"SINFCW50","matakuliah":"Sistem Informasi Geografis","jenis":"W","sks":2,"nilai":"AB","sem":7},
+    {"kode":"SINFCW32","matakuliah":"Usulan Penelitian","jenis":"W","sks":1,"nilai":"B","sem":7},
+    {"kode":"SINFCW33","matakuliah":"Seminar Hasil Penelitian","jenis":"W","sks":2,"nilai":"AB","sem":8},
+    {"kode":"SINFCW34","matakuliah":"Skripsi","jenis":"W","sks":3,"nilai":"AB","sem":8}
+  ];
+
+  const SCALE_UNIKU = [
+    { grade: "A", weight: 4.0 },
+    { grade: "AB", weight: 3.5 },
+    { grade: "B", weight: 3.0 },
+    { grade: "BC", weight: 2.5 },
+    { grade: "C", weight: 2.0 },
+    { grade: "CD", weight: 1.5 },
+    { grade: "D", weight: 1.0 },
+    { grade: "E", weight: 0.0 }
+  ];
+
+  const SCALE_PLUS_MINUS = [
+    { grade: "A", weight: 4.0 },
+    { grade: "A-", weight: 3.7 },
+    { grade: "B+", weight: 3.3 },
+    { grade: "B", weight: 3.0 },
+    { grade: "B-", weight: 2.7 },
+    { grade: "C+", weight: 2.3 },
+    { grade: "C", weight: 2.0 },
+    { grade: "D", weight: 1.0 },
+    { grade: "E", weight: 0.0 }
+  ];
+
+  const STORAGE_KEY = "uniku_transcript_generator_v1";
+
+  function formatNowTimestamp() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function createDefaultState() {
+    return {
+      docTitle: "KARTU HASIL STUDI",
+      institution: "UNIVERSITAS KUNINGAN",
+      address: "Jalan Cut Nyak Dien No 36 A, Kel. Cijoho, Kuningan, Jawa Barat, Indonesia",
+      logoDataUrl: DEFAULT_UNIKU_LOGO,
+      photoDataUrl: DEFAULT_PHOTO_SVG,
+      showPhoto: true,
+      showWatermark: true,
+      repeatHeader: false,
+      headerColor: "#5D7B9D",
+      nim: "20210910024",
+      nama: "Budi Santoso",
+      prodi: "S1 / Sistem Informasi - Kelas Reguler",
+      tahunAkademik: "Ganjil (September - Maret) 2025/2026",
+      semester: "8",
+      printDate: formatNowTimestamp(),
+      printSource: "studentsite.uniku.ac.id",
+      gradeScale: SCALE_UNIKU.map(x => ({ ...x })),
+      courses: SAMPLE_74_COURSES.map(c => ({ ...c }))
+    };
+  }
+
+  let state = loadState();
+  let currentZoom = "fit";
+  let activeMobPane = "editor";
+  let filterSearch = "";
+  let filterSem = "all";
+  let saveTimer = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          gradeScale: Array.isArray(parsed.gradeScale) && parsed.gradeScale.length ? parsed.gradeScale : def.gradeScale,
+          courses: Array.isArray(parsed.courses) ? parsed.courses : def.courses
+        };
+      }
+    } catch (_) {}
+    return createDefaultState();
+  }
+
+  function persistState() {
+    clearTimeout(saveTimer);
+    const ind = document.getElementById("save-indicator");
+    if (ind) ind.textContent = "Menyimpan...";
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (ind) ind.textContent = "Tersimpan otomatis";
+      } catch (_) {
+        if (ind) ind.textContent = "Ukuran foto besar (memori lokal penuh)";
+      }
+    }, 300);
+  }
+
+  // ==================== CALCULATIONS ====================
+  function getWeight(grade) {
+    const g = String(grade || "").trim().toUpperCase();
+    const found = state.gradeScale.find(item => item.grade.toUpperCase() === g);
+    return found ? Number(found.weight) : 0;
+  }
+
+  function computeMutu(sks, grade) {
+    return (Number(sks) || 0) * getWeight(grade);
+  }
+
+  function formatMutuCell(val) {
+    const rounded = Math.round(val * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+  }
+
+  function computeTotals(courses = state.courses) {
+    let totalSks = 0;
+    let totalMutu = 0;
+    for (const c of courses) {
+      const sks = Number(c.sks) || 0;
+      totalSks += sks;
+      totalMutu += computeMutu(sks, c.nilai);
+    }
+    const ipk = totalSks > 0 ? totalMutu / totalSks : 0;
+    return { count: courses.length, totalSks, totalMutu, ipk };
+  }
+
+  // Estimate visual line count of a course title inside 227.2pt width at 9pt Arial (~44 chars/line)
+  function estimateRowLines(title) {
+    const t = String(title || "");
+    if (t.length <= 45) return 1;
+    return Math.ceil(t.length / 44);
+  }
+
+  // Split courses into A4 pages matching exact original PDF layout (32 single-line rows on Page 1, 42 on final page / 45 on intermediate)
+  function paginateCourses(courses) {
+    const pages = [];
+    const ROW_H = 15.75;
+    const EXTRA_LINE_H = 10.6;
+    const HEADER_H = 17.2;
+    const FOOTER_H = 17.2;
+    const SUMMARY_BLOCK_H = 70; // Total SKS + IPK + Tanggal Cetak margin
+
+    // Exact usable table heights matching original PDF: P1 holds 32 rows (1..32), P2 holds 42 rows (33..74) + footer + summary
+    const P1_USABLE = 526;
+    const PN_USABLE = 756;
+
+    let idx = 0;
+    let pageNum = 0;
+
+    if (courses.length === 0) {
+      return [{ rows: [], isFirst: true, isLast: true }];
+    }
+
+    while (idx < courses.length) {
+      const isFirst = pageNum === 0;
+      const maxH = isFirst ? P1_USABLE : PN_USABLE;
+      let usedH = (isFirst || state.repeatHeader) ? HEADER_H : 0;
+      const pageRows = [];
+
+      while (idx < courses.length) {
+        const c = courses[idx];
+        const lines = estimateRowLines(c.matakuliah);
+        const rH = ROW_H + (lines - 1) * EXTRA_LINE_H;
+        const isLastCourse = idx === courses.length - 1;
+        const neededAfter = isLastCourse ? (FOOTER_H + SUMMARY_BLOCK_H) : 0;
+
+        if (pageRows.length > 0 && (usedH + rH + neededAfter > maxH)) {
+          // If it's only failing because of the summary block on the last row, see if row itself fits and summary spills, OR move last row cleanly
+          if (usedH + rH <= maxH && isLastCourse) {
+            // Put row on this page and let summary go to next page only if really full; better: break so summary stays attached to last rows!
+            break;
+          }
+          break;
+        }
+        pageRows.push({ ...c, no: idx + 1, lines });
+        usedH += rH;
+        idx++;
+      }
+
+      // Safety fallback if single huge row
+      if (pageRows.length === 0 && idx < courses.length) {
+        pageRows.push({ ...courses[idx], no: idx + 1, lines: estimateRowLines(courses[idx].matakuliah) });
+        idx++;
+      }
+
+      pages.push({ rows: pageRows, isFirst, isLast: false });
+      pageNum++;
+    }
+
+    // Check if last page has enough room for footer + summary; if tight, check used height
+    const lastPage = pages[pages.length - 1];
+    const lastUsed = ((lastPage.isFirst || state.repeatHeader) ? HEADER_H : 0) +
+      lastPage.rows.reduce((acc, r) => acc + ROW_H + (r.lines - 1) * EXTRA_LINE_H, 0);
+    const lastLimit = lastPage.isFirst ? P1_USABLE : PN_USABLE;
+    if (lastUsed + FOOTER_H + SUMMARY_BLOCK_H > lastLimit + 18) {
+      pages.push({ rows: [], isFirst: false, isLast: true });
+    }
+    pages[pages.length - 1].isLast = true;
+    return pages;
+  }
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ==================== BUILD A4 SHEET HTML ====================
+  function buildSheetsHtml() {
+    const pages = paginateCourses(state.courses);
+    const totals = computeTotals(state.courses);
+    const totalPages = pages.length;
+    const hdrBg = state.headerColor || "#5D7B9D";
+
+    const colgroup = `
+      <colgroup>
+        <col style="width:6.42%" />
+        <col style="width:12.27%" />
+        <col style="width:47.56%" />
+        <col style="width:6.91%" />
+        <col style="width:6.45%" />
+        <col style="width:6.43%" />
+        <col style="width:7.54%" />
+        <col style="width:6.42%" />
+      </colgroup>
+    `;
+
+    const theadHtml = `
+      <thead>
+        <tr>
+          <th style="background:${escHtml(hdrBg)}">NO</th>
+          <th style="background:${escHtml(hdrBg)}">KODE</th>
+          <th style="background:${escHtml(hdrBg)}">MATAKULIAH</th>
+          <th style="background:${escHtml(hdrBg)}">JENIS</th>
+          <th style="background:${escHtml(hdrBg)}">SKS</th>
+          <th style="background:${escHtml(hdrBg)}">NILAI</th>
+          <th style="background:${escHtml(hdrBg)}">MUTU</th>
+          <th style="background:${escHtml(hdrBg)}">SEM</th>
+        </tr>
+      </thead>
+    `;
+
+    return {
+      totalPages,
+      sheets: pages.map((pg, idx) => {
+        const frameClasses = ["a4-frame"];
+        if (totalPages > 1 && idx < totalPages - 1) frameClasses.push("continue-bottom");
+        if (totalPages > 1 && idx > 0) frameClasses.push("continue-top");
+
+        const headerSection = pg.isFirst ? `
+          <div class="khs-header">
+            ${state.logoDataUrl ? `<img class="khs-header-logo" src="${state.logoDataUrl}" alt="Logo" />` : ""}
+            <div class="khs-header-text">
+              <div class="khs-header-title">${escHtml(state.docTitle)}</div>
+              <div class="khs-header-inst">${escHtml(state.institution)}</div>
+              <div class="khs-header-addr">${escHtml(state.address)}</div>
+            </div>
+          </div>
+          <hr class="khs-hr" />
+          <div class="khs-biodata-wrap">
+            ${state.showPhoto ? `<div class="khs-photo-box"><img src="${state.photoDataUrl || DEFAULT_PHOTO_SVG}" alt="Foto" /></div>` : ""}
+            <table class="khs-bio-table" ${!state.showPhoto ? 'style="margin-left:0"' : ""}>
+              <tr><td class="khs-bio-label">NIM</td><td class="khs-bio-colon">:</td><td class="khs-bio-val">${escHtml(state.nim)}</td></tr>
+              <tr><td class="khs-bio-label">Nama</td><td class="khs-bio-colon">:</td><td class="khs-bio-val">${escHtml(state.nama)}</td></tr>
+              <tr><td class="khs-bio-label">Jenjang/Program Studi</td><td class="khs-bio-colon">:</td><td class="khs-bio-val">${escHtml(state.prodi)}</td></tr>
+              <tr><td class="khs-bio-label">Tahun Akademik</td><td class="khs-bio-colon">:</td><td class="khs-bio-val">${escHtml(state.tahunAkademik)}</td></tr>
+              <tr><td class="khs-bio-label">Semester</td><td class="khs-bio-colon">:</td><td class="khs-bio-val">${escHtml(state.semester)}</td></tr>
+            </table>
+          </div>
+        ` : "";
+
+        const watermarkHtml = (pg.isFirst && state.showWatermark && state.logoDataUrl)
+          ? `<img class="khs-watermark" src="${state.logoDataUrl}" alt="" />`
+          : "";
+
+        const rowsHtml = pg.rows.map(r => {
+          const mutu = computeMutu(r.sks, r.nilai);
+          return `
+            <tr>
+              <td class="col-no">${r.no}</td>
+              <td class="col-kode">${escHtml(r.kode)}</td>
+              <td class="col-mk">${escHtml(r.matakuliah)}</td>
+              <td class="col-jenis">${escHtml(r.jenis)}</td>
+              <td class="col-sks">${escHtml(r.sks)}</td>
+              <td class="col-nilai">${escHtml(r.nilai)}</td>
+              <td class="col-mutu">${formatMutuCell(mutu)}</td>
+              <td class="col-sem">${escHtml(r.sem)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const footerRowHtml = pg.isLast ? `
+          <tr class="khs-footer-row">
+            <td style="background:${escHtml(hdrBg)}"></td>
+            <td class="col-kode" style="background:${escHtml(hdrBg)}">${totals.count} data.</td>
+            <td style="background:${escHtml(hdrBg)}"></td>
+            <td style="background:${escHtml(hdrBg)}"></td>
+            <td class="col-sks" style="background:${escHtml(hdrBg)}">${totals.totalSks}</td>
+            <td class="col-nilai" style="background:${escHtml(hdrBg)}">${totals.ipk.toFixed(2)}</td>
+            <td class="col-mutu" style="background:${escHtml(hdrBg)}">${totals.totalMutu.toFixed(2)}</td>
+            <td style="background:${escHtml(hdrBg)}"></td>
+          </tr>
+        ` : "";
+
+        const summarySection = pg.isLast ? `
+          <div class="khs-summary-box">
+            <table class="khs-summary-table">
+              <tr><td class="khs-summary-label">Total SKS</td><td class="khs-summary-colon">:</td><td>${totals.totalSks}</td></tr>
+              <tr><td class="khs-summary-label">IP Kumulatif</td><td class="khs-summary-colon">:</td><td>${totals.ipk.toFixed(2)}</td></tr>
+            </table>
+          </div>
+          <div class="khs-print-date">
+            Tanggal Cetak : ${escHtml(state.printDate)}${state.printSource ? `, dari ${escHtml(state.printSource)}` : ""}
+          </div>
+        ` : "";
+
+        const showThead = pg.isFirst || state.repeatHeader;
+        const tableSection = (pg.rows.length > 0 || pg.isLast) ? `
+          <div class="khs-table-wrap ${!pg.isFirst ? "page-cont" : ""}">
+            <table class="khs-table">
+              ${colgroup}
+              ${showThead ? theadHtml : ""}
+              <tbody>
+                ${rowsHtml}
+                ${footerRowHtml}
+              </tbody>
+            </table>
+          </div>
+        ` : "";
+
+        return `
+          <div class="a4-sheet">
+            <div class="${frameClasses.join(" ")}">
+              ${watermarkHtml}
+              ${headerSection}
+              ${tableSection}
+              ${summarySection}
+            </div>
+          </div>
+        `;
+      })
+    };
+  }
+
+  // ==================== RENDER PREVIEW & STATS ====================
+  function renderPreview() {
+    const { totalPages, sheets } = buildSheetsHtml();
+    const totals = computeTotals(state.courses);
+
+    // Topbar stats
+    document.getElementById("stat-mk").textContent = `${totals.count} MK`;
+    document.getElementById("stat-sks").textContent = `${totals.totalSks} SKS`;
+    document.getElementById("stat-ipk").textContent = totals.ipk.toFixed(2);
+    document.getElementById("tab-mk-count").textContent = totals.count;
+    document.getElementById("preview-page-info").textContent = `${totalPages} Halaman A4`;
+    document.getElementById("mob-page-count").textContent = totalPages;
+
+    // Print mount (exact unscaled A4 sheets)
+    document.getElementById("print-mount").innerHTML = sheets.join("");
+
+    // Scaled preview mount
+    const container = document.getElementById("preview-pages");
+    container.innerHTML = sheets.map((html, i) => `
+      <div class="a4-page-block">
+        <div class="text-center text-xs text-[var(--muted-foreground)] mb-1.5 tabular-nums">Halaman ${i + 1} dari ${totalPages}</div>
+        <div class="a4-scale-wrapper">${html}</div>
+      </div>
+    `).join("");
+
+    applyPreviewScale();
+    renderGradeDistribution();
+    renderIpsStrip();
+  }
+
+  function applyPreviewScale() {
+    const scrollEl = document.getElementById("preview-scroll");
+    if (!scrollEl) return;
+    // 595.28pt = 793.7px at 96dpi, 841.89pt = 1122.52px
+    const natW = 793.7;
+    const natH = 1122.52;
+    let scale = 1;
+    if (currentZoom === "fit") {
+      const availW = Math.max(260, scrollEl.clientWidth - 40);
+      scale = Math.min(1.05, availW / natW);
+    } else {
+      scale = Number(currentZoom) || 0.85;
+    }
+
+    document.querySelectorAll("#preview-pages .a4-scale-wrapper").forEach(wrapper => {
+      wrapper.style.width = `${Math.round(natW * scale)}px`;
+      wrapper.style.height = `${Math.round(natH * scale)}px`;
+      const sheet = wrapper.querySelector(".a4-sheet");
+      if (sheet) {
+        sheet.style.transform = `scale(${scale})`;
+      }
+    });
+  }
+
+  // ==================== RENDER EDITOR CONTROLS ====================
+  function syncFormFromState() {
+    document.getElementById("f-doc-title").value = state.docTitle;
+    document.getElementById("f-institution").value = state.institution;
+    document.getElementById("f-address").value = state.address;
+    document.getElementById("f-nim").value = state.nim;
+    document.getElementById("f-nama").value = state.nama;
+    document.getElementById("f-prodi").value = state.prodi;
+    document.getElementById("f-tahun").value = state.tahunAkademik;
+    document.getElementById("f-semester").value = state.semester;
+    document.getElementById("f-print-date").value = state.printDate;
+    document.getElementById("f-print-source").value = state.printSource;
+    document.getElementById("f-show-photo").checked = !!state.showPhoto;
+    document.getElementById("f-show-watermark").checked = !!state.showWatermark;
+    document.getElementById("f-repeat-header").checked = !!state.repeatHeader;
+    document.getElementById("f-header-color").value = state.headerColor;
+    document.getElementById("f-header-color-hex").value = state.headerColor;
+
+    document.getElementById("editor-logo-preview").src = state.logoDataUrl || DEFAULT_UNIKU_LOGO;
+    document.getElementById("topbar-logo").src = state.logoDataUrl || DEFAULT_UNIKU_LOGO;
+    document.getElementById("editor-photo-preview").src = state.photoDataUrl || DEFAULT_PHOTO_SVG;
+
+    renderGradeDropdown(document.getElementById("add-nilai"), state.gradeScale[0]?.grade || "A");
+    renderGradeScaleEditor();
+    renderCourseList();
+  }
+
+  function renderGradeDropdown(selectEl, selectedValue) {
+    const val = String(selectedValue || "").toUpperCase();
+    const grades = state.gradeScale.map(g => g.grade);
+    if (val && !grades.includes(val)) grades.push(val);
+    selectEl.innerHTML = grades.map(g => `<option value="${escHtml(g)}" ${g === val ? "selected" : ""}>${escHtml(g)}</option>`).join("");
+  }
+
+  function renderIpsStrip() {
+    const el = document.getElementById("ips-strip");
+    if (!el) return;
+    const bySem = new Map();
+    for (const c of state.courses) {
+      const s = Number(c.sem) || 1;
+      if (!bySem.has(s)) bySem.set(s, { sks: 0, mutu: 0, count: 0 });
+      const b = bySem.get(s);
+      b.sks += Number(c.sks) || 0;
+      b.mutu += computeMutu(c.sks, c.nilai);
+      b.count++;
+    }
+    const sems = [...bySem.keys()].sort((a, b) => a - b);
+
+    // Update semester filter dropdown
+    const filterEl = document.getElementById("filter-sem");
+    const prev = filterEl.value;
+    filterEl.innerHTML = `<option value="all">Semua Sem (${state.courses.length})</option>` +
+      sems.map(s => `<option value="${s}">Sem ${s} (${bySem.get(s).count})</option>`).join("");
+    if ([...filterEl.options].some(o => o.value === prev)) filterEl.value = prev;
+
+    if (sems.length === 0) {
+      el.innerHTML = "";
+      return;
+    }
+
+    el.innerHTML = sems.map(s => {
+      const b = bySem.get(s);
+      const ips = b.sks > 0 ? (b.mutu / b.sks).toFixed(2) : "0.00";
+      const active = String(filterSem) === String(s);
+      return `<button type="button" data-sem-chip="${s}" class="shrink-0 px-2.5 py-1 rounded-full text-xs border transition cursor-pointer tabular-nums ${
+        active
+          ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+          : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
+      }">Sem ${s}: <strong>${ips}</strong> <span class="opacity-75">(${b.sks} SKS)</span></button>`;
+    }).join("");
+
+    el.querySelectorAll("[data-sem-chip]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const s = btn.getAttribute("data-sem-chip");
+        filterSem = filterSem === s ? "all" : s;
+        filterEl.value = filterSem;
+        renderCourseList();
+        renderIpsStrip();
+      });
+    });
+  }
+
+  function renderCourseList() {
+    const body = document.getElementById("course-list-body");
+    const q = filterSearch.trim().toLowerCase();
+
+    const indexed = state.courses.map((c, index) => ({ c, index })).filter(({ c }) => {
+      if (filterSem !== "all" && String(c.sem) !== String(filterSem)) return false;
+      if (q && !(`${c.kode} ${c.matakuliah}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    if (indexed.length === 0) {
+      body.innerHTML = `<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">${state.courses.length === 0 ? "Belum ada mata kuliah. Tambahkan di formulir atas atau muat contoh data." : "Tidak ada mata kuliah yang cocok dengan filter."}</div>`;
+      return;
+    }
+
+    const gradeOpts = (cur) => {
+      const u = String(cur || "").toUpperCase();
+      const list = state.gradeScale.map(g => g.grade);
+      if (u && !list.includes(u)) list.push(u);
+      return list.map(g => `<option value="${escHtml(g)}" ${g === u ? "selected" : ""}>${escHtml(g)}</option>`).join("");
+    };
+
+    body.innerHTML = indexed.map(({ c, index }) => {
+      const mutu = formatMutuCell(computeMutu(c.sks, c.nilai));
+      return `
+        <div class="grid grid-cols-12 gap-1.5 items-center px-2 py-2 hover:bg-[var(--secondary)]/50 transition" data-row-idx="${index}">
+          <div class="col-span-3 space-y-1">
+            <input data-field="kode" type="text" value="${escHtml(c.kode)}" class="ui-input w-full px-1.5 py-1 font-mono text-xs uppercase" />
+            <div class="flex items-center gap-1">
+              <select data-field="jenis" class="ui-select px-1 py-0.5 text-xs w-12" title="Jenis">
+                <option value="W" ${c.jenis === "W" ? "selected" : ""}>W</option>
+                <option value="P" ${c.jenis === "P" ? "selected" : ""}>P</option>
+              </select>
+              <input data-field="sem" type="number" min="1" max="14" value="${escHtml(c.sem)}" class="ui-input w-full px-1 py-0.5 text-xs text-center" title="Semester" />
+            </div>
+          </div>
+          <div class="col-span-5">
+            <input data-field="matakuliah" type="text" value="${escHtml(c.matakuliah)}" class="ui-input w-full px-2 py-1 text-xs" />
+            <div class="text-xs text-[var(--muted-foreground)] mt-1 px-0.5 tabular-nums">#${index + 1} • Mutu: <strong class="text-[var(--foreground)] row-mutu">${mutu}</strong></div>
+          </div>
+          <div class="col-span-3 flex items-center gap-1">
+            <input data-field="sks" type="number" min="1" max="12" value="${escHtml(c.sks)}" class="ui-input w-12 px-1 py-1 text-xs text-center" title="SKS" />
+            <select data-field="nilai" class="ui-select flex-1 px-1 py-1 text-xs" title="Nilai">${gradeOpts(c.nilai)}</select>
+          </div>
+          <div class="col-span-1 flex flex-col items-end gap-0.5">
+            <button type="button" data-row-act="up" class="text-xs px-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" title="Naik">↑</button>
+            <button type="button" data-row-act="del" class="text-xs px-1 text-[var(--error)] hover:opacity-75 cursor-pointer" title="Hapus">✕</button>
+            <button type="button" data-row-act="down" class="text-xs px-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" title="Turun">↓</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderGradeScaleEditor() {
+    const el = document.getElementById("grade-scale-editor");
+    el.innerHTML = state.gradeScale.map((item, idx) => `
+      <div class="flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] px-2 py-1.5">
+        <span class="font-mono font-bold text-xs w-8 text-center text-[var(--foreground)]">${escHtml(item.grade)}</span>
+        <span class="text-xs text-[var(--muted-foreground)]">=</span>
+        <input data-scale-idx="${idx}" type="number" step="0.1" min="0" max="4" value="${item.weight}" class="ui-input flex-1 px-1.5 py-0.5 text-xs text-right tabular-nums" />
+      </div>
+    `).join("");
+
+    el.querySelectorAll("[data-scale-idx]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const i = Number(inp.getAttribute("data-scale-idx"));
+        state.gradeScale[i].weight = Math.max(0, Number(inp.value) || 0);
+        renderPreview();
+        renderCourseList();
+        persistState();
+      });
+    });
+  }
+
+  function renderGradeDistribution() {
+    const el = document.getElementById("grade-dist-bars");
+    if (!el) return;
+    const counts = {};
+    for (const c of state.courses) {
+      const g = String(c.nilai || "-").toUpperCase();
+      counts[g] = (counts[g] || 0) + 1;
+    }
+    const total = Math.max(1, state.courses.length);
+    const ordered = state.gradeScale.map(s => s.grade);
+    Object.keys(counts).forEach(k => { if (!ordered.includes(k)) ordered.push(k); });
+
+    el.innerHTML = ordered.map(g => {
+      const n = counts[g] || 0;
+      const pct = Math.round((n / total) * 100);
+      return `
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-8 font-mono font-semibold text-[var(--foreground)]">${escHtml(g)}</span>
+          <div class="flex-1 h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div class="h-full rounded-full bg-[var(--primary)]" style="width:${pct}%"></div>
+          </div>
+          <span class="w-16 text-right tabular-nums text-[var(--muted-foreground)]">${n} (${pct}%)</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // ==================== TOAST HELPER ====================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+  }
+
+  // ==================== ZERO-DEPENDENCY VECTOR PDF 1.4 ENGINE ====================
+  // Exact AFM glyph widths (per 1000 em) for standard PDF Type1 fonts (ASCII 32..126)
+  const AFM_WIDTHS = {
+    "Helvetica": [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+    "Helvetica-Bold": [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584],
+    "Times-Roman": [250,333,408,500,500,833,778,180,333,333,500,564,250,333,250,278,500,500,500,500,500,500,500,500,500,500,278,278,564,564,564,444,921,722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611,333,278,333,469,500,333,444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444,480,200,480,541],
+    "Times-Bold": [250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520]
+  };
+
+  function sanitizePdfText(str) {
+    return String(str == null ? "" : str)
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/[\u2013\u2014]/g, "-")
+      .replace(/\u00A0/g, " ")
+      .replace(/[^\x20-\xFF]/g, "?");
+  }
+
+  function pdfEscape(str) {
+    return sanitizePdfText(str)
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
+  }
+
+  function measurePdfText(fontName, fontSize, text) {
+    const s = sanitizePdfText(text);
+    const tbl = AFM_WIDTHS[fontName] || AFM_WIDTHS["Helvetica"];
+    let sum = 0;
+    for (let i = 0; i < s.length; i++) {
+      const code = s.charCodeAt(i);
+      const w = (code >= 32 && code <= 126) ? tbl[code - 32] : 500;
+      sum += w;
+    }
+    return (sum / 1000) * fontSize;
+  }
+
+  function wrapPdfText(fontName, fontSize, text, maxWidth) {
+    const clean = sanitizePdfText(text).trim();
+    if (!clean) return [""];
+    const words = clean.split(/\s+/);
+    const lines = [];
+    let current = "";
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (measurePdfText(fontName, fontSize, test) <= maxWidth || !current) {
+        current = test;
+      } else {
+        lines.push(current);
+        current = w;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function hexToRgb01(hex) {
+    const clean = String(hex || "#5D7B9D").replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0");
+    const r = parseInt(full.slice(0, 2), 16) / 255;
+    const g = parseInt(full.slice(2, 4), 16) / 255;
+    const b = parseInt(full.slice(4, 6), 16) / 255;
+    return [
+      Number.isFinite(r) ? r : 0.365,
+      Number.isFinite(g) ? g : 0.482,
+      Number.isFinite(b) ? b : 0.616
+    ];
+  }
+
+  async function dataUrlToJpegInfo(dataUrl, maxDim = 600) {
+    if (!dataUrl) return null;
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const ratio = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+        const w = Math.max(1, Math.round((img.naturalWidth || 150) * ratio));
+        const h = Math.max(1, Math.round((img.naturalHeight || 150) * ratio));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const jpegUrl = canvas.toDataURL("image/jpeg", 0.92);
+        const b64 = jpegUrl.split(",")[1];
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        resolve({ bytes, width: w, height: h });
+      };
+      img.onerror = () => resolve(null);
+      img.src = dataUrl;
+    });
+  }
+
+  function strToBytes(str) {
+    const out = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+    return out;
+  }
+
+  function concatUint8(arrays) {
+    const total = arrays.reduce((s, a) => s + a.length, 0);
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const a of arrays) {
+      out.set(a, offset);
+      offset += a.length;
+    }
+    return out;
+  }
+
+  async function buildTranscriptPdfBytes() {
+    const W = 595.28;
+    const H = 841.89;
+    const py = (topPt) => H - topPt; // convert top-down pt to PDF bottom-up y
+
+    const logoImg = state.logoDataUrl ? await dataUrlToJpegInfo(state.logoDataUrl, 360) : null;
+    const photoImg = state.showPhoto ? await dataUrlToJpegInfo(state.photoDataUrl || DEFAULT_PHOTO_SVG, 480) : null;
+
+    const totals = computeTotals(state.courses);
+    const [hr, hg, hb] = hexToRgb01(state.headerColor || "#5D7B9D");
+    const hdrRgb = `${hr.toFixed(4)} ${hg.toFixed(4)} ${hb.toFixed(4)}`;
+
+    // Exact column boundaries matching original PDF
+    const cols = [
+      { x: 58.5, w: 30.7, align: "center", key: "NO" },
+      { x: 89.2, w: 58.6, align: "center", key: "KODE" },
+      { x: 147.8, w: 227.2, align: "left", key: "MATAKULIAH" },
+      { x: 375.0, w: 33.0, align: "center", key: "JENIS" },
+      { x: 408.0, w: 30.8, align: "center", key: "SKS" },
+      { x: 438.8, w: 30.7, align: "center", key: "NILAI" },
+      { x: 469.5, w: 36.0, align: "right", key: "MUTU" },
+      { x: 505.5, w: 30.7, align: "right", key: "SEM" }
+    ];
+    const tableLeft = 58.5;
+    const tableRight = 536.2;
+    const frameLeft = 43.1;
+    const frameRight = 552.4;
+
+    const FONT_MAP = {
+      "Times-Bold": "F1",
+      "Times-Roman": "F2",
+      "Helvetica-Bold": "F3",
+      "Helvetica": "F4"
+    };
+
+    function cmdText(font, size, x, baselineTopY, text, rgb = "0 0 0") {
+      return `BT /${FONT_MAP[font]} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(2)} ${py(baselineTopY).toFixed(2)} Tm (${pdfEscape(text)}) Tj ET\n`;
+    }
+
+    function cmdTextAligned(font, size, boxX, boxW, baselineTopY, text, align, pad = 3.5, rgb = "0 0 0") {
+      const tw = measurePdfText(font, size, text);
+      let x = boxX + pad;
+      if (align === "center") x = boxX + (boxW - tw) / 2;
+      else if (align === "right") x = boxX + boxW - pad - tw;
+      return cmdText(font, size, x, baselineTopY, text, rgb);
+    }
+
+    function cmdRectFill(x, topY, w, h, rgb) {
+      return `${rgb} rg ${x.toFixed(2)} ${py(topY + h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f\n`;
+    }
+
+    function cmdLine(x1, topY1, x2, topY2, width = 0.5, rgb = "0.502 0.502 0.502") {
+      return `${rgb} RG ${width} w ${x1.toFixed(2)} ${py(topY1).toFixed(2)} m ${x2.toFixed(2)} ${py(topY2).toFixed(2)} l S\n`;
+    }
+
+    // Pre-wrap every course row with exact PDF font metrics
+    const preparedRows = state.courses.map((c, i) => {
+      const wrapped = wrapPdfText("Helvetica", 9, c.matakuliah, cols[2].w - 7);
+      const rowH = Math.max(15.75, wrapped.length * 11 + 4.75);
+      return {
+        no: String(i + 1),
+        kode: String(c.kode || ""),
+        lines: wrapped,
+        jenis: String(c.jenis || ""),
+        sks: String(c.sks || ""),
+        nilai: String(c.nilai || ""),
+        mutu: formatMutuCell(computeMutu(c.sks, c.nilai)),
+        sem: String(c.sem || ""),
+        rowH
+      };
+    });
+
+    // Paginate accurately using real wrapped row heights
+    const HEADER_H = 17.2;
+    const FOOTER_H = 17.2;
+    const SUMMARY_H = 68;
+    const pdfPages = [];
+    let cursor = 0;
+    let pIdx = 0;
+
+    if (preparedRows.length === 0) {
+      pdfPages.push({ rows: [], isFirst: true, isLast: true });
+    } else {
+      while (cursor < preparedRows.length) {
+        const isFirst = pIdx === 0;
+        let y = isFirst ? 240.0 : 46.0;
+        const limitY = isFirst ? 766.0 : 798.0;
+        if (isFirst || state.repeatHeader) y += HEADER_H;
+
+        const slice = [];
+        while (cursor < preparedRows.length) {
+          const r = preparedRows[cursor];
+          const isLastItem = cursor === preparedRows.length - 1;
+          const extraNeed = isLastItem ? (FOOTER_H + SUMMARY_H) : 0;
+          if (slice.length > 0 && y + r.rowH + extraNeed > limitY) {
+            break;
+          }
+          slice.push(r);
+          y += r.rowH;
+          cursor++;
+        }
+        if (slice.length === 0 && cursor < preparedRows.length) {
+          slice.push(preparedRows[cursor++]);
+        }
+        pdfPages.push({ rows: slice, isFirst, isLast: false });
+        pIdx++;
+      }
+      // Verify last page fits footer + summary
+      const lastP = pdfPages[pdfPages.length - 1];
+      let endY = lastP.isFirst ? 240.0 : 46.0;
+      if (lastP.isFirst || state.repeatHeader) endY += HEADER_H;
+      for (const r of lastP.rows) endY += r.rowH;
+      if (endY + FOOTER_H + SUMMARY_H > 802.0) {
+        pdfPages.push({ rows: [], isFirst: false, isLast: true });
+      }
+      pdfPages[pdfPages.length - 1].isLast = true;
+    }
+
+    const totalPages = pdfPages.length;
+    const pageStreams = [];
+
+    for (let pi = 0; pi < totalPages; pi++) {
+      const pg = pdfPages[pi];
+      let s = "q\n";
+
+      // 1. Watermark on Page 1 (drawn first so it sits cleanly behind table)
+      if (pg.isFirst && state.showWatermark && logoImg) {
+        const wmW = 248;
+        const wmH = wmW * (logoImg.height / logoImg.width);
+        const wmX = (W - wmW) / 2;
+        const wmBottomY = py(515 + wmH / 2);
+        s += `q /GSWM gs ${wmW.toFixed(2)} 0 0 ${wmH.toFixed(2)} ${wmX.toFixed(2)} ${wmBottomY.toFixed(2)} cm /ImLogo Do Q\n`;
+      }
+
+      // 2. Outer Page Frame (matches original PDF open-bottom p1, open-top p2)
+      const fTop = (totalPages > 1 && pi > 0) ? 40.0 : 43.1;
+      const fBot = (totalPages > 1 && pi < totalPages - 1) ? 802.0 : 798.8;
+      s += "0 0 0 RG 0.75 w\n";
+      // Left & Right borders always
+      s += `${frameLeft} ${py(fTop).toFixed(2)} m ${frameLeft} ${py(fBot).toFixed(2)} l S\n`;
+      s += `${frameRight} ${py(fTop).toFixed(2)} m ${frameRight} ${py(fBot).toFixed(2)} l S\n`;
+      // Top border on first page (or single page)
+      if (pi === 0) {
+        s += `${frameLeft} ${py(fTop).toFixed(2)} m ${frameRight} ${py(fTop).toFixed(2)} l S\n`;
+      }
+      // Bottom border on last page (or single page)
+      if (pi === totalPages - 1) {
+        s += `${frameLeft} ${py(fBot).toFixed(2)} m ${frameRight} ${py(fBot).toFixed(2)} l S\n`;
+      }
+
+      // 3. Page 1 Header + Biodata
+      let curY = pg.isFirst ? 240.0 : 46.0;
+      if (pg.isFirst) {
+        if (logoImg) {
+          const lW = 31.0;
+          const lH = lW * (logoImg.height / logoImg.width);
+          s += `q ${lW.toFixed(2)} 0 0 ${lH.toFixed(2)} 73.50 ${py(54.7 + lH).toFixed(2)} cm /ImLogo Do Q\n`;
+        }
+        // Centered Kop Surat
+        s += cmdTextAligned("Times-Bold", 12, frameLeft, frameRight - frameLeft, 61.5, state.docTitle, "center", 0, "0 0 0");
+        s += cmdTextAligned("Times-Roman", 9, frameLeft, frameRight - frameLeft, 73.5, state.institution, "center", 0, "0 0 0");
+        s += cmdTextAligned("Times-Roman", 9, frameLeft, frameRight - frameLeft, 86.0, state.address, "center", 0, "0 0 0");
+
+        // Groove HR
+        s += cmdRectFill(58.5, 102.8, 480.0, 0.75, "0.604 0.604 0.604");
+        s += cmdRectFill(58.5, 103.55, 480.0, 0.75, "0.933 0.933 0.933");
+
+        // Photo
+        if (state.showPhoto && photoImg) {
+          s += `q 90.00 0 0 112.40 60.00 ${py(123.8 + 112.4).toFixed(2)} cm /ImPhoto Do Q\n`;
+        }
+
+        // Biodata
+        const bioX = state.showPhoto ? 174.0 : 60.0;
+        const colonX = state.showPhoto ? 295.5 : 181.5;
+        const valX = state.showPhoto ? 312.0 : 198.0;
+        const bioRows = [
+          ["NIM", state.nim, 132.5],
+          ["Nama", state.nama, 155.8],
+          ["Jenjang/Program Studi", state.prodi, 179.8],
+          ["Tahun Akademik", state.tahunAkademik, 203.1],
+          ["Semester", state.semester, 227.0]
+        ];
+        for (const [label, val, baseY] of bioRows) {
+          s += cmdText("Times-Roman", 9, bioX, baseY, label, "0 0 0");
+          s += cmdText("Times-Roman", 9, colonX, baseY, ":", "0 0 0");
+          s += cmdText("Times-Roman", 9, valX, baseY, val, "0 0 0");
+        }
+      }
+
+      // 4. Table Header (Page 1 or repeated)
+      const tableStartY = curY;
+      if (pg.isFirst || state.repeatHeader) {
+        s += cmdRectFill(tableLeft, curY, tableRight - tableLeft, HEADER_H, hdrRgb);
+        // Header text
+        for (const c of cols) {
+          s += cmdTextAligned("Helvetica-Bold", 9, c.x, c.w, curY + 11.8, c.key, "center", 2, "1 1 1");
+        }
+        // Header borders
+        s += cmdLine(tableLeft, curY, tableRight, curY, 0.6, "0.35 0.35 0.35");
+        s += cmdLine(tableLeft, curY + HEADER_H, tableRight, curY + HEADER_H, 0.6, "0.35 0.35 0.35");
+        for (const c of cols) {
+          s += cmdLine(c.x, curY, c.x, curY + HEADER_H, 0.6, "0.35 0.35 0.35");
+        }
+        s += cmdLine(tableRight, curY, tableRight, curY + HEADER_H, 0.6, "0.35 0.35 0.35");
+        curY += HEADER_H;
+      } else if (pg.rows.length > 0 || pg.isLast) {
+        // Top border of continued table on page 2+
+        s += cmdLine(tableLeft, curY, tableRight, curY, 0.5, "0.502 0.502 0.502");
+      }
+
+      // 5. Course Rows
+      for (const r of pg.rows) {
+        const yTop = curY;
+        const yBot = curY + r.rowH;
+        const midBase = yTop + (r.rowH / 2) + 3.1;
+
+        s += cmdTextAligned("Helvetica", 9, cols[0].x, cols[0].w, midBase, r.no, "center", 2, "0.2 0.2 0.2");
+        s += cmdTextAligned("Helvetica", 9, cols[1].x, cols[1].w, midBase, r.kode, "center", 2, "0.2 0.2 0.2");
+
+        // Multi-line course title
+        const firstLineY = yTop + ((r.rowH - (r.lines.length * 11)) / 2) + 8.5;
+        r.lines.forEach((ln, li) => {
+          s += cmdText("Helvetica", 9, cols[2].x + 3.5, firstLineY + li * 11, ln, "0.2 0.2 0.2");
+        });
+
+        s += cmdTextAligned("Helvetica", 9, cols[3].x, cols[3].w, midBase, r.jenis, "center", 2, "0.2 0.2 0.2");
+        s += cmdTextAligned("Helvetica", 9, cols[4].x, cols[4].w, midBase, r.sks, "center", 2, "0.2 0.2 0.2");
+        s += cmdTextAligned("Helvetica", 9, cols[5].x, cols[5].w, midBase, r.nilai, "center", 2, "0.2 0.2 0.2");
+        s += cmdTextAligned("Helvetica", 9, cols[6].x, cols[6].w, midBase, r.mutu, "right", 5.0, "0.2 0.2 0.2");
+        s += cmdTextAligned("Helvetica", 9, cols[7].x, cols[7].w, midBase, r.sem, "right", 6.5, "0.2 0.2 0.2");
+
+        // Horizontal bottom border
+        s += cmdLine(tableLeft, yBot, tableRight, yBot, 0.5, "0.502 0.502 0.502");
+        // Vertical cell borders
+        for (const c of cols) {
+          s += cmdLine(c.x, yTop, c.x, yBot, 0.5, "0.502 0.502 0.502");
+        }
+        s += cmdLine(tableRight, yTop, tableRight, yBot, 0.5, "0.502 0.502 0.502");
+
+        curY = yBot;
+      }
+
+      // 6. Table Footer Row + Summary + Print Date (Last page)
+      if (pg.isLast) {
+        s += cmdRectFill(tableLeft, curY, tableRight - tableLeft, FOOTER_H, hdrRgb);
+        const fBase = curY + 11.8;
+        s += cmdTextAligned("Helvetica-Bold", 9, cols[1].x, cols[1].w, fBase, `${totals.count} data.`, "center", 2, "1 1 1");
+        s += cmdTextAligned("Helvetica-Bold", 9, cols[4].x, cols[4].w, fBase, String(totals.totalSks), "center", 2, "1 1 1");
+        s += cmdTextAligned("Helvetica-Bold", 9, cols[5].x, cols[5].w, fBase, totals.ipk.toFixed(2), "center", 2, "1 1 1");
+        s += cmdTextAligned("Helvetica-Bold", 9, cols[6].x, cols[6].w, fBase, totals.totalMutu.toFixed(2), "right", 5.0, "1 1 1");
+
+        // Footer borders
+        s += cmdLine(tableLeft, curY + FOOTER_H, tableRight, curY + FOOTER_H, 0.6, "0.4 0.4 0.4");
+        for (const c of cols) {
+          s += cmdLine(c.x, curY, c.x, curY + FOOTER_H, 0.6, "0.4 0.4 0.4");
+        }
+        s += cmdLine(tableRight, curY, tableRight, curY + FOOTER_H, 0.6, "0.4 0.4 0.4");
+        curY += FOOTER_H;
+
+        // Bottom Summary
+        const sumY1 = curY + 25.0;
+        const sumY2 = curY + 42.2;
+        s += cmdText("Times-Roman", 9, 60.0, sumY1, "Total SKS", "0 0 0");
+        s += cmdText("Times-Roman", 9, 117.0, sumY1, ":", "0 0 0");
+        s += cmdText("Times-Roman", 9, 128.2, sumY1, String(totals.totalSks), "0 0 0");
+
+        s += cmdText("Times-Roman", 9, 60.0, sumY2, "IP Kumulatif", "0 0 0");
+        s += cmdText("Times-Roman", 9, 117.0, sumY2, ":", "0 0 0");
+        s += cmdText("Times-Roman", 9, 128.2, sumY2, totals.ipk.toFixed(2), "0 0 0");
+
+        // Print date right-aligned near bottom of frame
+        const dateStr = `Tanggal Cetak : ${state.printDate}${state.printSource ? `, dari ${state.printSource}` : ""}`;
+        const dateY = Math.max(sumY2 + 24, fBot - 11);
+        s += cmdTextAligned("Times-Roman", 9, tableLeft, tableRight - tableLeft, dateY, dateStr, "right", 0, "0 0 0");
+      }
+
+      s += "Q\n";
+      pageStreams.push(strToBytes(s));
+    }
+
+    // ==================== ASSEMBLE BINARY PDF 1.4 OBJECTS ====================
+    const objects = [];
+    const addObj = (bytesOrStr) => {
+      objects.push(typeof bytesOrStr === "string" ? strToBytes(bytesOrStr) : bytesOrStr);
+      return objects.length; // 1-indexed object ID
+    };
+
+    // Reserve IDs: 1 = Catalog, 2 = Pages
+    addObj(""); // placeholder 1
+    addObj(""); // placeholder 2
+
+    // Fonts
+    const f1 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>");
+    const f2 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>");
+    const f3 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    const f4 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+
+    // ExtGState for watermark opacity
+    const gsWm = addObj("<< /Type /ExtGState /ca 0.055 /CA 0.055 /BM /Normal >>");
+
+    // Images (JPEG /DCTDecode)
+    let imLogoId = null;
+    if (logoImg) {
+      imLogoId = addObj(concatUint8([
+        strToBytes(`<< /Type /XObject /Subtype /Image /Width ${logoImg.width} /Height ${logoImg.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logoImg.bytes.length} >>\nstream\n`),
+        logoImg.bytes,
+        strToBytes("\nendstream")
+      ]));
+    }
+
+    let imPhotoId = null;
+    if (photoImg) {
+      imPhotoId = addObj(concatUint8([
+        strToBytes(`<< /Type /XObject /Subtype /Image /Width ${photoImg.width} /Height ${photoImg.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${photoImg.bytes.length} >>\nstream\n`),
+        photoImg.bytes,
+        strToBytes("\nendstream")
+      ]));
+    }
+
+    const xobjEntries = [];
+    if (imLogoId) xobjEntries.push(`/ImLogo ${imLogoId} 0 R`);
+    if (imPhotoId) xobjEntries.push(`/ImPhoto ${imPhotoId} 0 R`);
+
+    const resourcesDict = `<< /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R /F4 ${f4} 0 R >> /ExtGState << /GSWM ${gsWm} 0 R >>${xobjEntries.length ? ` /XObject << ${xobjEntries.join(" ")} >>` : ""} >>`;
+
+    const pageIds = [];
+    for (const streamBytes of pageStreams) {
+      const contentId = addObj(concatUint8([
+        strToBytes(`<< /Length ${streamBytes.length} >>\nstream\n`),
+        streamBytes,
+        strToBytes("\nendstream")
+      ]));
+      const pageId = addObj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources ${resourcesDict} /Contents ${contentId} 0 R >>`);
+      pageIds.push(pageId);
+    }
+
+    objects[0] = strToBytes(`<< /Type /Catalog /Pages 2 0 R >>`);
+    objects[1] = strToBytes(`<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`);
+
+    // Serialize PDF with exact xref byte offsets
+    const chunks = [];
+    let byteOffset = 0;
+    const pushBytes = (u8) => {
+      chunks.push(u8);
+      byteOffset += u8.length;
+    };
+
+    pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a])); // %PDF-1.4 + binary comment
+    const offsets = [0];
+
+    for (let i = 0; i < objects.length; i++) {
+      offsets.push(byteOffset);
+      pushBytes(strToBytes(`${i + 1} 0 obj\n`));
+      pushBytes(objects[i]);
+      pushBytes(strToBytes("\nendobj\n"));
+    }
+
+    const xrefOffset = byteOffset;
+    let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) {
+      xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    }
+    xref += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+    pushBytes(strToBytes(xref));
+
+    return concatUint8(chunks);
+  }
+
+  // Expose PDF builder for automated verification if needed
+  window.__buildTranscriptPdfBytes = buildTranscriptPdfBytes;
+
+  // ==================== EVENT BINDINGS ====================
+  // Top tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      ["biodata", "courses", "settings"].forEach(id => {
+        document.getElementById(`panel-${id}`).classList.toggle("hidden", id !== target);
+      });
+    });
+  });
+
+  // Mobile pane toggle
+  function updateMobilePanes() {
+    const isDesktop = window.innerWidth >= 1024;
+    const editorEl = document.getElementById("pane-editor");
+    const previewEl = document.getElementById("pane-preview");
+    const bEd = document.getElementById("mob-tab-editor");
+    const bPr = document.getElementById("mob-tab-preview");
+
+    if (isDesktop) {
+      editorEl.classList.remove("hidden");
+      previewEl.classList.remove("hidden");
+      previewEl.classList.add("flex");
+    } else {
+      const showEd = activeMobPane === "editor";
+      editorEl.classList.toggle("hidden", !showEd);
+      previewEl.classList.toggle("hidden", showEd);
+      if (!showEd) previewEl.classList.add("flex");
+      bEd.className = `flex-1 ui-btn py-1.5 text-xs ${showEd ? "ui-btn-primary" : "ui-btn-secondary"}`;
+      bPr.className = `flex-1 ui-btn py-1.5 text-xs ${!showEd ? "ui-btn-primary" : "ui-btn-secondary"}`;
+    }
+    applyPreviewScale();
+  }
+  document.getElementById("mob-tab-editor").addEventListener("click", () => { activeMobPane = "editor"; updateMobilePanes(); });
+  document.getElementById("mob-tab-preview").addEventListener("click", () => { activeMobPane = "preview"; updateMobilePanes(); });
+  window.addEventListener("resize", updateMobilePanes);
+
+  // Zoom controls
+  document.querySelectorAll(".zoom-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentZoom = btn.getAttribute("data-zoom");
+      document.querySelectorAll(".zoom-btn").forEach(b => {
+        b.classList.toggle("ui-btn-secondary", b === btn);
+        b.classList.toggle("ui-btn-ghost", b !== btn);
+      });
+      applyPreviewScale();
+    });
+  });
+
+  // Bind text inputs directly to state
+  const textBindings = [
+    ["f-doc-title", "docTitle"],
+    ["f-institution", "institution"],
+    ["f-address", "address"],
+    ["f-nim", "nim"],
+    ["f-nama", "nama"],
+    ["f-prodi", "prodi"],
+    ["f-tahun", "tahunAkademik"],
+    ["f-semester", "semester"],
+    ["f-print-date", "printDate"],
+    ["f-print-source", "printSource"]
+  ];
+  for (const [id, key] of textBindings) {
+    document.getElementById(id).addEventListener("input", (e) => {
+      state[key] = e.target.value;
+      renderPreview();
+      persistState();
+    });
+  }
+
+  // Title presets
+  document.querySelectorAll("[data-title-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.docTitle = btn.getAttribute("data-title-preset");
+      document.getElementById("f-doc-title").value = state.docTitle;
+      renderPreview();
+      persistState();
+    });
+  });
+
+  // Checkboxes & color
+  document.getElementById("f-show-photo").addEventListener("change", (e) => {
+    state.showPhoto = e.target.checked;
+    renderPreview();
+    persistState();
+  });
+  document.getElementById("f-show-watermark").addEventListener("change", (e) => {
+    state.showWatermark = e.target.checked;
+    renderPreview();
+    persistState();
+  });
+  document.getElementById("f-repeat-header").addEventListener("change", (e) => {
+    state.repeatHeader = e.target.checked;
+    renderPreview();
+    persistState();
+  });
+  document.getElementById("f-header-color").addEventListener("input", (e) => {
+    state.headerColor = e.target.value.toUpperCase();
+    document.getElementById("f-header-color-hex").value = state.headerColor;
+    renderPreview();
+    persistState();
+  });
+  document.getElementById("f-header-color-hex").addEventListener("input", (e) => {
+    const v = e.target.value.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+      state.headerColor = v.toUpperCase();
+      document.getElementById("f-header-color").value = state.headerColor;
+      renderPreview();
+      persistState();
+    }
+  });
+  document.getElementById("btn-reset-color").addEventListener("click", () => {
+    state.headerColor = "#5D7B9D";
+    document.getElementById("f-header-color").value = "#5D7B9D";
+    document.getElementById("f-header-color-hex").value = "#5D7B9D";
+    renderPreview();
+    persistState();
+  });
+
+  document.getElementById("btn-now-date").addEventListener("click", () => {
+    state.printDate = formatNowTimestamp();
+    document.getElementById("f-print-date").value = state.printDate;
+    renderPreview();
+    persistState();
+  });
+
+  // File uploads (Logo & Photo)
+  function bindImageUpload(inputId, stateKey, onUpdate) {
+    document.getElementById(inputId).addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state[stateKey] = reader.result;
+        onUpdate(reader.result);
+        renderPreview();
+        persistState();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+  }
+  bindImageUpload("input-logo-file", "logoDataUrl", (url) => {
+    document.getElementById("editor-logo-preview").src = url;
+    document.getElementById("topbar-logo").src = url;
+    showToast("Logo institusi diperbarui");
+  });
+  bindImageUpload("input-photo-file", "photoDataUrl", (url) => {
+    document.getElementById("editor-photo-preview").src = url;
+    state.showPhoto = true;
+    document.getElementById("f-show-photo").checked = true;
+    showToast("Foto mahasiswa diperbarui");
+  });
+
+  document.getElementById("btn-reset-logo").addEventListener("click", () => {
+    state.logoDataUrl = DEFAULT_UNIKU_LOGO;
+    document.getElementById("editor-logo-preview").src = DEFAULT_UNIKU_LOGO;
+    document.getElementById("topbar-logo").src = DEFAULT_UNIKU_LOGO;
+    renderPreview();
+    persistState();
+  });
+  document.getElementById("btn-reset-photo").addEventListener("click", () => {
+    state.photoDataUrl = DEFAULT_PHOTO_SVG;
+    document.getElementById("editor-photo-preview").src = DEFAULT_PHOTO_SVG;
+    renderPreview();
+    persistState();
+  });
+
+  // Add Course Form
+  document.getElementById("form-add-course").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const kode = document.getElementById("add-kode").value.trim().toUpperCase();
+    const matakuliah = document.getElementById("add-mk").value.trim();
+    const jenis = document.getElementById("add-jenis").value;
+    const sks = Math.max(1, Number(document.getElementById("add-sks").value) || 1);
+    const nilai = document.getElementById("add-nilai").value;
+    const sem = Math.max(1, Number(document.getElementById("add-sem").value) || 1);
+    if (!kode || !matakuliah) return;
+
+    state.courses.push({ kode, matakuliah, jenis, sks, nilai, sem });
+    document.getElementById("add-kode").value = "";
+    document.getElementById("add-mk").value = "";
+    document.getElementById("add-kode").focus();
+    renderCourseList();
+    renderPreview();
+    persistState();
+    showToast(`Ditambahkan: ${matakuliah}`);
+  });
+
+  // Delegated inline editing on course list
+  const courseListBody = document.getElementById("course-list-body");
+  courseListBody.addEventListener("input", (e) => {
+    const row = e.target.closest("[data-row-idx]");
+    if (!row) return;
+    const idx = Number(row.getAttribute("data-row-idx"));
+    const field = e.target.getAttribute("data-field");
+    if (!field || !state.courses[idx]) return;
+
+    let val = e.target.value;
+    if (field === "sks" || field === "sem") val = Math.max(1, Number(val) || 1);
+    if (field === "kode") val = val.toUpperCase();
+    state.courses[idx][field] = val;
+
+    const mutuEl = row.querySelector(".row-mutu");
+    if (mutuEl) mutuEl.textContent = formatMutuCell(computeMutu(state.courses[idx].sks, state.courses[idx].nilai));
+
+    renderPreview();
+    persistState();
+  });
+
+  courseListBody.addEventListener("change", (e) => {
+    if (e.target.tagName === "SELECT") {
+      const row = e.target.closest("[data-row-idx]");
+      if (!row) return;
+      const idx = Number(row.getAttribute("data-row-idx"));
+      const field = e.target.getAttribute("data-field");
+      if (!field || !state.courses[idx]) return;
+      state.courses[idx][field] = e.target.value;
+      const mutuEl = row.querySelector(".row-mutu");
+      if (mutuEl) mutuEl.textContent = formatMutuCell(computeMutu(state.courses[idx].sks, state.courses[idx].nilai));
+      renderPreview();
+      persistState();
+    }
+  });
+
+  courseListBody.addEventListener("click", (e) => {
+    const actBtn = e.target.closest("[data-row-act]");
+    if (!actBtn) return;
+    const row = actBtn.closest("[data-row-idx]");
+    const idx = Number(row.getAttribute("data-row-idx"));
+    const act = actBtn.getAttribute("data-row-act");
+
+    if (act === "del") {
+      state.courses.splice(idx, 1);
+    } else if (act === "up" && idx > 0) {
+      [state.courses[idx - 1], state.courses[idx]] = [state.courses[idx], state.courses[idx - 1]];
+    } else if (act === "down" && idx < state.courses.length - 1) {
+      [state.courses[idx + 1], state.courses[idx]] = [state.courses[idx], state.courses[idx + 1]];
+    }
+    renderCourseList();
+    renderPreview();
+    persistState();
+  });
+
+  // Search, Filter & Sort
+  document.getElementById("search-course").addEventListener("input", (e) => {
+    filterSearch = e.target.value;
+    renderCourseList();
+  });
+  document.getElementById("filter-sem").addEventListener("change", (e) => {
+    filterSem = e.target.value;
+    renderCourseList();
+    renderIpsStrip();
+  });
+  document.getElementById("btn-sort-sem").addEventListener("click", () => {
+    state.courses.sort((a, b) => (Number(a.sem) - Number(b.sem)) || a.matakuliah.localeCompare(b.matakuliah, "id"));
+    renderCourseList();
+    renderPreview();
+    persistState();
+    showToast("Mata kuliah diurutkan per semester");
+  });
+
+  // Grade scale presets
+  document.getElementById("btn-scale-uniku").addEventListener("click", () => {
+    state.gradeScale = SCALE_UNIKU.map(x => ({ ...x }));
+    syncFormFromState();
+    renderPreview();
+    persistState();
+    showToast("Skala nilai UNIKU (A, AB, B, BC...) diterapkan");
+  });
+  document.getElementById("btn-scale-plusminus").addEventListener("click", () => {
+    state.gradeScale = SCALE_PLUS_MINUS.map(x => ({ ...x }));
+    syncFormFromState();
+    renderPreview();
+    persistState();
+    showToast("Skala nilai Plus/Minus (A, A-, B+...) diterapkan");
+  });
+
+  // Dropdown menu
+  const moreBtn = document.getElementById("btn-more-menu");
+  const moreMenu = document.getElementById("more-dropdown");
+  moreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    moreMenu.classList.toggle("hidden");
+  });
+  document.addEventListener("click", () => moreMenu.classList.add("hidden"));
+
+  // Actions
+  document.querySelectorAll("[data-action]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const act = btn.getAttribute("data-action");
+      moreMenu.classList.add("hidden");
+
+      if (act === "preset-full") {
+        state.courses = SAMPLE_74_COURSES.map(c => ({ ...c }));
+        filterSem = "all";
+        filterSearch = "";
+        document.getElementById("search-course").value = "";
+        renderCourseList();
+        renderPreview();
+        persistState();
+        showToast("Contoh lengkap 74 mata kuliah (2 halaman) dimuat");
+      } else if (act === "preset-short") {
+        state.courses = SAMPLE_74_COURSES.slice(0, 12).map(c => ({ ...c }));
+        filterSem = "all";
+        renderCourseList();
+        renderPreview();
+        persistState();
+        showToast("Contoh ringkas 12 mata kuliah (1 halaman) dimuat");
+      } else if (act === "preset-empty") {
+        state.courses = [];
+        filterSem = "all";
+        renderCourseList();
+        renderPreview();
+        persistState();
+        showToast("Daftar mata kuliah dikosongkan");
+      } else if (act === "open-bulk") {
+        document.getElementById("modal-bulk").classList.remove("hidden");
+        document.getElementById("bulk-textarea").focus();
+      } else if (act === "export-csv") {
+        const header = "NO,KODE,MATAKULIAH,JENIS,SKS,NILAI,MUTU,SEM\n";
+        const body = state.courses.map((c, i) => {
+          const mk = `"${String(c.matakuliah).replace(/"/g, '""')}"`;
+          return `${i + 1},${c.kode},${mk},${c.jenis},${c.sks},${c.nilai},${formatMutuCell(computeMutu(c.sks, c.nilai))},${c.sem}`;
+        }).join("\n");
+        triggerDownload(new Blob([header + body], { type: "text/csv;charset=utf-8;" }), `Transkrip_${state.nim || "nilai"}.csv`);
+        showToast("File CSV diunduh");
+      } else if (act === "export-json") {
+        triggerDownload(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), `Proyek_Transkrip_${state.nim || "data"}.json`);
+        showToast("File proyek JSON diunduh");
+      } else if (act === "import-json") {
+        document.getElementById("input-import-json").click();
+      }
+    });
+  });
+
+  // Import JSON
+  document.getElementById("input-import-json").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        state = { ...createDefaultState(), ...parsed };
+        syncFormFromState();
+        renderPreview();
+        persistState();
+        showToast("Proyek JSON berhasil dimuat");
+      } catch (_) {
+        showToast("Format file JSON tidak valid");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  // Bulk Paste Modal
+  const closeBulk = () => document.getElementById("modal-bulk").classList.add("hidden");
+  document.getElementById("btn-close-bulk").addEventListener("click", closeBulk);
+  document.getElementById("btn-cancel-bulk").addEventListener("click", closeBulk);
+  document.getElementById("btn-apply-bulk").addEventListener("click", () => {
+    const raw = document.getElementById("bulk-textarea").value.trim();
+    if (!raw) { closeBulk(); return; }
+
+    const parsed = [];
+    for (const line of raw.split(/\r?\n/)) {
+      const clean = line.trim();
+      if (!clean) continue;
+      // Split by tab, semicolon, or comma
+      const sep = clean.includes("\t") ? "\t" : (clean.includes(";") ? ";" : ",");
+      const parts = clean.split(sep).map(p => p.trim().replace(/^"|"$/g, ""));
+      if (parts.length < 2) continue;
+      // Skip header row if pasted
+      if (parts[0].toUpperCase() === "KODE" || parts[1].toUpperCase() === "KODE") continue;
+
+      // Support either [NO, KODE, MK, JENIS, SKS, NILAI, (MUTU), SEM] or [KODE, MK, JENIS, SKS, NILAI, SEM]
+      let offset = 0;
+      if (/^\d+$/.test(parts[0]) && parts.length >= 6) offset = 1;
+      const kode = (parts[offset] || "").toUpperCase();
+      const matakuliah = parts[offset + 1] || "";
+      const jenis = (parts[offset + 2] || "W").toUpperCase().startsWith("P") ? "P" : "W";
+      const sks = Math.max(1, parseInt(parts[offset + 3], 10) || 2);
+      const nilai = (parts[offset + 4] || "B").toUpperCase();
+      const semIdx = parts.length >= offset + 7 ? offset + 6 : offset + 5;
+      const sem = Math.max(1, parseInt(parts[semIdx], 10) || 1);
+      if (kode && matakuliah) {
+        parsed.push({ kode, matakuliah, jenis, sks, nilai, sem });
+      }
+    }
+
+    if (parsed.length === 0) {
+      showToast("Tidak ada baris valid yang ditemukan");
+      return;
+    }
+
+    if (document.getElementById("bulk-replace").checked) {
+      state.courses = parsed;
+    } else {
+      state.courses.push(...parsed);
+    }
+    document.getElementById("bulk-textarea").value = "";
+    closeBulk();
+    renderCourseList();
+    renderPreview();
+    persistState();
+    showToast(`${parsed.length} mata kuliah berhasil diimpor`);
+  });
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 1000);
+  }
+
+  // Print & PDF Download
+  document.getElementById("btn-print").addEventListener("click", () => {
+    window.print();
+  });
+
+  document.getElementById("btn-download-pdf").addEventListener("click", async () => {
+    const btn = document.getElementById("btn-download-pdf");
+    const origHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Membuat PDF...";
+    try {
+      const pdfBytes = await buildTranscriptPdfBytes();
+      const safeName = `${state.docTitle || "Transkrip"}_${state.nim || "Mahasiswa"}_${state.nama || ""}`
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 80);
+      triggerDownload(new Blob([pdfBytes], { type: "application/pdf" }), `${safeName || "Transkrip_Nilai"}.pdf`);
+      showToast("File PDF berhasil dibuat & diunduh!");
+    } catch (err) {
+      console.error(err);
+      showToast("Gagal membuat PDF: " + (err?.message || "kesalahan tidak diketahui"));
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+    }
+  });
+
+  // ==================== INIT ====================
+  syncFormFromState();
+  renderPreview();
+  updateMobilePanes();
+})();
+</script>
+</body>
+</html>
