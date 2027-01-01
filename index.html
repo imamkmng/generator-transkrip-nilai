@@ -369,6 +369,195 @@
       text-align: right;
     }
 
+    /* ==================== BIAYA STUDI & PEMBAYARAN PAPER STYLES ==================== */
+    .biaya-sheet {
+      width: 595.28pt;
+      min-height: 841.89pt;
+      height: 841.89pt;
+      background: #fcfcfc;
+      color: #333333;
+      position: relative;
+      transform-origin: top left;
+      overflow: hidden;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      padding: 16pt 18pt 18pt 18pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .biaya-card-bank {
+      background: linear-gradient(180deg, #33b5e5 0%, #26a6d8 100%);
+      color: #ffffff;
+      border-radius: 4pt;
+      padding: 9pt 12pt;
+      margin-bottom: 10pt;
+      display: flex;
+      align-items: center;
+      gap: 12pt;
+      box-shadow: 0 1pt 3pt rgba(0, 0, 0, 0.12);
+    }
+    .biaya-bank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.4pt;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+    .biaya-bank-table td { padding: 0.5pt 4pt; vertical-align: top; }
+    .biaya-bank-name { text-align: right; font-weight: 700; width: 25%; white-space: nowrap; }
+    .biaya-bank-acc { width: 27%; font-weight: 600; white-space: nowrap; }
+    .biaya-bank-note { width: 48%; }
+
+    .biaya-card-nim {
+      background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+      border: 0.75pt solid #e0e0e0;
+      border-radius: 4pt;
+      padding: 10pt 14pt;
+      margin-bottom: 10pt;
+      display: flex;
+      align-items: center;
+      gap: 14pt;
+      box-shadow: 0 1pt 3pt rgba(0, 0, 0, 0.08);
+      color: #434a54;
+    }
+    .biaya-card-status {
+      background: linear-gradient(180deg, #b64645 0%, #a53f3e 100%);
+      border-radius: 4pt;
+      padding: 10pt 14pt;
+      margin-bottom: 10pt;
+      display: flex;
+      align-items: center;
+      gap: 14pt;
+      box-shadow: 0 1pt 3pt rgba(0, 0, 0, 0.14);
+      color: #ffffff;
+    }
+    .biaya-card-icon {
+      width: 42pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .biaya-info-pa {
+      background: #d9edf7;
+      border: 0.75pt solid #bce8f1;
+      border-radius: 3pt;
+      padding: 7.5pt 11pt;
+      margin-bottom: 11pt;
+      font-size: 8.4pt;
+      color: #31708f;
+    }
+    .biaya-sec-heading {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 13.5pt;
+      font-weight: 400;
+      color: #333333;
+      margin: 4pt 0 7pt 0;
+      padding-bottom: 3pt;
+      border-bottom: 0.5pt solid #e5e5e5;
+    }
+    .biaya-table-frame {
+      background: #f2f2f2;
+      border: 0.75pt solid #cccccc;
+      padding: 3.5pt;
+      margin-bottom: 10pt;
+    }
+    .biaya-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #ffffff;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 7.7pt;
+      color: #000000;
+    }
+    .biaya-table th {
+      background: #dcdcdc;
+      color: #000000;
+      font-weight: 400;
+      text-align: left;
+      padding: 5pt 4.5pt;
+      border: 0.5pt solid #bdbdbd;
+      line-height: 1.2;
+    }
+    .biaya-table td {
+      padding: 3.2pt 4.5pt;
+      border: 0.5pt solid #d0d0d0;
+      line-height: 1.22;
+      vertical-align: middle;
+      overflow-wrap: break-word;
+    }
+    .biaya-table tr.biaya-tfoot td {
+      background: #dcdcdc;
+      border: 0.5pt solid #bdbdbd;
+      padding: 4pt 4.5pt;
+      font-weight: 400;
+    }
+    .biaya-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .biaya-ctr { text-align: center; }
+
+    .biaya-summary-wrap {
+      margin-top: 8pt;
+      margin-bottom: 12pt;
+      display: flex;
+      flex-direction: column;
+      gap: 6pt;
+    }
+    .biaya-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10pt;
+    }
+    .biaya-summary-label {
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: #333333;
+      text-align: right;
+    }
+    .biaya-input-group {
+      display: flex;
+      align-items: stretch;
+      width: 192pt;
+      height: 20pt;
+    }
+    .biaya-rp-addon {
+      background: #33414e;
+      color: #ffffff;
+      font-size: 8.2pt;
+      padding: 0 7.5pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2.5pt 0 0 2.5pt;
+      flex-shrink: 0;
+    }
+    .biaya-rp-val {
+      flex: 1;
+      background: #eeeeee;
+      border: 0.6pt solid #cccccc;
+      border-left: none;
+      border-radius: 0 2.5pt 2.5pt 0;
+      padding: 0 7pt;
+      display: flex;
+      align-items: center;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #555555;
+      font-variant-numeric: tabular-nums;
+    }
+    .biaya-footer-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #33414e;
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 7.2pt;
+      padding: 5pt 10pt;
+    }
+
     /* ==================== PRINT STYLESHEET ==================== */
     @page {
       size: A4 portrait;
@@ -386,14 +575,16 @@
       #print-mount {
         display: block !important;
       }
-      #print-mount .a4-sheet {
+      #print-mount .a4-sheet,
+      #print-mount .biaya-sheet {
         transform: none !important;
         margin: 0 !important;
         box-shadow: none !important;
         page-break-after: always;
         break-after: page;
       }
-      #print-mount .a4-sheet:last-child {
+      #print-mount .a4-sheet:last-child,
+      #print-mount .biaya-sheet:last-child {
         page-break-after: auto;
         break-after: auto;
       }
@@ -406,20 +597,35 @@
   <!-- ==================== TOP APP BAR ==================== -->
   <header class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)] px-3 sm:px-4 py-2.5">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand & Live Summary -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] border border-[var(--border)] shrink-0 overflow-hidden">
-          <img id="topbar-logo" alt="Logo" class="w-6 h-6 object-contain" />
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm font-semibold text-[var(--foreground)] truncate leading-tight">Generator Transkrip Nilai</h1>
-          <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] leading-tight mt-0.5">
-            <span id="stat-mk" class="tabular-nums">0 MK</span>
-            <span>•</span>
-            <span id="stat-sks" class="tabular-nums">0 SKS</span>
-            <span>•</span>
-            <span class="font-semibold text-[var(--foreground)] tabular-nums">IPK <span id="stat-ipk">0.00</span></span>
+      <!-- Brand, Mode Switcher & Live Summary -->
+      <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] border border-[var(--border)] shrink-0 overflow-hidden">
+            <img id="topbar-logo" alt="Logo" class="w-6 h-6 object-contain" />
           </div>
+          <div class="min-w-0">
+            <h1 id="topbar-title" class="text-sm font-semibold text-[var(--foreground)] truncate leading-tight">Generator Akademik</h1>
+            <div id="topbar-stats-khs" class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] leading-tight mt-0.5">
+              <span id="stat-mk" class="tabular-nums">0 MK</span>
+              <span>•</span>
+              <span id="stat-sks" class="tabular-nums">0 SKS</span>
+              <span>•</span>
+              <span class="font-semibold text-[var(--foreground)] tabular-nums">IPK <span id="stat-ipk">0.00</span></span>
+            </div>
+            <div id="topbar-stats-biaya" class="hidden flex items-center gap-2 text-xs text-[var(--muted-foreground)] leading-tight mt-0.5">
+              <span id="stat-biaya-total" class="tabular-nums">Biaya Rp 0</span>
+              <span>•</span>
+              <span id="stat-biaya-bayar" class="tabular-nums">Bayar Rp 0</span>
+              <span>•</span>
+              <span class="font-semibold text-[var(--foreground)] tabular-nums">Sisa <span id="stat-biaya-sisa">Rp 0</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Mode Switcher -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--secondary)] p-0.5 text-xs shrink-0" role="tablist" aria-label="Pilih Jenis Dokumen">
+          <button id="mode-btn-khs" type="button" data-doc-mode="khs" class="px-2.5 py-1 rounded-md font-medium transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] shadow-sm">Transkrip / KHS</button>
+          <button id="mode-btn-biaya" type="button" data-doc-mode="biaya" class="px-2.5 py-1 rounded-md font-medium transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Biaya Studi &amp; Pembayaran</button>
         </div>
       </div>
 
@@ -476,7 +682,8 @@
 
     <!-- LEFT PANE: EDITOR -->
     <section id="pane-editor" class="w-full lg:w-[46%] xl:w-[44%] lg:max-w-[580px] border-r border-[var(--border)] bg-[var(--background)] flex flex-col min-h-0">
-      <!-- Editor Tabs -->
+      <div id="editor-khs-wrap" class="flex-1 flex flex-col min-h-0">
+      <!-- Editor Tabs (KHS) -->
       <nav class="flex items-center border-b border-[var(--border)] bg-[var(--card)] px-2 overflow-x-auto shrink-0">
         <button type="button" class="tab-btn active" data-tab="biodata">1. Kop &amp; Biodata</button>
         <button type="button" class="tab-btn" data-tab="courses">2. Mata Kuliah (<span id="tab-mk-count">0</span>)</button>
@@ -701,6 +908,195 @@
           </div>
         </div>
 
+      </div>
+      </div>
+
+      <!-- BIAYA STUDI & PEMBAYARAN EDITOR -->
+      <div id="editor-biaya-wrap" class="hidden flex-1 flex flex-col min-h-0">
+        <nav class="flex items-center border-b border-[var(--border)] bg-[var(--card)] px-2 overflow-x-auto shrink-0">
+          <button type="button" class="biaya-tab-btn tab-btn active" data-biaya-tab="info">1. Info &amp; Status</button>
+          <button type="button" class="biaya-tab-btn tab-btn" data-biaya-tab="validasi">2. Validasi (<span id="tab-biaya-count">0</span>)</button>
+          <button type="button" class="biaya-tab-btn tab-btn" data-biaya-tab="history">3. History &amp; Opsi</button>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4">
+
+          <!-- BIAYA TAB 1: INFO MAHASISWA & STATUS -->
+          <div id="biaya-panel-info" class="space-y-4">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kartu NIM &amp; Identitas</h2>
+                <button id="btn-sync-from-khs" type="button" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Sinkron dari Transkrip</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="b-nim" class="block text-xs text-[var(--muted-foreground)] mb-1">NIM</label>
+                  <input id="b-nim" type="text" class="ui-input w-full px-2.5 py-1.5 font-mono" />
+                </div>
+                <div>
+                  <label for="b-kelas" class="block text-xs text-[var(--muted-foreground)] mb-1">Kelas</label>
+                  <input id="b-kelas" type="text" class="ui-input w-full px-2.5 py-1.5 font-mono" placeholder="PPBIC-2018-01" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="b-nama" class="block text-xs text-[var(--muted-foreground)] mb-1">Nama Mahasiswa</label>
+                  <input id="b-nama" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div>
+                  <label for="b-sem-terakhir" class="block text-xs text-[var(--muted-foreground)] mb-1">Semester Terakhir</label>
+                  <input id="b-sem-terakhir" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div>
+                  <label for="b-pa" class="block text-xs text-[var(--muted-foreground)] mb-1">Pembimbing Akademik</label>
+                  <input id="b-pa" type="text" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kartu Status Akademik (Merah)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label for="b-ta-now" class="block text-xs text-[var(--muted-foreground)] mb-1">Tahun Akademik Saat Ini</label>
+                  <input id="b-ta-now" type="text" class="ui-input w-full px-2.5 py-1.5" placeholder="Ganjil 2022/2023" />
+                </div>
+                <div>
+                  <label for="b-status" class="block text-xs text-[var(--muted-foreground)] mb-1">Status Mahasiswa</label>
+                  <select id="b-status" class="ui-select w-full px-2.5 py-1.5">
+                    <option value="Aktif">Aktif</option>
+                    <option value="Cuti">Cuti</option>
+                    <option value="Lulus">Lulus</option>
+                    <option value="Non-Aktif">Non-Aktif</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="b-ipk" class="block text-xs text-[var(--muted-foreground)] mb-1">IPK Terakhir</label>
+                  <input id="b-ipk" type="text" class="ui-input w-full px-2.5 py-1.5 font-mono" placeholder="3.01" />
+                </div>
+                <div>
+                  <label for="b-sks-total" class="block text-xs text-[var(--muted-foreground)] mb-1">Jumlah SKS Telah Diambil</label>
+                  <input id="b-sks-total" type="number" min="0" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div>
+                  <label for="b-sks-now" class="block text-xs text-[var(--muted-foreground)] mb-1">SKS Diambil Semester Ini</label>
+                  <input id="b-sks-now" type="number" min="0" class="ui-input w-full px-2.5 py-1.5" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="b-kas-sisa" class="block text-xs text-[var(--muted-foreground)] mb-1">Sisa Uang di Kas Universitas (Rp, opsional — 0 jika otomatis)</label>
+                  <input id="b-kas-sisa" type="number" min="0" step="1000" class="ui-input w-full px-2.5 py-1.5 font-mono" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BIAYA TAB 2: VALIDASI PEMBAYARAN -->
+          <div id="biaya-panel-validasi" class="hidden space-y-3.5">
+            <form id="form-add-biaya" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Tambah Tagihan Biaya Studi</h2>
+                <button type="button" id="btn-open-autogen-biaya-inline" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Generate Otomatis</button>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-5">
+                  <input id="add-b-ta" type="text" class="ui-input w-full px-2 py-1.5" placeholder="2022 - Ganjil" required />
+                </div>
+                <div class="col-span-7">
+                  <input id="add-b-jenis" type="text" class="ui-input w-full px-2 py-1.5 uppercase" placeholder="SEMESTER / SKS / PRAKTIKUM" required />
+                </div>
+                <div class="col-span-4">
+                  <input id="add-b-biaya" type="number" min="0" step="5000" value="1000000" class="ui-input w-full px-2 py-1.5 font-mono" placeholder="Biaya" title="Biaya (Rp)" required />
+                </div>
+                <div class="col-span-4">
+                  <input id="add-b-bayar" type="number" min="0" step="5000" value="1000000" class="ui-input w-full px-2 py-1.5 font-mono" placeholder="Bayar" title="Bayar (Rp)" required />
+                </div>
+                <div class="col-span-2">
+                  <input id="add-b-prio" type="number" min="1" max="99" value="10" class="ui-input w-full px-2 py-1.5 text-center" placeholder="Prio" title="Prioritas" required />
+                </div>
+                <div class="col-span-2">
+                  <button type="submit" class="ui-btn ui-btn-primary w-full py-1.5 px-2">+</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input id="search-biaya" type="search" class="ui-input flex-1 min-w-[130px] px-2.5 py-1.5" placeholder="Cari tahun atau jenis biaya..." />
+              <button id="btn-biaya-mark-paid" type="button" class="ui-btn ui-btn-secondary py-1.5 px-2.5 text-xs">Lunas Semua</button>
+              <button id="btn-biaya-sync-fifo" type="button" class="ui-btn ui-btn-secondary py-1.5 px-2.5 text-xs" title="Distribusikan total nominal History Pembayaran ke tagihan berdasarkan urutan prioritas">Alokasi dari History</button>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+              <div class="grid grid-cols-12 gap-1.5 px-2.5 py-2 bg-[var(--secondary)] border-b border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">
+                <div class="col-span-4">TA / Jenis</div>
+                <div class="col-span-4">Biaya • Bayar</div>
+                <div class="col-span-3">Status / Prio</div>
+                <div class="col-span-1 text-right">Aksi</div>
+              </div>
+              <div id="biaya-list-body" class="divide-y divide-[var(--border)]"></div>
+            </div>
+          </div>
+
+          <!-- BIAYA TAB 3: HISTORY PEMBAYARAN & OPSI TAMPILAN -->
+          <div id="biaya-panel-history" class="hidden space-y-4">
+            <form id="form-add-history" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Tambah History Pembayaran</h2>
+                <span id="history-total-badge" class="text-xs font-mono font-semibold text-[var(--foreground)] tabular-nums">Total: Rp 0</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-4">
+                  <input id="add-h-tgl" type="text" class="ui-input w-full px-2 py-1.5 font-mono" placeholder="07-04-2025" required />
+                </div>
+                <div class="col-span-4">
+                  <input id="add-h-jml" type="number" min="0" step="5000" value="1000000" class="ui-input w-full px-2 py-1.5 font-mono" placeholder="Jumlah" required />
+                </div>
+                <div class="col-span-4">
+                  <input id="add-h-proses" type="text" class="ui-input w-full px-2 py-1.5 font-mono" placeholder="08-04-2025" required />
+                </div>
+                <div class="col-span-4">
+                  <select id="add-h-from" class="ui-select w-full px-2 py-1.5">
+                    <option value="VA">VA</option>
+                    <option value="LOKET">LOKET</option>
+                    <option value="TRANSFER">TRANSFER</option>
+                  </select>
+                </div>
+                <div class="col-span-6">
+                  <input id="add-h-ket" type="text" class="ui-input w-full px-2 py-1.5" placeholder="Keterangan (opsional)" />
+                </div>
+                <div class="col-span-2">
+                  <button type="submit" class="ui-btn ui-btn-primary w-full py-1.5 px-2">+</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+              <div class="grid grid-cols-12 gap-1.5 px-2.5 py-2 bg-[var(--secondary)] border-b border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">
+                <div class="col-span-4">Tgl Bayar / Proses</div>
+                <div class="col-span-4">Jumlah (Rp)</div>
+                <div class="col-span-3">From / Ket</div>
+                <div class="col-span-1 text-right">Aksi</div>
+              </div>
+              <div id="history-list-body" class="divide-y divide-[var(--border)]"></div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Bagian yang Ditampilkan di Dokumen</h2>
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                  <input id="b-opt-bank" type="checkbox" class="accent-[var(--primary)]" />
+                  Tampilkan Kartu Info Rekening Pembayaran (Biru)
+                </label>
+                <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                  <input id="b-opt-history" type="checkbox" class="accent-[var(--primary)]" />
+                  Tampilkan Tabel History Pembayaran
+                </label>
+                <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                  <input id="b-opt-ujian" type="checkbox" class="accent-[var(--primary)]" />
+                  Tampilkan Tabel Syarat Mengikuti Ujian &amp; Footer Studentsite
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -947,6 +1343,119 @@
           <button id="btn-ag-reroll-grades" type="button" class="ui-btn ui-btn-secondary text-xs" title="Acak ulang nilai untuk daftar mata kuliah yang sudah ada saat ini">Acak Nilai Saja</button>
           <button id="btn-ag-generate" type="button" class="ui-btn ui-btn-primary text-xs">Generate Data Sekarang</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO GENERATE BIAYA STUDI MODAL -->
+  <div id="modal-autogen-biaya" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4">
+    <div class="w-full max-w-xl max-h-[90vh] rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">Generate Otomatis Biaya Studi &amp; Pembayaran</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Buat rincian tagihan per semester dan riwayat pembayaran secara otomatis sesuai format Studentsite.</p>
+        </div>
+        <button id="btn-close-autogen-biaya" type="button" class="ui-btn ui-btn-ghost p-1.5" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-3.5">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">1. Periode Studi &amp; Identitas</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="agb-angkatan" class="block text-xs text-[var(--muted-foreground)] mb-1">Tahun Angkatan</label>
+              <select id="agb-angkatan" class="ui-select w-full px-2.5 py-1.5">
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022" selected>2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+              </select>
+            </div>
+            <div>
+              <label for="agb-sem" class="block text-xs text-[var(--muted-foreground)] mb-1">Jumlah Semester</label>
+              <select id="agb-sem" class="ui-select w-full px-2.5 py-1.5">
+                <option value="1">1 Semester</option>
+                <option value="2">2 Semester</option>
+                <option value="3">3 Semester</option>
+                <option value="4">4 Semester</option>
+                <option value="5">5 Semester</option>
+                <option value="6" selected>6 Semester</option>
+                <option value="7">7 Semester</option>
+                <option value="8">8 Semester</option>
+              </select>
+            </div>
+            <div>
+              <label for="agb-jurusan" class="block text-xs text-[var(--muted-foreground)] mb-1">Jurusan / Kelas</label>
+              <select id="agb-jurusan" class="ui-select w-full px-2.5 py-1.5"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">2. Skema Tarif Biaya (Rp)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="agb-tarif-sks" class="block text-xs text-[var(--muted-foreground)] mb-1">Tarif / SKS</label>
+              <input id="agb-tarif-sks" type="number" step="5000" value="75000" class="ui-input w-full px-2 py-1.5 font-mono" />
+            </div>
+            <div>
+              <label for="agb-spp" class="block text-xs text-[var(--muted-foreground)] mb-1">Biaya Semester</label>
+              <input id="agb-spp" type="number" step="50000" value="1000000" class="ui-input w-full px-2 py-1.5 font-mono" />
+            </div>
+            <div>
+              <label for="agb-prak" class="block text-xs text-[var(--muted-foreground)] mb-1">Praktikum / Sem</label>
+              <input id="agb-prak" type="number" step="50000" value="300000" class="ui-input w-full px-2 py-1.5 font-mono" />
+            </div>
+            <div>
+              <label for="agb-pembangunan" class="block text-xs text-[var(--muted-foreground)] mb-1">Pembangunan</label>
+              <input id="agb-pembangunan" type="number" step="100000" value="3750000" class="ui-input w-full px-2 py-1.5 font-mono" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-1">
+            <label class="inline-flex items-center gap-1.5 text-xs text-[var(--foreground)] cursor-pointer">
+              <input id="agb-inc-maba" type="checkbox" checked class="accent-[var(--primary)]" />
+              Sertakan Biaya Awal Maba (Registrasi, Ospek, dll)
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs text-[var(--foreground)] cursor-pointer">
+              <input id="agb-inc-kkn" type="checkbox" checked class="accent-[var(--primary)]" />
+              Sertakan PPL &amp; KKN (Sem 5–6)
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">3. Status Pembayaran &amp; Biodata</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <div>
+              <label for="agb-pay-status" class="block text-xs text-[var(--muted-foreground)] mb-1">Pola Pelunasan</label>
+              <select id="agb-pay-status" class="ui-select w-full px-2.5 py-1.5">
+                <option value="partial" selected>Sebagian Lunas (Ada Tunggakan)</option>
+                <option value="paid">Lunas Semua (0 Tunggakan)</option>
+                <option value="last_unpaid">Tunggakan 1 Semester Terakhir</option>
+                <option value="unpaid">Belum Dibayar Semua</option>
+              </select>
+            </div>
+            <div class="space-y-1.5 sm:pt-4">
+              <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="agb-gen-bio" type="checkbox" checked class="accent-[var(--primary)]" />
+                Generate Biodata &amp; PA Acak
+              </label>
+              <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="agb-gen-history" type="checkbox" checked class="accent-[var(--primary)]" />
+                Buat History Pembayaran Otomatis
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+        <button id="btn-agb-load-sample" type="button" class="ui-btn ui-btn-secondary text-xs">Muat Contoh PDF Asli</button>
+        <button id="btn-agb-generate" type="button" class="ui-btn ui-btn-primary text-xs">Generate Biaya Studi</button>
       </div>
     </div>
   </div>
@@ -1397,6 +1906,10 @@
 
   // ==================== RENDER PREVIEW & STATS ====================
   function renderPreview() {
+    if (typeof activeDocMode !== "undefined" && activeDocMode === "biaya") {
+      renderBiayaPreview();
+      return;
+    }
     const { totalPages, sheets } = buildSheetsHtml();
     const totals = computeTotals(state.courses);
 
@@ -1442,7 +1955,7 @@
     document.querySelectorAll("#preview-pages .a4-scale-wrapper").forEach(wrapper => {
       wrapper.style.width = `${Math.round(natW * scale)}px`;
       wrapper.style.height = `${Math.round(natH * scale)}px`;
-      const sheet = wrapper.querySelector(".a4-sheet");
+      const sheet = wrapper.querySelector(".a4-sheet, .biaya-sheet");
       if (sheet) {
         sheet.style.transform = `scale(${scale})`;
       }
@@ -2564,13 +3077,17 @@
     btn.disabled = true;
     btn.textContent = "Membuat PDF...";
     try {
-      const pdfBytes = await buildTranscriptPdfBytes();
-      const safeName = `${state.docTitle || "Transkrip"}_${state.nim || "Mahasiswa"}_${state.nama || ""}`
+      const isBiaya = activeDocMode === "biaya";
+      const pdfBytes = isBiaya ? await buildBiayaPdfBytes() : await buildTranscriptPdfBytes();
+      const rawName = isBiaya
+        ? `Biaya_Studi_${state.biaya?.nim || "Mahasiswa"}_${state.biaya?.nama || ""}`
+        : `${state.docTitle || "Transkrip"}_${state.nim || "Mahasiswa"}_${state.nama || ""}`;
+      const safeName = rawName
         .replace(/[^a-zA-Z0-9_-]+/g, "_")
         .replace(/^_+|_+$/g, "")
         .slice(0, 80);
-      triggerDownload(new Blob([pdfBytes], { type: "application/pdf" }), `${safeName || "Transkrip_Nilai"}.pdf`);
-      showToast("File PDF berhasil dibuat & diunduh!");
+      triggerDownload(new Blob([pdfBytes], { type: "application/pdf" }), `${safeName || "Dokumen"}.pdf`);
+      showToast(isBiaya ? "PDF Biaya Studi & Pembayaran diunduh!" : "File PDF berhasil dibuat & diunduh!");
     } catch (err) {
       console.error(err);
       showToast("Gagal membuat PDF: " + (err?.message || "kesalahan tidak diketahui"));
@@ -3173,6 +3690,10 @@
   }
 
   function openAutoGenModal() {
+    if (activeDocMode === "biaya") {
+      openAutoGenBiayaModal();
+      return;
+    }
     document.getElementById("modal-autogen").classList.remove("hidden");
     refreshAutoGenPreview();
   }
@@ -3217,6 +3738,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeAutoGenModal();
+      closeAutoGenBiayaModal();
       closeBulk();
     }
   });
@@ -3343,9 +3865,1330 @@
     showToast(`Berhasil generate ${t.count} MK (${t.totalSks} SKS • IPK ${t.ipk.toFixed(2)})`);
   });
 
+  // ==================== BIAYA STUDI & PEMBAYARAN ENGINE ====================
+  const SAMPLE_BIAYA_ITEMS = [
+    { ta: "2021 - Genap", jenis: "SEMESTER", biaya: 1000000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 10 },
+    { ta: "2021 - Ganjil", jenis: "SEMESTER", biaya: 1000000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 10 },
+    { ta: "2020 - Genap", jenis: "KKN", biaya: 400000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 16 },
+    { ta: "2020 - Genap", jenis: "SKS", biaya: 1425000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 11 },
+    { ta: "2020 - Genap", jenis: "SEMESTER", biaya: 1000000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 10 },
+    { ta: "2020 - Ganjil", jenis: "PPL", biaya: 150000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 15 },
+    { ta: "2020 - Ganjil", jenis: "SKS", biaya: 1350000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 11 },
+    { ta: "2020 - Ganjil", jenis: "SEMESTER", biaya: 1000000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 10 },
+    { ta: "2019 - Genap", jenis: "SKS", biaya: 1500000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 11 },
+    { ta: "2019 - Genap", jenis: "SEMESTER", biaya: 850000, bayar: 275000, status: "VALID", prioritas: 10 },
+    { ta: "2019 - Genap", jenis: "PRAKTIKUM", biaya: 300000, bayar: 300000, status: "VALID", prioritas: 2 },
+    { ta: "2019 - Ganjil", jenis: "PPL", biaya: 150000, bayar: 150000, status: "VALID", prioritas: 15 },
+    { ta: "2019 - Ganjil", jenis: "SKS", biaya: 1725000, bayar: 1725000, status: "VALID", prioritas: 11 },
+    { ta: "2019 - Ganjil", jenis: "SEMESTER", biaya: 1000000, bayar: 1000000, status: "VALID", prioritas: 10 },
+    { ta: "2019 - Ganjil", jenis: "PRAKTIKUM", biaya: 300000, bayar: 300000, status: "VALID", prioritas: 2 },
+    { ta: "2018 - Genap", jenis: "SKS", biaya: 1575000, bayar: 1575000, status: "VALID", prioritas: 11 },
+    { ta: "2018 - Genap", jenis: "SEMESTER", biaya: 1000000, bayar: 1000000, status: "VALID", prioritas: 10 },
+    { ta: "2018 - Genap", jenis: "PRAKTIKUM", biaya: 300000, bayar: 300000, status: "VALID", prioritas: 2 },
+    { ta: "2018 - Ganjil", jenis: "PEMBANGUNAN UNIVERSITAS", biaya: 3750000, bayar: 3750000, status: "VALID", prioritas: 12 },
+    { ta: "2018 - Ganjil", jenis: "SKS", biaya: 1725000, bayar: 1725000, status: "VALID", prioritas: 11 },
+    { ta: "2018 - Ganjil", jenis: "SEMESTER", biaya: 1000000, bayar: 1000000, status: "VALID", prioritas: 10 },
+    { ta: "2018 - Ganjil", jenis: "PENGEMBANGAN PERPUSTAKAAN", biaya: 50000, bayar: 50000, status: "VALID", prioritas: 8 },
+    { ta: "2018 - Ganjil", jenis: "PREMI ASURANSI KECELAKAAN MAHASISWA", biaya: 110000, bayar: 110000, status: "VALID", prioritas: 7 },
+    { ta: "2018 - Ganjil", jenis: "KESETIAKAWANAN DAN PENGEMBANGAN PRESTASI MAHASISWA", biaya: 150000, bayar: 150000, status: "VALID", prioritas: 6 },
+    { ta: "2018 - Ganjil", jenis: "KEGIATAN MAHASISWA", biaya: 225000, bayar: 225000, status: "VALID", prioritas: 5 },
+    { ta: "2018 - Ganjil", jenis: "PENGEMBANGAN KEWIRAUSAHAAN DAN KOPERASI MAHASISWA", biaya: 75000, bayar: 75000, status: "VALID", prioritas: 4 },
+    { ta: "2018 - Ganjil", jenis: "ORIENTASI STUDI DAN PENGENALAN KAMPUS", biaya: 200000, bayar: 200000, status: "VALID", prioritas: 3 },
+    { ta: "2018 - Ganjil", jenis: "REGISTRASI", biaya: 790000, bayar: 790000, status: "VALID", prioritas: 2 },
+    { ta: "2018 - Ganjil", jenis: "PRAKTIKUM", biaya: 300000, bayar: 300000, status: "VALID", prioritas: 2 },
+    { ta: "2018 - Ganjil", jenis: "PENDAFTARAN", biaya: 200000, bayar: 200000, status: "VALID", prioritas: 1 }
+  ];
+
+  const SAMPLE_HISTORY_ITEMS = [
+    { tglBayar: "07-04-2021", jumlah: 2400000, tglProses: "15-04-2021", from: "VA", ket: "" },
+    { tglBayar: "17-12-2020", jumlah: 2400000, tglProses: "29-12-2020", from: "VA", ket: "" },
+    { tglBayar: "27-10-2020", jumlah: 500000, tglProses: "27-10-2020", from: "LOKET", ket: "" },
+    { tglBayar: "22-01-2020", jumlah: 1300000, tglProses: "23-01-2020", from: "VA", ket: "" },
+    { tglBayar: "04-11-2019", jumlah: 750000, tglProses: "05-11-2019", from: "VA", ket: "" },
+    { tglBayar: "04-10-2019", jumlah: 700000, tglProses: "07-10-2019", from: "VA", ket: "" },
+    { tglBayar: "24-06-2019", jumlah: 250000, tglProses: "25-06-2019", from: "VA", ket: "" },
+    { tglBayar: "20-03-2019", jumlah: 1000000, tglProses: "21-03-2019", from: "VA", ket: "" },
+    { tglBayar: "29-01-2019", jumlah: 1000000, tglProses: "29-01-2019", from: "LOKET", ket: "" },
+    { tglBayar: "17-01-2019", jumlah: 1000000, tglProses: "17-01-2019", from: "LOKET", ket: "" },
+    { tglBayar: "19-12-2018", jumlah: 2000000, tglProses: "28-12-2018", from: "LOKET", ket: "" },
+    { tglBayar: "22-09-2018", jumlah: 1700000, tglProses: "24-09-2018", from: "LOKET", ket: "" },
+    { tglBayar: "31-08-2018", jumlah: 200000, tglProses: "31-08-2018", from: "LOKET", ket: "" }
+  ];
+
+  const DOSEN_PA_LIST = [
+    "Vina Agustiana, S.Pd., M.Pd.",
+    "Dr. Dadang Solihin, S.E., M.M.",
+    "Tito Sugiharto, S.Kom., M.Eng.",
+    "Rio Andriyat Krisdiawan, S.Kom., M.Kom.",
+    "Nidaul Hidayah, S.Pd., M.Pd.",
+    "H. Dede Djuniardi, S.E., M.M.",
+    "Rina Masruroh, S.E., M.Ak.",
+    "Dr. Suwari Akhmaddhian, S.H., M.H."
+  ];
+
+  function createDefaultBiayaState() {
+    return {
+      nim: "20180410056",
+      nama: "Fikri Gilang Ramadan",
+      semesterTerakhir: "6",
+      kelas: "PPBIC-2018-01",
+      taSekarang: "Ganjil 2022/2023",
+      statusMahasiswa: "Aktif",
+      ipkTerakhir: "3.01",
+      sksTotal: 128,
+      sksSemesterIni: 0,
+      pembimbingAkademik: "Vina Agustiana, S.Pd., M.Pd.",
+      kasSisaManual: 0,
+      showBank: false,
+      showHistory: true,
+      showUjian: false,
+      items: SAMPLE_BIAYA_ITEMS.map(x => ({ ...x })),
+      history: SAMPLE_HISTORY_ITEMS.map(x => ({ ...x }))
+    };
+  }
+
+  let activeDocMode = "khs";
+  let biayaFilterSearch = "";
+
+  // Ensure state.biaya always exists (also supports loading older localStorage projects cleanly)
+  if (!state.biaya || !Array.isArray(state.biaya.items)) {
+    state.biaya = createDefaultBiayaState();
+  }
+
+  function formatCommaNum(n) {
+    const val = Math.round(Number(n) || 0);
+    return val.toLocaleString("en-US");
+  }
+
+  function computeBiayaTotals(biayaState = state.biaya) {
+    let totalBiaya = 0;
+    let totalBayar = 0;
+    for (const it of biayaState.items) {
+      totalBiaya += Math.max(0, Number(it.biaya) || 0);
+      totalBayar += Math.max(0, Number(it.bayar) || 0);
+    }
+    const harusBayar = Math.max(0, totalBiaya - totalBayar);
+    const autoKas = Math.max(0, totalBayar - totalBiaya);
+    const kasSisa = (Number(biayaState.kasSisaManual) || 0) > 0 ? Number(biayaState.kasSisaManual) : autoKas;
+    const totalHistory = (biayaState.history || []).reduce((a, b) => a + (Number(b.jumlah) || 0), 0);
+    return { totalBiaya, totalBayar, harusBayar, kasSisa, totalHistory };
+  }
+
+  function getBankAccountsForNim(nim) {
+    const clean = String(nim || "20180410056").replace(/\D/g, "");
+    const tail = clean.length >= 8 ? clean.slice(2, 6) + clean.slice(-4) : clean.padStart(8, "0");
+    return [
+      { bank: "BNI46", acc: `98802468${tail}`, note: "Validasi otomatis (Tidak perlu ke BAKKUP)" },
+      { bank: "BJB", acc: "0150010014745", note: "Diwajibkan validasi manual ke BAKKUP" },
+      { bank: "MANDIRI", acc: "1340007064321", note: "Diwajibkan validasi manual ke BAKKUP" },
+      { bank: "BUKOPIN", acc: "1003567148", note: "Diwajibkan validasi manual ke BAKKUP" },
+      { bank: "BRIVA", acc: `10978${tail}`, note: "Validasi Otomatis (Tidak perlu ke BAKKUP)" },
+      { bank: "BANK KUNINGAN", acc: "0110077068", note: "Diwajibkan validasi manual ke BAKKUP" }
+    ];
+  }
+
+  function setDocMode(mode) {
+    activeDocMode = mode === "biaya" ? "biaya" : "khs";
+    const isBiaya = activeDocMode === "biaya";
+
+    document.getElementById("editor-khs-wrap").classList.toggle("hidden", isBiaya);
+    document.getElementById("editor-biaya-wrap").classList.toggle("hidden", !isBiaya);
+    document.getElementById("topbar-stats-khs").classList.toggle("hidden", isBiaya);
+    document.getElementById("topbar-stats-biaya").classList.toggle("hidden", !isBiaya);
+
+    const btnKhs = document.getElementById("mode-btn-khs");
+    const btnBiaya = document.getElementById("mode-btn-biaya");
+    const activeCls = "px-2.5 py-1 rounded-md font-medium transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] shadow-sm";
+    const idleCls = "px-2.5 py-1 rounded-md font-medium transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+    btnKhs.className = isBiaya ? idleCls : activeCls;
+    btnBiaya.className = isBiaya ? activeCls : idleCls;
+
+    document.getElementById("topbar-title").textContent = isBiaya
+      ? "Biaya Studi & Pembayaran"
+      : "Generator Transkrip Nilai";
+
+    if (isBiaya) {
+      syncBiayaFormFromState();
+      renderBiayaPreview();
+    } else {
+      renderPreview();
+    }
+  }
+
+  // ==================== BUILD BIAYA STUDI HTML SHEETS ====================
+  function buildBiayaSheetsHtml() {
+    const b = state.biaya;
+    const totals = computeBiayaTotals(b);
+
+    const userIconSvg = `<svg width="36" height="36" viewBox="0 0 24 24" fill="#434a54"><circle cx="12" cy="7.5" r="4.2"/><path d="M4.2 20.5c0-4.2 3.5-7 7.8-7s7.8 2.8 7.8 7v.5H4.2v-.5z"/></svg>`;
+    const infoIconSvg = `<svg width="36" height="36" viewBox="0 0 24 24" fill="#ffffff"><circle cx="12" cy="5.5" r="2.1"/><rect x="10.1" y="9.5" width="3.8" height="10.5" rx="1"/></svg>`;
+    const moneyIconSvg = `<svg width="38" height="28" viewBox="0 0 38 28" fill="none"><rect x="1" y="1" width="36" height="26" rx="2.5" fill="#ffffff"/><circle cx="19" cy="14" r="6.5" stroke="#26a6d8" stroke-width="2.2"/><text x="19" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#26a6d8">1</text></svg>`;
+
+    const bankHtml = b.showBank ? `
+      <div class="biaya-card-bank">
+        <div class="biaya-card-icon">${moneyIconSvg}</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:9.2pt; font-weight:700; margin-bottom:4pt; letter-spacing:0.15pt;">PEMBAYARAN DAPAT DILAKUKAN KE REKENING:</div>
+          <table class="biaya-bank-table">
+            ${getBankAccountsForNim(b.nim).map(r => `
+              <tr>
+                <td class="biaya-bank-name">${escHtml(r.bank)} :</td>
+                <td class="biaya-bank-acc">${escHtml(r.acc)}</td>
+                <td class="biaya-bank-note">${escHtml(r.note)}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+      </div>
+    ` : "";
+
+    const topCardsHtml = `
+      ${bankHtml}
+      <div class="biaya-card-nim">
+        <div class="biaya-card-icon">${userIconSvg}</div>
+        <div style="flex:1; min-width:0; line-height:1.32;">
+          <div style="font-size:10.2pt; font-weight:700;">NIM :</div>
+          <div style="font-size:20.5pt; font-weight:700; font-family:Arial,Helvetica,sans-serif; line-height:1.12; margin:1pt 0 2pt 0;">${escHtml(b.nim)}</div>
+          <div style="font-size:8pt;">Nama : ${escHtml(b.nama)}</div>
+          <div style="font-size:8pt;">Semester Terakhir : ${escHtml(b.semesterTerakhir)}</div>
+          <div style="font-size:8pt;">Kelas : ${escHtml(b.kelas)}</div>
+        </div>
+      </div>
+      <div class="biaya-card-status">
+        <div class="biaya-card-icon">${infoIconSvg}</div>
+        <div style="flex:1; min-width:0; line-height:1.32;">
+          <div style="font-size:8pt; color:#eeeeee;">Tahun Akademik saat ini : ${escHtml(b.taSekarang)}</div>
+          <div style="font-size:20.5pt; font-weight:700; font-family:Arial,Helvetica,sans-serif; line-height:1.14; margin:1pt 0 2pt 0;">${escHtml(b.statusMahasiswa)}</div>
+          <div style="font-size:10.2pt; font-weight:700; margin-bottom:2pt;">IPK TERAKHIR : ${escHtml(b.ipkTerakhir)}</div>
+          <div style="font-size:8pt; color:#f3f4f6;">Jumlah SKS yang telah diambil : ${escHtml(b.sksTotal)}</div>
+          <div style="font-size:8pt; color:#f3f4f6;">Jumlah SKS yang diambil semester ini : ${escHtml(b.sksSemesterIni)}</div>
+        </div>
+      </div>
+      <div class="biaya-info-pa">
+        Pembimbing Akademik : ${escHtml(b.pembimbingAkademik)}
+      </div>
+    `;
+
+    // Estimate heights to cleanly paginate across A4 pages (usable height ~805pt per sheet)
+    const USABLE_H = 800;
+    let p1TopH = 220 + (b.showBank ? 102 : 0); // NIM + Status + PA + Validasi heading
+    const ROW_BASE_H = 16.2;
+
+    const estValidasiRowH = (it) => {
+      const jenisLines = Math.max(1, Math.ceil(String(it.jenis || "").length / 36));
+      const statusLines = Math.max(1, Math.ceil(String(it.status || "").length / 19));
+      const maxL = Math.max(jenisLines, statusLines);
+      return maxL === 1 ? ROW_BASE_H : (maxL * 10.2 + 6.5);
+    };
+
+    const sheets = [];
+    let curBlocks = [];
+    let curH = p1TopH;
+    let isFirstSheet = true;
+
+    const flushSheet = (withFooter = false) => {
+      sheets.push(`
+        <div class="biaya-sheet">
+          ${isFirstSheet ? topCardsHtml : ""}
+          ${curBlocks.join("")}
+          ${withFooter ? `<div class="biaya-footer-bar">Copyright &copy; 2016 - Kuningan | Sistem Informasi Akademik Universitas Kuningan &copy; All Rights Reserved | Powered by PUSINFO</div>` : ""}
+        </div>
+      `);
+      curBlocks = [];
+      curH = 18;
+      isFirstSheet = false;
+    };
+
+    // Validasi Pembayaran Table chunks
+    const valColgroup = `
+      <colgroup>
+        <col style="width:14.5%" />
+        <col style="width:32.2%" />
+        <col style="width:10.5%" />
+        <col style="width:10.5%" />
+        <col style="width:9.5%" />
+        <col style="width:14.0%" />
+        <col style="width:8.8%" />
+      </colgroup>
+    `;
+    const valThead = `
+      <thead>
+        <tr>
+          <th>TAHUN AKADEMIK</th>
+          <th>JENIS PEMBAYARAN</th>
+          <th class="biaya-num">BIAYA</th>
+          <th class="biaya-num">BAYAR</th>
+          <th class="biaya-num">SISA</th>
+          <th>STATUS</th>
+          <th class="biaya-num">PRIORITAS</th>
+        </tr>
+      </thead>
+    `;
+
+    let idx = 0;
+    let headingShown = false;
+    while (idx < b.items.length || !headingShown) {
+      const headH = !headingShown ? 26 : 0;
+      const theadH = 22;
+      let chunkRows = [];
+      let blockH = headH + theadH + 10;
+
+      while (idx < b.items.length) {
+        const it = b.items[idx];
+        const rH = estValidasiRowH(it);
+        const isLast = idx === b.items.length - 1;
+        const extra = isLast ? 20 : 0;
+        if (chunkRows.length > 0 && curH + blockH + rH + extra > USABLE_H) break;
+        chunkRows.push(it);
+        blockH += rH;
+        idx++;
+      }
+
+      const isEndOfVal = idx >= b.items.length;
+      const rowsHtml = chunkRows.map(it => {
+        const biayaVal = Math.max(0, Number(it.biaya) || 0);
+        const bayarVal = Math.max(0, Number(it.bayar) || 0);
+        const sisaVal = Math.max(0, biayaVal - bayarVal);
+        return `
+          <tr>
+            <td>${escHtml(it.ta)}</td>
+            <td>${escHtml(it.jenis)}</td>
+            <td class="biaya-num">${formatCommaNum(biayaVal)}</td>
+            <td class="biaya-num">${formatCommaNum(bayarVal)}</td>
+            <td class="biaya-num">${formatCommaNum(sisaVal)}</td>
+            <td>${escHtml(it.status)}</td>
+            <td class="biaya-num">${escHtml(it.prioritas)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const tfootHtml = isEndOfVal ? `
+        <tr class="biaya-tfoot">
+          <td></td>
+          <td></td>
+          <td class="biaya-num">${formatCommaNum(totals.totalBiaya)}</td>
+          <td class="biaya-num">${formatCommaNum(totals.totalBayar)}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      ` : "";
+
+      curBlocks.push(`
+        ${!headingShown ? `<div class="biaya-sec-heading">Validasi Pembayaran</div>` : ""}
+        <div class="biaya-table-frame">
+          <table class="biaya-table">
+            ${valColgroup}
+            ${valThead}
+            <tbody>
+              ${rowsHtml || `<tr><td colspan="7" class="biaya-ctr" style="padding:10pt;color:#666;">Belum ada data tagihan biaya studi.</td></tr>`}
+              ${tfootHtml}
+            </tbody>
+          </table>
+        </div>
+      `);
+      headingShown = true;
+      curH += blockH + (isEndOfVal ? 20 : 0);
+
+      if (!isEndOfVal) {
+        flushSheet(false);
+      }
+    }
+
+    // Summary Rp Boxes
+    const summaryHtml = `
+      <div class="biaya-summary-wrap">
+        <div class="biaya-summary-row">
+          <div class="biaya-summary-label">Jumlah Biaya Studi yang harus dibayarkan :</div>
+          <div class="biaya-input-group">
+            <div class="biaya-rp-addon">Rp</div>
+            <div class="biaya-rp-val">${formatCommaNum(totals.harusBayar)},-</div>
+          </div>
+        </div>
+        <div class="biaya-summary-row">
+          <div class="biaya-summary-label">Sisa Uang yang masih ada di Kas Universitas Kuningan :</div>
+          <div class="biaya-input-group">
+            <div class="biaya-rp-addon">Rp</div>
+            <div class="biaya-rp-val">${formatCommaNum(totals.kasSisa)},-</div>
+          </div>
+        </div>
+      </div>
+    `;
+    if (curH + 62 > USABLE_H) flushSheet(false);
+    curBlocks.push(summaryHtml);
+    curH += 62;
+
+    // Optional: History Pembayaran
+    if (b.showHistory) {
+      const histNeed = 30 + 22 + Math.max(1, b.history.length) * 16.5 + 22;
+      if (curH + Math.min(histNeed, 130) > USABLE_H) flushSheet(false);
+
+      const hColgroup = `
+        <colgroup>
+          <col style="width:28%" />
+          <col style="width:16%" />
+          <col style="width:30%" />
+          <col style="width:14%" />
+          <col style="width:12%" />
+        </colgroup>
+      `;
+      const hRowsHtml = (b.history || []).map(h => `
+        <tr>
+          <td class="biaya-ctr">${escHtml(h.tglBayar)}</td>
+          <td class="biaya-num">${formatCommaNum(h.jumlah)}</td>
+          <td class="biaya-ctr">${escHtml(h.tglProses)}</td>
+          <td class="biaya-num">${escHtml(h.from)}</td>
+          <td>${escHtml(h.ket || "")}</td>
+        </tr>
+      `).join("");
+
+      if (curH + histNeed > USABLE_H && curBlocks.length > 0) flushSheet(false);
+      curBlocks.push(`
+        <div class="biaya-sec-heading">History Pembayaran</div>
+        <div class="biaya-table-frame">
+          <table class="biaya-table">
+            ${hColgroup}
+            <thead>
+              <tr>
+                <th class="biaya-ctr">TANGGAL BAYAR</th>
+                <th class="biaya-num">JUMLAH</th>
+                <th class="biaya-ctr">TANGGAL PROSES</th>
+                <th class="biaya-num">FROM</th>
+                <th>KET</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${hRowsHtml || `<tr><td colspan="5" class="biaya-ctr" style="padding:8pt;color:#666;">Belum ada riwayat pembayaran.</td></tr>`}
+              <tr class="biaya-tfoot">
+                <td></td>
+                <td class="biaya-num">${formatCommaNum(totals.totalHistory)}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `);
+      curH += histNeed;
+    }
+
+    // Optional: Syarat Mengikuti Ujian
+    if (b.showUjian) {
+      const ujianH = 128;
+      if (curH + ujianH > USABLE_H - 22) flushSheet(false);
+      curBlocks.push(`
+        <div class="biaya-sec-heading">Syarat Mengikuti Ujian</div>
+        <div class="biaya-table-frame">
+          <table class="biaya-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:19%;">JENIS UJIAN</th>
+                <th rowspan="2" style="width:15%;">MAKS TUNGGAKAN (1)</th>
+                <th colspan="4" class="biaya-ctr" style="width:45%;">MINIMUM PEMBAYARAN</th>
+                <th rowspan="2" style="width:21%;">MINIMUM KEHADIRAN KULIAH</th>
+              </tr>
+              <tr>
+                <th class="biaya-ctr">PEMBANGUNAN (0 %)</th>
+                <th class="biaya-ctr">SEMESTER (0 %)</th>
+                <th class="biaya-ctr">SKS (0 %)</th>
+                <th class="biaya-ctr">PRAKTIKUM (0 %)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>UTS - Ujian Tengah Semester</td>
+                <td></td>
+                <td></td><td></td><td></td><td></td>
+                <td>0 %.</td>
+              </tr>
+              <tr>
+                <td>UAS - Ujian Akhir Semester</td>
+                <td>VALID - 0 dari 0</td>
+                <td></td><td></td><td></td><td></td>
+                <td>80 %.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `);
+      curH += ujianH;
+    }
+
+    flushSheet(!!b.showUjian);
+    return { totalPages: sheets.length, sheets };
+  }
+
+  function renderBiayaPreview() {
+    const { totalPages, sheets } = buildBiayaSheetsHtml();
+    const totals = computeBiayaTotals(state.biaya);
+
+    document.getElementById("stat-biaya-total").textContent = `Biaya Rp ${formatCommaNum(totals.totalBiaya)}`;
+    document.getElementById("stat-biaya-bayar").textContent = `Bayar Rp ${formatCommaNum(totals.totalBayar)}`;
+    document.getElementById("stat-biaya-sisa").textContent = `Rp ${formatCommaNum(totals.harusBayar)}`;
+    document.getElementById("tab-biaya-count").textContent = state.biaya.items.length;
+    document.getElementById("history-total-badge").textContent = `Total: Rp ${formatCommaNum(totals.totalHistory)}`;
+    document.getElementById("preview-page-info").textContent = `${totalPages} Halaman A4`;
+    document.getElementById("mob-page-count").textContent = totalPages;
+
+    document.getElementById("print-mount").innerHTML = sheets.join("");
+
+    const container = document.getElementById("preview-pages");
+    container.innerHTML = sheets.map((html, i) => `
+      <div class="a4-page-block">
+        <div class="text-center text-xs text-[var(--muted-foreground)] mb-1.5 tabular-nums">Halaman ${i + 1} dari ${totalPages}</div>
+        <div class="a4-scale-wrapper">${html}</div>
+      </div>
+    `).join("");
+
+    applyPreviewScale();
+  }
+
+  // ==================== BIAYA STUDI EDITOR RENDERING ====================
+  function syncBiayaFormFromState() {
+    const b = state.biaya;
+    document.getElementById("b-nim").value = b.nim || "";
+    document.getElementById("b-nama").value = b.nama || "";
+    document.getElementById("b-kelas").value = b.kelas || "";
+    document.getElementById("b-sem-terakhir").value = b.semesterTerakhir || "";
+    document.getElementById("b-pa").value = b.pembimbingAkademik || "";
+    document.getElementById("b-ta-now").value = b.taSekarang || "";
+    document.getElementById("b-status").value = b.statusMahasiswa || "Aktif";
+    document.getElementById("b-ipk").value = b.ipkTerakhir || "";
+    document.getElementById("b-sks-total").value = b.sksTotal ?? 0;
+    document.getElementById("b-sks-now").value = b.sksSemesterIni ?? 0;
+    document.getElementById("b-kas-sisa").value = b.kasSisaManual ?? 0;
+    document.getElementById("b-opt-bank").checked = !!b.showBank;
+    document.getElementById("b-opt-history").checked = !!b.showHistory;
+    document.getElementById("b-opt-ujian").checked = !!b.showUjian;
+    renderBiayaList();
+    renderHistoryList();
+  }
+
+  function renderBiayaList() {
+    const body = document.getElementById("biaya-list-body");
+    const q = biayaFilterSearch.trim().toLowerCase();
+    const indexed = state.biaya.items
+      .map((it, idx) => ({ it, idx }))
+      .filter(({ it }) => !q || `${it.ta} ${it.jenis} ${it.status}`.toLowerCase().includes(q));
+
+    if (!indexed.length) {
+      body.innerHTML = `<div class="p-5 text-center text-xs text-[var(--muted-foreground)]">Belum ada data tagihan biaya studi.</div>`;
+      return;
+    }
+
+    body.innerHTML = indexed.map(({ it, idx }) => {
+      const sisa = Math.max(0, (Number(it.biaya) || 0) - (Number(it.bayar) || 0));
+      return `
+        <div class="grid grid-cols-12 gap-1.5 items-center px-2 py-2 hover:bg-[var(--secondary)]/50 transition" data-b-idx="${idx}">
+          <div class="col-span-4 space-y-1">
+            <input data-bf="ta" type="text" value="${escHtml(it.ta)}" class="ui-input w-full px-1.5 py-1 text-xs" />
+            <input data-bf="jenis" type="text" value="${escHtml(it.jenis)}" class="ui-input w-full px-1.5 py-1 text-xs uppercase" />
+          </div>
+          <div class="col-span-4 space-y-1">
+            <input data-bf="biaya" type="number" min="0" step="5000" value="${Number(it.biaya) || 0}" class="ui-input w-full px-1.5 py-1 text-xs font-mono text-right" title="Biaya (Rp)" />
+            <input data-bf="bayar" type="number" min="0" step="5000" value="${Number(it.bayar) || 0}" class="ui-input w-full px-1.5 py-1 text-xs font-mono text-right" title="Bayar (Rp)" />
+            <div class="text-xs text-[var(--muted-foreground)] text-right tabular-nums">Sisa: <strong class="b-row-sisa text-[var(--foreground)]">${formatCommaNum(sisa)}</strong></div>
+          </div>
+          <div class="col-span-3 space-y-1">
+            <select data-bf="status" class="ui-select w-full px-1 py-1 text-xs">
+              <option value="VALID" ${it.status === "VALID" ? "selected" : ""}>VALID</option>
+              <option value="BELUM MELAKUKAN PEMBAYARAN" ${it.status !== "VALID" ? "selected" : ""}>BELUM BAYAR</option>
+            </select>
+            <input data-bf="prioritas" type="number" min="1" max="99" value="${Number(it.prioritas) || 1}" class="ui-input w-full px-1.5 py-0.5 text-xs text-center" title="Prioritas" />
+          </div>
+          <div class="col-span-1 flex flex-col items-end gap-0.5">
+            <button type="button" data-b-act="up" class="text-xs px-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" title="Naik">↑</button>
+            <button type="button" data-b-act="del" class="text-xs px-1 text-[var(--error)] hover:opacity-75 cursor-pointer" title="Hapus">✕</button>
+            <button type="button" data-b-act="down" class="text-xs px-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" title="Turun">↓</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderHistoryList() {
+    const body = document.getElementById("history-list-body");
+    const list = state.biaya.history || [];
+    if (!list.length) {
+      body.innerHTML = `<div class="p-5 text-center text-xs text-[var(--muted-foreground)]">Belum ada riwayat pembayaran.</div>`;
+      return;
+    }
+    body.innerHTML = list.map((h, idx) => `
+      <div class="grid grid-cols-12 gap-1.5 items-center px-2 py-2 hover:bg-[var(--secondary)]/50 transition" data-h-idx="${idx}">
+        <div class="col-span-4 space-y-1">
+          <input data-hf="tglBayar" type="text" value="${escHtml(h.tglBayar)}" class="ui-input w-full px-1.5 py-1 text-xs font-mono" title="Tanggal Bayar" />
+          <input data-hf="tglProses" type="text" value="${escHtml(h.tglProses)}" class="ui-input w-full px-1.5 py-1 text-xs font-mono" title="Tanggal Proses" />
+        </div>
+        <div class="col-span-4">
+          <input data-hf="jumlah" type="number" min="0" step="5000" value="${Number(h.jumlah) || 0}" class="ui-input w-full px-1.5 py-1 text-xs font-mono text-right" />
+        </div>
+        <div class="col-span-3 space-y-1">
+          <select data-hf="from" class="ui-select w-full px-1 py-1 text-xs">
+            <option value="VA" ${h.from === "VA" ? "selected" : ""}>VA</option>
+            <option value="LOKET" ${h.from === "LOKET" ? "selected" : ""}>LOKET</option>
+            <option value="TRANSFER" ${h.from === "TRANSFER" ? "selected" : ""}>TRANSFER</option>
+          </select>
+          <input data-hf="ket" type="text" value="${escHtml(h.ket || "")}" class="ui-input w-full px-1.5 py-0.5 text-xs" placeholder="Ket..." />
+        </div>
+        <div class="col-span-1 flex justify-end">
+          <button type="button" data-h-act="del" class="text-xs px-1 text-[var(--error)] hover:opacity-75 cursor-pointer" title="Hapus">✕</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // ==================== BIAYA STUDI PURE-JS VECTOR PDF 1.4 ENGINE ====================
+  async function buildBiayaPdfBytes() {
+    const W = 595.28;
+    const H = 841.89;
+    const py = (topPt) => H - topPt;
+    const M = 18.0;
+    const CW = W - M * 2; // 559.28pt
+
+    const b = state.biaya;
+    const totals = computeBiayaTotals(b);
+
+    const FONT_MAP = {
+      "Times-Bold": "F1",
+      "Times-Roman": "F2",
+      "Helvetica-Bold": "F3",
+      "Helvetica": "F4"
+    };
+
+    const cmdText = (font, size, x, baseTopY, text, rgb = "0 0 0") =>
+      `BT /${FONT_MAP[font]} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(2)} ${py(baseTopY).toFixed(2)} Tm (${pdfEscape(text)}) Tj ET\n`;
+
+    const cmdTextAligned = (font, size, boxX, boxW, baseTopY, text, align, pad = 4, rgb = "0 0 0") => {
+      const tw = measurePdfText(font, size, text);
+      let x = boxX + pad;
+      if (align === "center") x = boxX + (boxW - tw) / 2;
+      else if (align === "right") x = boxX + boxW - pad - tw;
+      return cmdText(font, size, x, baseTopY, text, rgb);
+    };
+
+    const cmdRect = (x, topY, w, h, fillRgb = null, strokeRgb = null, lineW = 0.6) => {
+      let out = "";
+      if (fillRgb) out += `${fillRgb} rg `;
+      if (strokeRgb) out += `${strokeRgb} RG ${lineW} w `;
+      out += `${x.toFixed(2)} ${py(topY + h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re `;
+      out += fillRgb && strokeRgb ? "B\n" : (fillRgb ? "f\n" : "S\n");
+      return out;
+    };
+
+    const cmdLine = (x1, y1, x2, y2, w = 0.5, rgb = "0.78 0.78 0.78") =>
+      `${rgb} RG ${w} w ${x1.toFixed(2)} ${py(y1).toFixed(2)} m ${x2.toFixed(2)} ${py(y2).toFixed(2)} l S\n`;
+
+    const cmdCircle = (cx, topCy, r, rgb) => {
+      const cy = py(topCy);
+      const k = r * 0.5523;
+      return `${rgb} rg ${(cx + r).toFixed(2)} ${cy.toFixed(2)} m ` +
+        `${(cx + r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx + k).toFixed(2)} ${(cy + r).toFixed(2)} ${cx.toFixed(2)} ${(cy + r).toFixed(2)} c ` +
+        `${(cx - k).toFixed(2)} ${(cy + r).toFixed(2)} ${(cx - r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx - r).toFixed(2)} ${cy.toFixed(2)} c ` +
+        `${(cx - r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx - k).toFixed(2)} ${(cy - r).toFixed(2)} ${cx.toFixed(2)} ${(cy - r).toFixed(2)} c ` +
+        `${(cx + k).toFixed(2)} ${(cy - r).toFixed(2)} ${(cx + r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx + r).toFixed(2)} ${cy.toFixed(2)} c f\n`;
+    };
+
+    const pageStreams = [];
+    let s = "";
+    let curY = 16.0;
+
+    const startNewPage = () => {
+      if (s) pageStreams.push(strToBytes("q\n" + s + "Q\n"));
+      s = cmdRect(0, 0, W, H, "0.988 0.988 0.988");
+      curY = 16.0;
+    };
+
+    startNewPage();
+
+    // Optional Bank Info Card
+    if (b.showBank) {
+      const banks = getBankAccountsForNim(b.nim);
+      const bh = 24 + banks.length * 11.5;
+      s += cmdRect(M, curY, CW, bh, "0.184 0.690 0.878");
+      // Money icon
+      s += cmdRect(M + 10, curY + bh / 2 - 11, 30, 22, "1 1 1");
+      s += cmdCircle(M + 25, curY + bh / 2, 6, "0.184 0.690 0.878");
+      s += cmdTextAligned("Helvetica-Bold", 9, M + 10, 30, curY + bh / 2 + 3.2, "1", "center", 0, "1 1 1");
+
+      s += cmdText("Helvetica-Bold", 9.2, M + 52, curY + 14, "PEMBAYARAN DAPAT DILAKUKAN KE REKENING:", "1 1 1");
+      let by = curY + 26;
+      for (const bk of banks) {
+        s += cmdTextAligned("Helvetica-Bold", 7.4, M + 52, 108, by, `${bk.bank} :`, "right", 4, "1 1 1");
+        s += cmdText("Helvetica-Bold", 7.4, M + 166, by, bk.acc, "1 1 1");
+        s += cmdText("Helvetica", 7.4, M + 275, by, bk.note, "1 1 1");
+        by += 11.2;
+      }
+      curY += bh + 10;
+    }
+
+    // 1. NIM Card
+    const nimH = 74;
+    s += cmdRect(M, curY, CW, nimH, "0.985 0.985 0.985", "0.85 0.85 0.85", 0.75);
+    // Vector user silhouette
+    s += cmdCircle(M + 30, curY + 29, 7.5, "0.263 0.290 0.329");
+    s += `${"0.263 0.290 0.329"} rg ${(M + 16).toFixed(2)} ${py(curY + 54).toFixed(2)} m ${(M + 16).toFixed(2)} ${py(curY + 40).toFixed(2)} ${(M + 44).toFixed(2)} ${py(curY + 40).toFixed(2)} ${(M + 44).toFixed(2)} ${py(curY + 54).toFixed(2)} c f\n`;
+    s += cmdText("Helvetica-Bold", 10, M + 62, curY + 16, "NIM :", "0.263 0.290 0.329");
+    s += cmdText("Helvetica-Bold", 20, M + 62, curY + 37, b.nim || "", "0.263 0.290 0.329");
+    s += cmdText("Helvetica", 8, M + 62, curY + 48.5, `Nama : ${b.nama || ""}`, "0.263 0.290 0.329");
+    s += cmdText("Helvetica", 8, M + 62, curY + 58.5, `Semester Terakhir : ${b.semesterTerakhir || ""}`, "0.263 0.290 0.329");
+    s += cmdText("Helvetica", 8, M + 62, curY + 68.5, `Kelas : ${b.kelas || ""}`, "0.263 0.290 0.329");
+    curY += nimH + 9;
+
+    // 2. Red Status Card
+    const stH = 74;
+    s += cmdRect(M, curY, CW, stH, "0.690 0.267 0.263");
+    // Vector 'i' icon
+    s += cmdCircle(M + 30, curY + 23, 3.8, "1 1 1");
+    s += cmdRect(M + 26.5, curY + 31, 7, 22, "1 1 1");
+    s += cmdText("Helvetica", 8, M + 62, curY + 14.5, `Tahun Akademik saat ini : ${b.taSekarang || ""}`, "0.94 0.94 0.94");
+    s += cmdText("Helvetica-Bold", 20, M + 62, curY + 35, b.statusMahasiswa || "Aktif", "1 1 1");
+    s += cmdText("Helvetica-Bold", 10, M + 62, curY + 48, `IPK TERAKHIR : ${b.ipkTerakhir || "0.00"}`, "1 1 1");
+    s += cmdText("Helvetica", 8, M + 62, curY + 58.5, `Jumlah SKS yang telah diambil : ${b.sksTotal ?? 0}`, "0.95 0.95 0.95");
+    s += cmdText("Helvetica", 8, M + 62, curY + 68.5, `Jumlah SKS yang diambil semester ini : ${b.sksSemesterIni ?? 0}`, "0.95 0.95 0.95");
+    curY += stH + 9;
+
+    // 3. Pembimbing Akademik Info Bar
+    const paH = 26;
+    s += cmdRect(M, curY, CW, paH, "0.851 0.929 0.969", "0.737 0.910 0.945", 0.75);
+    s += cmdText("Helvetica", 8.5, M + 10, curY + 16, `Pembimbing Akademik : ${b.pembimbingAkademik || ""}`, "0.192 0.439 0.561");
+    curY += paH + 13;
+
+    // 4. Validasi Pembayaran Table
+    s += cmdText("Helvetica", 13.5, M, curY + 10, "Validasi Pembayaran", "0.2 0.2 0.2");
+    curY += 18;
+
+    const padFrame = 3.5;
+    const tLeft = M + padFrame;
+    const tW = CW - padFrame * 2;
+    const vCols = [
+      { key: "TAHUN AKADEMIK", w: tW * 0.145, align: "left" },
+      { key: "JENIS PEMBAYARAN", w: tW * 0.322, align: "left" },
+      { key: "BIAYA", w: tW * 0.105, align: "right" },
+      { key: "BAYAR", w: tW * 0.105, align: "right" },
+      { key: "SISA", w: tW * 0.095, align: "right" },
+      { key: "STATUS", w: tW * 0.140, align: "left" },
+      { key: "PRIORITAS", w: tW * 0.088, align: "right" }
+    ];
+    let cx = tLeft;
+    for (const c of vCols) { c.x = cx; cx += c.w; }
+
+    const drawValHeader = () => {
+      const hh = 21;
+      s += cmdRect(tLeft, curY, tW, hh, "0.863 0.863 0.863", "0.74 0.74 0.74", 0.5);
+      for (const c of vCols) {
+        s += cmdTextAligned("Times-Roman", 7.6, c.x, c.w, curY + 13, c.key, c.align, 4, "0 0 0");
+        s += cmdLine(c.x, curY, c.x, curY + hh, 0.5, "0.74 0.74 0.74");
+      }
+      s += cmdLine(tLeft + tW, curY, tLeft + tW, curY + hh, 0.5, "0.74 0.74 0.74");
+      curY += hh;
+    };
+
+    const pageBottomLimit = 816.0;
+    let frameStartY = curY;
+    // Outer light-gray frame top pad
+    curY += padFrame;
+    drawValHeader();
+
+    const finishValFrame = () => {
+      curY += padFrame;
+      s += cmdRect(M, frameStartY, CW, curY - frameStartY, null, "0.78 0.78 0.78", 0.75);
+    };
+
+    for (let i = 0; i < b.items.length; i++) {
+      const it = b.items[i];
+      const biayaVal = Math.max(0, Number(it.biaya) || 0);
+      const bayarVal = Math.max(0, Number(it.bayar) || 0);
+      const sisaVal = Math.max(0, biayaVal - bayarVal);
+
+      const jenisLines = wrapPdfText("Times-Roman", 7.7, it.jenis, vCols[1].w - 8);
+      const statusLines = wrapPdfText("Times-Roman", 7.7, it.status, vCols[5].w - 8);
+      const maxL = Math.max(jenisLines.length, statusLines.length, 1);
+      const rH = Math.max(15.5, maxL * 9.5 + 6);
+      const isLastRow = i === b.items.length - 1;
+
+      if (curY + rH + (isLastRow ? 22 : 0) > pageBottomLimit - padFrame) {
+        finishValFrame();
+        startNewPage();
+        frameStartY = curY;
+        curY += padFrame;
+        drawValHeader();
+      }
+
+      s += cmdRect(tLeft, curY, tW, rH, "1 1 1", "0.80 0.80 0.80", 0.45);
+      const midBase = curY + rH / 2 + 2.6;
+      s += cmdTextAligned("Times-Roman", 7.7, vCols[0].x, vCols[0].w, midBase, it.ta, "left", 4, "0 0 0");
+      const jStart = curY + (rH - jenisLines.length * 9.5) / 2 + 7.2;
+      jenisLines.forEach((ln, li) => { s += cmdText("Times-Roman", 7.7, vCols[1].x + 4, jStart + li * 9.5, ln, "0 0 0"); });
+      s += cmdTextAligned("Times-Roman", 7.7, vCols[2].x, vCols[2].w, midBase, formatCommaNum(biayaVal), "right", 4, "0 0 0");
+      s += cmdTextAligned("Times-Roman", 7.7, vCols[3].x, vCols[3].w, midBase, formatCommaNum(bayarVal), "right", 4, "0 0 0");
+      s += cmdTextAligned("Times-Roman", 7.7, vCols[4].x, vCols[4].w, midBase, formatCommaNum(sisaVal), "right", 4, "0 0 0");
+      const sStart = curY + (rH - statusLines.length * 9.5) / 2 + 7.2;
+      statusLines.forEach((ln, li) => { s += cmdText("Times-Roman", 7.7, vCols[5].x + 4, sStart + li * 9.5, ln, "0 0 0"); });
+      s += cmdTextAligned("Times-Roman", 7.7, vCols[6].x, vCols[6].w, midBase, String(it.prioritas ?? ""), "right", 4, "0 0 0");
+
+      for (const c of vCols) s += cmdLine(c.x, curY, c.x, curY + rH, 0.45, "0.80 0.80 0.80");
+      s += cmdLine(tLeft + tW, curY, tLeft + tW, curY + rH, 0.45, "0.80 0.80 0.80");
+      curY += rH;
+    }
+
+    // Validasi Footer Row
+    const fh = 18;
+    s += cmdRect(tLeft, curY, tW, fh, "0.863 0.863 0.863", "0.74 0.74 0.74", 0.5);
+    s += cmdTextAligned("Times-Roman", 7.7, vCols[2].x, vCols[2].w, curY + 11.5, formatCommaNum(totals.totalBiaya), "right", 4, "0 0 0");
+    s += cmdTextAligned("Times-Roman", 7.7, vCols[3].x, vCols[3].w, curY + 11.5, formatCommaNum(totals.totalBayar), "right", 4, "0 0 0");
+    curY += fh;
+    finishValFrame();
+    curY += 12;
+
+    // 5. Summary Boxes (Rp)
+    if (curY + 54 > pageBottomLimit) startNewPage();
+    const boxW = 188;
+    const rpW = 24;
+    const boxX = W - M - boxW;
+    const drawSummaryBox = (label, valueStr) => {
+      s += cmdTextAligned("Helvetica-Bold", 8.2, M, boxX - M - 10, curY + 13, label, "right", 0, "0.2 0.2 0.2");
+      s += cmdRect(boxX, curY, rpW, 20, "0.200 0.255 0.306");
+      s += cmdTextAligned("Helvetica", 8.2, boxX, rpW, curY + 13, "Rp", "center", 0, "1 1 1");
+      s += cmdRect(boxX + rpW, curY, boxW - rpW, 20, "0.933 0.933 0.933", "0.8 0.8 0.8", 0.5);
+      s += cmdText("Helvetica-Bold", 9.6, boxX + rpW + 7, curY + 13.5, valueStr, "0.333 0.333 0.333");
+      curY += 26;
+    };
+    drawSummaryBox("Jumlah Biaya Studi yang harus dibayarkan :", `${formatCommaNum(totals.harusBayar)},-`);
+    drawSummaryBox("Sisa Uang yang masih ada di Kas Universitas Kuningan :", `${formatCommaNum(totals.kasSisa)},-`);
+    curY += 8;
+
+    // 6. Optional History Pembayaran
+    if (b.showHistory) {
+      if (curY + 80 > pageBottomLimit) startNewPage();
+      s += cmdText("Helvetica", 13.5, M, curY + 10, "History Pembayaran", "0.2 0.2 0.2");
+      curY += 18;
+
+      const hCols = [
+        { key: "TANGGAL BAYAR", w: tW * 0.28, align: "center" },
+        { key: "JUMLAH", w: tW * 0.16, align: "right" },
+        { key: "TANGGAL PROSES", w: tW * 0.30, align: "center" },
+        { key: "FROM", w: tW * 0.14, align: "right" },
+        { key: "KET", w: tW * 0.12, align: "left" }
+      ];
+      let hx = tLeft;
+      for (const c of hCols) { c.x = hx; hx += c.w; }
+
+      const drawHistHead = () => {
+        const hh = 21;
+        s += cmdRect(tLeft, curY, tW, hh, "0.863 0.863 0.863", "0.74 0.74 0.74", 0.5);
+        for (const c of hCols) {
+          s += cmdTextAligned("Times-Roman", 7.7, c.x, c.w, curY + 13, c.key, c.align, 4, "0 0 0");
+          s += cmdLine(c.x, curY, c.x, curY + hh, 0.5, "0.74 0.74 0.74");
+        }
+        s += cmdLine(tLeft + tW, curY, tLeft + tW, curY + hh, 0.5, "0.74 0.74 0.74");
+        curY += hh;
+      };
+
+      let hFrameY = curY;
+      curY += padFrame;
+      drawHistHead();
+
+      const finishHistFrame = () => {
+        curY += padFrame;
+        s += cmdRect(M, hFrameY, CW, curY - hFrameY, null, "0.78 0.78 0.78", 0.75);
+      };
+
+      for (let i = 0; i < (b.history || []).length; i++) {
+        const h = b.history[i];
+        const rH = 16.0;
+        if (curY + rH + (i === b.history.length - 1 ? 22 : 0) > pageBottomLimit - padFrame) {
+          finishHistFrame();
+          startNewPage();
+          hFrameY = curY;
+          curY += padFrame;
+          drawHistHead();
+        }
+        s += cmdRect(tLeft, curY, tW, rH, "1 1 1", "0.80 0.80 0.80", 0.45);
+        const mb = curY + 10.6;
+        s += cmdTextAligned("Times-Roman", 7.7, hCols[0].x, hCols[0].w, mb, h.tglBayar || "", "center", 4, "0 0 0");
+        s += cmdTextAligned("Times-Roman", 7.7, hCols[1].x, hCols[1].w, mb, formatCommaNum(h.jumlah), "right", 4, "0 0 0");
+        s += cmdTextAligned("Times-Roman", 7.7, hCols[2].x, hCols[2].w, mb, h.tglProses || "", "center", 4, "0 0 0");
+        s += cmdTextAligned("Times-Roman", 7.7, hCols[3].x, hCols[3].w, mb, h.from || "", "right", 4, "0 0 0");
+        s += cmdTextAligned("Times-Roman", 7.7, hCols[4].x, hCols[4].w, mb, h.ket || "", "left", 4, "0 0 0");
+        for (const c of hCols) s += cmdLine(c.x, curY, c.x, curY + rH, 0.45, "0.80 0.80 0.80");
+        s += cmdLine(tLeft + tW, curY, tLeft + tW, curY + rH, 0.45, "0.80 0.80 0.80");
+        curY += rH;
+      }
+
+      s += cmdRect(tLeft, curY, tW, 18, "0.863 0.863 0.863", "0.74 0.74 0.74", 0.5);
+      s += cmdTextAligned("Times-Roman", 7.7, hCols[1].x, hCols[1].w, curY + 11.5, formatCommaNum(totals.totalHistory), "right", 4, "0 0 0");
+      curY += 18;
+      finishHistFrame();
+      curY += 14;
+    }
+
+    // 7. Optional Syarat Mengikuti Ujian & Footer
+    if (b.showUjian) {
+      if (curY + 125 > H - 28) startNewPage();
+      s += cmdText("Helvetica", 13.5, M, curY + 10, "Syarat Mengikuti Ujian", "0.2 0.2 0.2");
+      curY += 18;
+
+      const uFrameY = curY;
+      curY += padFrame;
+      const uw = [tW * 0.19, tW * 0.15, tW * 0.135, tW * 0.115, tW * 0.085, tW * 0.115, tW * 0.21];
+      const ux = [];
+      let acc = tLeft;
+      for (const w of uw) { ux.push(acc); acc += w; }
+
+      // 2-row merged header
+      s += cmdRect(tLeft, curY, tW, 38, "0.863 0.863 0.863", "0.74 0.74 0.74", 0.5);
+      s += cmdLine(ux[2], curY + 19, ux[6], curY + 19, 0.5, "0.74 0.74 0.74");
+      [0, 1, 2, 6].forEach(ci => { s += cmdLine(ux[ci], curY, ux[ci], curY + 38, 0.5, "0.74 0.74 0.74"); });
+      [3, 4, 5].forEach(ci => { s += cmdLine(ux[ci], curY + 19, ux[ci], curY + 38, 0.5, "0.74 0.74 0.74"); });
+      s += cmdText("Times-Roman", 7.3, ux[0] + 4, curY + 21, "JENIS UJIAN", "0 0 0");
+      s += cmdText("Times-Roman", 7.0, ux[1] + 4, curY + 21, "MAKS TUNGGAKAN (1)", "0 0 0");
+      s += cmdTextAligned("Times-Roman", 7.3, ux[2], uw[2] + uw[3] + uw[4] + uw[5], curY + 12.5, "MINIMUM PEMBAYARAN", "center", 0, "0 0 0");
+      s += cmdTextAligned("Times-Roman", 6.6, ux[2], uw[2], curY + 31, "PEMBANGUNAN (0%)", "center", 1, "0 0 0");
+      s += cmdTextAligned("Times-Roman", 6.6, ux[3], uw[3], curY + 31, "SEMESTER (0%)", "center", 1, "0 0 0");
+      s += cmdTextAligned("Times-Roman", 6.6, ux[4], uw[4], curY + 31, "SKS (0%)", "center", 1, "0 0 0");
+      s += cmdTextAligned("Times-Roman", 6.6, ux[5], uw[5], curY + 31, "PRAKTIKUM (0%)", "center", 1, "0 0 0");
+      s += cmdText("Times-Roman", 7.0, ux[6] + 4, curY + 21, "MINIMUM KEHADIRAN KULIAH", "0 0 0");
+      curY += 38;
+
+      const uRows = [
+        ["UTS - Ujian Tengah Semester", "", "0 %."],
+        ["UAS - Ujian Akhir Semester", "VALID - 0 dari 0", "80 %."]
+      ];
+      for (const ur of uRows) {
+        s += cmdRect(tLeft, curY, tW, 18, "1 1 1", "0.80 0.80 0.80", 0.45);
+        s += cmdText("Times-Roman", 7.5, ux[0] + 4, curY + 11.5, ur[0], "0 0 0");
+        s += cmdText("Times-Roman", 7.5, ux[1] + 4, curY + 11.5, ur[1], "0 0 0");
+        s += cmdText("Times-Roman", 7.5, ux[6] + 4, curY + 11.5, ur[2], "0 0 0");
+        [1, 2, 6].forEach(ci => { s += cmdLine(ux[ci], curY, ux[ci], curY + 18, 0.45, "0.80 0.80 0.80"); });
+        curY += 18;
+      }
+      curY += padFrame;
+      s += cmdRect(M, uFrameY, CW, curY - uFrameY, null, "0.78 0.78 0.78", 0.75);
+
+      // Dark Studentsite Footer Bar
+      s += cmdRect(0, H - 22, W, 22, "0.200 0.255 0.306");
+      s += cmdTextAligned("Helvetica", 7.2, 0, W, H - 8.5, "Copyright (c) 2016 - Kuningan | Sistem Informasi Akademik Universitas Kuningan | All Rights Reserved | Powered by PUSINFO", "center", 0, "0.9 0.92 0.95");
+    }
+
+    pageStreams.push(strToBytes("q\n" + s + "Q\n"));
+
+    // Assemble PDF 1.4 objects
+    const objects = [];
+    const addObj = (bytesOrStr) => {
+      objects.push(typeof bytesOrStr === "string" ? strToBytes(bytesOrStr) : bytesOrStr);
+      return objects.length;
+    };
+    addObj(""); // 1 Catalog
+    addObj(""); // 2 Pages
+    const f1 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>");
+    const f2 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>");
+    const f3 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    const f4 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    const resDict = `<< /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R /F4 ${f4} 0 R >> >>`;
+
+    const pageIds = [];
+    for (const stBytes of pageStreams) {
+      const cid = addObj(concatUint8([
+        strToBytes(`<< /Length ${stBytes.length} >>\nstream\n`),
+        stBytes,
+        strToBytes("\nendstream")
+      ]));
+      pageIds.push(addObj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources ${resDict} /Contents ${cid} 0 R >>`));
+    }
+    objects[0] = strToBytes(`<< /Type /Catalog /Pages 2 0 R >>`);
+    objects[1] = strToBytes(`<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`);
+
+    const chunks = [];
+    let byteOffset = 0;
+    const pushBytes = (u8) => { chunks.push(u8); byteOffset += u8.length; };
+    pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+    const offsets = [0];
+    for (let i = 0; i < objects.length; i++) {
+      offsets.push(byteOffset);
+      pushBytes(strToBytes(`${i + 1} 0 obj\n`));
+      pushBytes(objects[i]);
+      pushBytes(strToBytes("\nendobj\n"));
+    }
+    const xrefOffset = byteOffset;
+    let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    xref += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+    pushBytes(strToBytes(xref));
+    return concatUint8(chunks);
+  }
+
+  window.__buildBiayaPdfBytes = buildBiayaPdfBytes;
+
+  // ==================== BIAYA STUDI EVENT BINDINGS ====================
+  document.querySelectorAll("[data-doc-mode]").forEach(btn => {
+    btn.addEventListener("click", () => setDocMode(btn.getAttribute("data-doc-mode")));
+  });
+
+  document.querySelectorAll(".biaya-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-biaya-tab");
+      document.querySelectorAll(".biaya-tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      ["info", "validasi", "history"].forEach(id => {
+        document.getElementById(`biaya-panel-${id}`).classList.toggle("hidden", id !== target);
+      });
+    });
+  });
+
+  const biayaFieldBindings = [
+    ["b-nim", "nim", false],
+    ["b-nama", "nama", false],
+    ["b-kelas", "kelas", false],
+    ["b-sem-terakhir", "semesterTerakhir", false],
+    ["b-pa", "pembimbingAkademik", false],
+    ["b-ta-now", "taSekarang", false],
+    ["b-status", "statusMahasiswa", false],
+    ["b-ipk", "ipkTerakhir", false],
+    ["b-sks-total", "sksTotal", true],
+    ["b-sks-now", "sksSemesterIni", true],
+    ["b-kas-sisa", "kasSisaManual", true]
+  ];
+  for (const [id, key, isNum] of biayaFieldBindings) {
+    const el = document.getElementById(id);
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", (e) => {
+      state.biaya[key] = isNum ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
+      renderBiayaPreview();
+      persistState();
+    });
+  }
+
+  [["b-opt-bank", "showBank"], ["b-opt-history", "showHistory"], ["b-opt-ujian", "showUjian"]].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("change", (e) => {
+      state.biaya[key] = e.target.checked;
+      renderBiayaPreview();
+      persistState();
+    });
+  });
+
+  document.getElementById("btn-sync-from-khs").addEventListener("click", () => {
+    const t = computeTotals(state.courses);
+    state.biaya.nim = state.nim;
+    state.biaya.nama = state.nama;
+    state.biaya.semesterTerakhir = state.semester;
+    state.biaya.taSekarang = String(state.tahunAkademik || "").replace(/\s*\([^)]*\)\s*/g, " ").trim();
+    state.biaya.ipkTerakhir = t.ipk.toFixed(2);
+    state.biaya.sksTotal = t.totalSks;
+    syncBiayaFormFromState();
+    renderBiayaPreview();
+    persistState();
+    showToast("Identitas, IPK & SKS disinkronkan dari Transkrip / KHS");
+  });
+
+  // Add Validasi Item
+  document.getElementById("form-add-biaya").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ta = document.getElementById("add-b-ta").value.trim();
+    const jenis = document.getElementById("add-b-jenis").value.trim().toUpperCase();
+    const biaya = Math.max(0, Number(document.getElementById("add-b-biaya").value) || 0);
+    const bayar = Math.max(0, Number(document.getElementById("add-b-bayar").value) || 0);
+    const prioritas = Math.max(1, Number(document.getElementById("add-b-prio").value) || 10);
+    if (!ta || !jenis) return;
+    const status = bayar > 0 ? "VALID" : "BELUM MELAKUKAN PEMBAYARAN";
+    state.biaya.items.unshift({ ta, jenis, biaya, bayar, status, prioritas });
+    document.getElementById("add-b-jenis").value = "";
+    renderBiayaList();
+    renderBiayaPreview();
+    persistState();
+    showToast(`Tagihan ditambahkan: ${jenis}`);
+  });
+
+  document.getElementById("search-biaya").addEventListener("input", (e) => {
+    biayaFilterSearch = e.target.value;
+    renderBiayaList();
+  });
+
+  document.getElementById("btn-biaya-mark-paid").addEventListener("click", () => {
+    state.biaya.items.forEach(it => {
+      it.bayar = Number(it.biaya) || 0;
+      it.status = "VALID";
+    });
+    renderBiayaList();
+    renderBiayaPreview();
+    persistState();
+    showToast("Semua tagihan ditandai lunas (VALID)");
+  });
+
+  document.getElementById("btn-biaya-sync-fifo").addEventListener("click", () => {
+    const totalPaid = (state.biaya.history || []).reduce((a, b) => a + (Number(b.jumlah) || 0), 0);
+    let rem = totalPaid;
+    // Allocate oldest rows first (bottom of list -> top of list, matching UNIKU reverse-chronological display)
+    for (let i = state.biaya.items.length - 1; i >= 0; i--) {
+      const it = state.biaya.items[i];
+      const cost = Math.max(0, Number(it.biaya) || 0);
+      const alloc = Math.min(cost, rem);
+      it.bayar = alloc;
+      it.status = alloc > 0 ? "VALID" : "BELUM MELAKUKAN PEMBAYARAN";
+      rem -= alloc;
+    }
+    state.biaya.kasSisaManual = rem;
+    document.getElementById("b-kas-sisa").value = rem;
+    renderBiayaList();
+    renderBiayaPreview();
+    persistState();
+    showToast(`Rp ${formatCommaNum(totalPaid)} dialokasikan dari History Pembayaran`);
+  });
+
+  const biayaListBody = document.getElementById("biaya-list-body");
+  biayaListBody.addEventListener("input", (e) => {
+    const row = e.target.closest("[data-b-idx]");
+    if (!row) return;
+    const idx = Number(row.getAttribute("data-b-idx"));
+    const field = e.target.getAttribute("data-bf");
+    const it = state.biaya.items[idx];
+    if (!field || !it) return;
+    if (field === "biaya" || field === "bayar" || field === "prioritas") {
+      it[field] = Math.max(0, Number(e.target.value) || 0);
+      if (field === "bayar") {
+        it.status = it.bayar > 0 ? "VALID" : "BELUM MELAKUKAN PEMBAYARAN";
+        const sel = row.querySelector('select[data-bf="status"]');
+        if (sel) sel.value = it.status;
+      }
+      const sisaEl = row.querySelector(".b-row-sisa");
+      if (sisaEl) sisaEl.textContent = formatCommaNum(Math.max(0, (Number(it.biaya) || 0) - (Number(it.bayar) || 0)));
+    } else {
+      it[field] = field === "jenis" ? e.target.value.toUpperCase() : e.target.value;
+    }
+    renderBiayaPreview();
+    persistState();
+  });
+
+  biayaListBody.addEventListener("change", (e) => {
+    if (e.target.tagName !== "SELECT") return;
+    const row = e.target.closest("[data-b-idx]");
+    if (!row) return;
+    const idx = Number(row.getAttribute("data-b-idx"));
+    const it = state.biaya.items[idx];
+    if (!it) return;
+    it.status = e.target.value;
+    renderBiayaPreview();
+    persistState();
+  });
+
+  biayaListBody.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-b-act]");
+    if (!btn) return;
+    const row = btn.closest("[data-b-idx]");
+    const idx = Number(row.getAttribute("data-b-idx"));
+    const act = btn.getAttribute("data-b-act");
+    if (act === "del") state.biaya.items.splice(idx, 1);
+    else if (act === "up" && idx > 0) [state.biaya.items[idx - 1], state.biaya.items[idx]] = [state.biaya.items[idx], state.biaya.items[idx - 1]];
+    else if (act === "down" && idx < state.biaya.items.length - 1) [state.biaya.items[idx + 1], state.biaya.items[idx]] = [state.biaya.items[idx], state.biaya.items[idx + 1]];
+    renderBiayaList();
+    renderBiayaPreview();
+    persistState();
+  });
+
+  // History Pembayaran CRUD
+  document.getElementById("form-add-history").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const tglBayar = document.getElementById("add-h-tgl").value.trim();
+    const jumlah = Math.max(0, Number(document.getElementById("add-h-jml").value) || 0);
+    const tglProses = document.getElementById("add-h-proses").value.trim();
+    const from = document.getElementById("add-h-from").value;
+    const ket = document.getElementById("add-h-ket").value.trim();
+    if (!tglBayar) return;
+    state.biaya.history.unshift({ tglBayar, jumlah, tglProses: tglProses || tglBayar, from, ket });
+    document.getElementById("add-h-ket").value = "";
+    renderHistoryList();
+    renderBiayaPreview();
+    persistState();
+    showToast("Riwayat pembayaran ditambahkan");
+  });
+
+  const historyListBody = document.getElementById("history-list-body");
+  historyListBody.addEventListener("input", (e) => {
+    const row = e.target.closest("[data-h-idx]");
+    if (!row) return;
+    const idx = Number(row.getAttribute("data-h-idx"));
+    const field = e.target.getAttribute("data-hf");
+    const h = state.biaya.history[idx];
+    if (!field || !h) return;
+    h[field] = field === "jumlah" ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
+    renderBiayaPreview();
+    persistState();
+  });
+  historyListBody.addEventListener("change", (e) => {
+    if (e.target.tagName !== "SELECT") return;
+    const row = e.target.closest("[data-h-idx]");
+    if (!row) return;
+    const idx = Number(row.getAttribute("data-h-idx"));
+    if (state.biaya.history[idx]) {
+      state.biaya.history[idx].from = e.target.value;
+      renderBiayaPreview();
+      persistState();
+    }
+  });
+  historyListBody.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-h-act]");
+    if (!btn) return;
+    const row = btn.closest("[data-h-idx]");
+    state.biaya.history.splice(Number(row.getAttribute("data-h-idx")), 1);
+    renderHistoryList();
+    renderBiayaPreview();
+    persistState();
+  });
+
+  // ==================== AUTO GENERATE BIAYA STUDI MODAL ====================
+  function openAutoGenBiayaModal() {
+    const sel = document.getElementById("agb-jurusan");
+    if (!sel.options.length) {
+      sel.innerHTML = CURRICULA.map(c => `<option value="${c.id}">${escHtml(c.label)}</option>`).join("");
+    }
+    document.getElementById("modal-autogen-biaya").classList.remove("hidden");
+  }
+  function closeAutoGenBiayaModal() {
+    document.getElementById("modal-autogen-biaya").classList.add("hidden");
+  }
+
+  document.getElementById("btn-open-autogen-biaya-inline").addEventListener("click", openAutoGenBiayaModal);
+  document.getElementById("btn-close-autogen-biaya").addEventListener("click", closeAutoGenBiayaModal);
+  document.getElementById("modal-autogen-biaya").addEventListener("click", (e) => {
+    if (e.target.id === "modal-autogen-biaya") closeAutoGenBiayaModal();
+  });
+
+  document.getElementById("btn-agb-load-sample").addEventListener("click", () => {
+    state.biaya = createDefaultBiayaState();
+    syncBiayaFormFromState();
+    renderBiayaPreview();
+    persistState();
+    closeAutoGenBiayaModal();
+    showToast("Data contoh PDF Studentsite (30 tagihan, 13 riwayat) dimuat");
+  });
+
+  document.getElementById("btn-agb-generate").addEventListener("click", () => {
+    const angkatan = Number(document.getElementById("agb-angkatan").value) || 2022;
+    const numSem = Number(document.getElementById("agb-sem").value) || 6;
+    const currId = document.getElementById("agb-jurusan").value;
+    const curr = CURRICULA.find(c => c.id === currId) || CURRICULA[0];
+    const tarifSks = Math.max(0, Number(document.getElementById("agb-tarif-sks").value) || 75000);
+    const spp = Math.max(0, Number(document.getElementById("agb-spp").value) || 1000000);
+    const prak = Math.max(0, Number(document.getElementById("agb-prak").value) || 300000);
+    const pemb = Math.max(0, Number(document.getElementById("agb-pembangunan").value) || 3750000);
+    const incMaba = document.getElementById("agb-inc-maba").checked;
+    const incKkn = document.getElementById("agb-inc-kkn").checked;
+    const payMode = document.getElementById("agb-pay-status").value;
+    const genBio = document.getElementById("agb-gen-bio").checked;
+    const genHist = document.getElementById("agb-gen-history").checked;
+
+    // Build chronological items (oldest first), then reverse for UNIKU top-down newest-first display
+    const chrono = [];
+    let totalSksTaken = 0;
+
+    for (let s = 1; s <= numSem; s++) {
+      const yr = angkatan + Math.floor((s - 1) / 2);
+      const term = s % 2 === 1 ? "Ganjil" : "Genap";
+      const taLabel = `${yr} - ${term}`;
+      const semSks = [21, 20, 22, 20, 19, 18, 16, 8][s - 1] || 18;
+      totalSksTaken += semSks;
+
+      if (s === 1 && incMaba) {
+        chrono.push(
+          { ta: taLabel, jenis: "PENDAFTARAN", biaya: 200000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 1 },
+          { ta: taLabel, jenis: "PRAKTIKUM", biaya: prak, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 2 },
+          { ta: taLabel, jenis: "REGISTRASI", biaya: 790000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 2 },
+          { ta: taLabel, jenis: "ORIENTASI STUDI DAN PENGENALAN KAMPUS", biaya: 200000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 3 },
+          { ta: taLabel, jenis: "PENGEMBANGAN KEWIRAUSAHAAN DAN KOPERASI MAHASISWA", biaya: 75000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 4 },
+          { ta: taLabel, jenis: "KEGIATAN MAHASISWA", biaya: 225000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 5 },
+          { ta: taLabel, jenis: "KESETIAKAWANAN DAN PENGEMBANGAN PRESTASI MAHASISWA", biaya: 150000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 6 },
+          { ta: taLabel, jenis: "PREMI ASURANSI KECELAKAAN MAHASISWA", biaya: 110000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 7 },
+          { ta: taLabel, jenis: "PENGEMBANGAN PERPUSTAKAAN", biaya: 50000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 8 }
+        );
+      } else if (prak > 0 && s <= 4) {
+        chrono.push({ ta: taLabel, jenis: "PRAKTIKUM", biaya: prak, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 2 });
+      }
+
+      chrono.push({ ta: taLabel, jenis: "SEMESTER", biaya: spp, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 10 });
+      chrono.push({ ta: taLabel, jenis: "SKS", biaya: semSks * tarifSks, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 11 });
+      if (s === 1 && pemb > 0) {
+        chrono.push({ ta: taLabel, jenis: "PEMBANGUNAN UNIVERSITAS", biaya: pemb, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 12 });
+      }
+      if (incKkn && s === 5) {
+        chrono.push({ ta: taLabel, jenis: "PPL", biaya: 150000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 15 });
+      }
+      if (incKkn && s === 6) {
+        chrono.push({ ta: taLabel, jenis: "KKN", biaya: 400000, bayar: 0, status: "BELUM MELAKUKAN PEMBAYARAN", prioritas: 16 });
+      }
+    }
+
+    const totalCost = chrono.reduce((a, x) => a + x.biaya, 0);
+    let paidTarget = 0;
+    if (payMode === "paid") paidTarget = totalCost;
+    else if (payMode === "partial") paidTarget = Math.round((totalCost * 0.65) / 50000) * 50000;
+    else if (payMode === "last_unpaid") {
+      const lastTa = chrono[chrono.length - 1]?.ta;
+      paidTarget = chrono.filter(x => x.ta !== lastTa).reduce((a, x) => a + x.biaya, 0);
+    }
+
+    // Allocate paidTarget chronologically
+    let rem = paidTarget;
+    for (const it of chrono) {
+      const alloc = Math.min(it.biaya, rem);
+      it.bayar = alloc;
+      it.status = alloc > 0 ? "VALID" : "BELUM MELAKUKAN PEMBAYARAN";
+      rem -= alloc;
+    }
+
+    state.biaya.items = chrono.reverse();
+    state.biaya.kasSisaManual = 0;
+
+    // Generate matching payment history
+    if (genHist) {
+      const hist = [];
+      let left = paidTarget;
+      let txCount = Math.max(1, Math.min(12, Math.ceil(paidTarget / 1500000)));
+      const pad2 = n => String(n).padStart(2, "0");
+      for (let i = 0; i < txCount && left > 0; i++) {
+        const isLastTx = i === txCount - 1;
+        const amt = isLastTx ? left : Math.min(left, Math.max(200000, Math.round((left / (txCount - i)) / 50000) * 50000));
+        left -= amt;
+        const monthOffset = Math.round((i / Math.max(1, txCount)) * (numSem * 5));
+        const d = new Date(angkatan, 7 + monthOffset, 5 + ((i * 7) % 21));
+        const dProc = new Date(d.getTime() + (i % 3) * 86400000);
+        hist.push({
+          tglBayar: `${pad2(d.getDate())}-${pad2(d.getMonth() + 1)}-${d.getFullYear()}`,
+          jumlah: amt,
+          tglProses: `${pad2(dProc.getDate())}-${pad2(dProc.getMonth() + 1)}-${dProc.getFullYear()}`,
+          from: i < 3 ? "LOKET" : "VA",
+          ket: ""
+        });
+      }
+      state.biaya.history = hist.reverse();
+    }
+
+    if (genBio) {
+      const poolNames = [...NAMES_M, ...NAMES_F];
+      const seq = String(Math.floor(1 + Math.random() * 180)).padStart(4, "0");
+      const kelasCode = `${curr.id.toUpperCase()}-${angkatan}-01`;
+      const curYear = angkatan + Math.floor((numSem - 1) / 2);
+      state.biaya.nim = `${angkatan}${curr.kodeProdi}${seq}`;
+      state.biaya.nama = poolNames[Math.floor(Math.random() * poolNames.length)];
+      state.biaya.semesterTerakhir = String(numSem);
+      state.biaya.kelas = kelasCode;
+      state.biaya.taSekarang = `${numSem % 2 === 1 ? "Ganjil" : "Genap"} ${curYear}/${curYear + 1}`;
+      state.biaya.statusMahasiswa = "Aktif";
+      state.biaya.ipkTerakhir = (3.0 + Math.random() * 0.78).toFixed(2);
+      state.biaya.sksTotal = totalSksTaken;
+      state.biaya.sksSemesterIni = 0;
+      state.biaya.pembimbingAkademik = DOSEN_PA_LIST[Math.floor(Math.random() * DOSEN_PA_LIST.length)];
+    }
+
+    syncBiayaFormFromState();
+    renderBiayaPreview();
+    persistState();
+    closeAutoGenBiayaModal();
+    const tot = computeBiayaTotals(state.biaya);
+    showToast(`Generated ${state.biaya.items.length} tagihan • Sisa Rp ${formatCommaNum(tot.harusBayar)}`);
+  });
+
   // ==================== INIT ====================
   populateAutoGenSelectors();
   syncFormFromState();
+  syncBiayaFormFromState();
   renderPreview();
   updateMobilePanes();
 })();
